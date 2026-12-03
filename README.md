@@ -2,9 +2,25 @@
 
 **How much non-Clifford processing is needed to keep unknown quantum information alive?**
 
-This project studies a memory whose data and syndrome records all remain noisy, with no protected external classical controller. It gives payload- and reliability-dependent lower bounds on continuing non-Clifford processing, a sharp order for Clifford-only quantum lifetime, and explicit storage constructions. The necessary and achieved gate orders match at the width used by long batches of coherent recovery, uniformly at weak noise and including a one-qubit payload.
+This project studies a memory whose data and syndrome records all remain noisy, with no protected external classical controller. It determines how the physical noise changes the cost of retaining unknown quantum information.
 
-The model permits arbitrary ideal global Clifford operations and input-independent replacement resets between independent depolarizing-noise layers. Fresh reset states may include magic states. Initial encoding and final recovery may be arbitrary. Every internal T/T-dagger gate is counted, and every persistent register belongs to the noisy physical width.
+For independent depolarization, payload- and reliability-dependent lower bounds match the achieved processing order at long-batch width, uniformly at weak noise and including a one-qubit payload. For cold relaxation and dephasing, a deterministic syndrome archive instead permits $`O(D\log^2D)`$ physical width and **zero internal T gates** at fixed payload, accuracy, and sufficiently weak noise. The thermal analysis also gives a larger sufficient region, a coherence-based converse for pure damping, and an exactly certified finite circuit.
+
+The model permits arbitrary ideal global Clifford operations and input-independent replacement resets between independent product-noise layers. The baseline theorems use depolarization; the thermal chapters specify relaxation, dephasing, and equilibrium population. Fresh reset states may include magic states. Initial encoding and final recovery may be arbitrary. Every internal T/T-dagger gate is counted, and every persistent register belongs to the noisy physical width.
+
+## How the noise changes memory cost
+
+At fixed nonzero weak noise, fixed payload and fixed error, the same control and endpoint conventions give:
+
+| Resource question | Depolarizing noise | Cold relaxation and dephasing |
+|---|---|---|
+| Minimum width with unrestricted internal processing | $`\Theta(\log D)`$ | $`\Theta(\log D)`$ |
+| Width sufficient for zero internal T gates | Exponential in $`D`$, matching the logarithmic lifetime converse | $`O(D\log^2D)`$ |
+| Gate order at sufficiently large logarithmic width | $`\Theta(D\log D)`$ | $`O(D\log D)`$; a matching lower bound holds in stated subregimes, while pure damping remains open |
+
+Start with the [thermal model and feasibility boundary](science/thermal_model.md). The [native cold archive](science/cold_archive.md) gives the direct diamond-error proof, a stationary CNOT/reset record, and deterministic stabilizer synthesis. The [finite-inner-code theorem](science/thermal_inner_codes.md) extends zero-T storage to the sufficient region $`a^4>b(1-b)`$, with $`a=e^{-\Delta/T_2}`$, $`b=e^{-\Delta/T_1}`$, and cold equilibrium. Its dephrasure channel ingredients are attributed separately.
+
+The [thermal converse](science/thermal_converses.md) quantifies transverse quantum coherence at every cut, including pure amplitude damping, and states the remaining gap at larger logarithmic widths. A [fixed 17-qubit example](science/thermal_examples.md) has two physical noise layers, no internal T gates, and certified half-diamond error below $`0.0178685`$.
 
 ## Run the coherent recovery
 
@@ -24,7 +40,7 @@ The transfer is useful below one-half success. Existing recovery inequalities re
 
 The [full generating-function ledger](science/guessing_decay.md) strengthens the explicit decay exponent by propagating its argument through every noise layer, rather than contracting one fixed moment. Its optimized exponent reaches $`\ln2`$ at zero T rate and is positive exactly below the same necessary rate $`2(1-q)/q`$. This remains a converse, rather than an achievable processing capacity.
 
-## Principal results
+## Principal results for depolarizing noise
 
 Let $`n\ge k\ge1`$ be integer physical and logical widths, $`D\ge0`$ the integer number of noisy rounds, and $`0\lt\gamma\lt1`$ the depolarizing strength in the convention $`\mathcal N_\gamma=(1-\gamma)\mathrm{id}+\gamma\mathcal R_{I/2}`$. Write $`q=1-\gamma`$ and $`\kappa=-\ln q`$.
 
@@ -126,11 +142,14 @@ Start with the [model, assumptions, and exact claims](science/model.md). Follow 
 | Can a quantum state survive logarithmic time with zero internal T count? | [Noisy syndrome archive](science/clifford_lifetime.md) |
 | What does a fully charged recovery circuit look like? | [Five-qubit correction](science/coherent_recovery.md) and [constant-iteration Tanner compilation](science/tanner_memory.md) |
 | Which resources remain necessary even with more gates? | [Width, endpoints, and interpretation](science/interpretation.md) |
+| How does cold relaxation change the need for internal T gates? | [Thermal channel](science/thermal_model.md) → [deterministic archive](science/cold_archive.md) → [inner-code region](science/thermal_inner_codes.md) |
+| What remains provable under pure damping or a nonpure equilibrium? | [Thermal interval and coherence converses](science/thermal_converses.md) |
+| Can a fixed native-noise circuit be certified exactly? | [17-qubit example](science/thermal_examples.md) and [thermal verifiers](verification/thermal/README.md) |
 | Which parts come from existing work? | [Related work](references/RELATED_WORK.md) and [bibliography](references/references.bib) |
 
 ## Learn the project
 
-The single educational anchor shared with Lattice Memory Certification is **John Watrous, *The Theory of Quantum Information* (2018)**. Follow the [learning guide](learning/README.md), [source-to-project bridge](learning/WATROUS_BRIDGE.md), and [30 project-intrinsic milestones](learning/MILESTONES.md): 12 background/preliminaries and 18 narrative/innovation targets. The final milestones connect the constructions and the guessing-score corollary to the resource frontier. Primary stabilizer, uncertainty and recovery sources remain separately attributed research references.
+The single educational anchor shared with Lattice Memory Certification is **John Watrous, *The Theory of Quantum Information* (2018)**. Follow the [learning guide](learning/README.md), [source-to-project bridge](learning/WATROUS_BRIDGE.md), and [30 project-intrinsic milestones](learning/MILESTONES.md): 12 background/preliminaries and 18 narrative/innovation targets. The final milestones connect the constructions and the guessing-score corollary to the resource frontier. The [thermal reading route](learning/THERMAL_ROUTE.md) extends those same milestones to the channel-dependent comparison. Primary stabilizer, uncertainty and recovery sources remain separately attributed research references.
 
 [The LLM reading guide](llms.txt) maps scientific questions to authoritative files.
 
@@ -144,7 +163,7 @@ python3 verification/run_all.py
 python3 verification/check_learning.py
 ```
 
-The scientific checks cover Pauli-algebra and channel-rank identities, the exact finite-depth scalar optimization, the syndrome archive and workspace schedule, the explicit five-qubit recovery, the guessing-score transfer with its prior-recovery comparison, and the exponential-moment bounds with exact finite certificates. The learning check verifies the 30-milestone route and local links. [Verification](verification/README.md) records the environment, expected outputs, and scope.
+The scientific checks cover Pauli-algebra and channel-rank identities, the exact finite-depth scalar optimization, the syndrome archive and workspace schedule, the explicit five-qubit recovery, the guessing-score transfer with its prior-recovery comparison, and the exponential-moment bounds with exact finite certificates. The same entrypoint also runs the [thermal certificates](verification/thermal/README.md), including stationary records, deterministic code synthesis, conditional logical-error entropies, and two independent integer calculations of the native example. The learning check verifies the 30-milestone route and local links. [Verification](verification/README.md) records the environment, expected outputs, and scope.
 
 The [finite resource comparison](verification/Graph/README.md) provides the
 Python-generated width and processing curves, pinned dependencies, and a check
@@ -158,9 +177,9 @@ Finite computations validate the stated finite identities. General converses, co
 
 ## Scope
 
-All persistent qubits undergo independent depolarizing noise. Processing between noise layers is ideal and may be global. The constructions do not include extra noisy rounds proportional to elementary gate depth, geometric locality, or a protected external controller. Final recovery lies outside the charged storage interval.
+All persistent qubits undergo the independent product channel specified by the theorem. The depolarizing rank-contraction and matching laws retain that noise hypothesis; the thermal chapters give separate proofs for relaxation and dephasing. Processing between noise layers is ideal and may be global. The constructions do not include extra noisy rounds proportional to elementary gate depth, geometric locality, or a protected external controller. Final recovery lies outside the charged storage interval.
 
-All constructions protect arbitrary unknown inputs and their reference correlations. The zero-T construction pays exponential noisy width and uses unrestricted final nonlinear decoding. Five-qubit concatenation retains a polylogarithmic reliability overhead. Fixed-level inner protection extends the Tanner recovery bound to $`\gamma\le1/20`$. The width–gate frontier at short batches, optimal numerical T count, practical constants and hardware costs remain open.
+All constructions protect arbitrary unknown inputs and their reference correlations. The depolarizing zero-T archive pays exponential noisy width. Cold archives use polynomial width, with noisy history records and unrestricted final nonlinear decoding. Their full feasibility region and optimal width remain open. Five-qubit concatenation retains a polylogarithmic reliability overhead. Fixed-level inner protection extends the Tanner recovery bound to $`\gamma\le1/20`$. The width–gate frontier at short batches, optimal numerical T count, practical constants and hardware costs remain open.
 
 ## Purpose and contact
 

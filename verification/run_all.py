@@ -19,6 +19,7 @@ CHECKS = (
     ("tanner_memory", "verify_tanner_memory.py"),
     ("reliability", "verify_reliability.py"),
     ("reliability_examples", "certify_reliability_examples.py"),
+    ("thermal", "thermal/run_all.py"),
 )
 METADATA = {"python_version", "numpy_version"}
 

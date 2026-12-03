@@ -128,3 +128,11 @@ The [Tanner construction](../science/tanner_memory.md) replaces concatenation by
 Watrous supplies CPTP maps, partial traces and reference-stable channel comparison. Gu et al. supply the code and repeated-round decoder mechanism; passive LDPC and measurement-free correction are also prior ingredients. The fixed-circuit compilation and resource composition must be proved separately. The rank-extinction converse extends fixed-noise matching order to reliability-dominated payloads. The [uniform analysis](../science/weak_noise_tradeoff.md) gives the separate minimum-width and long-batch scales. Numerical coefficients, the full frontier and hardware performance remain open.
 
 The final [resource interpretation](../science/interpretation.md) also keeps the catastrophic whole-register replacement ceiling explicit. Gates cannot reconstruct a challenge after every persistent copy has been erased. The [milestone map](MILESTONES.md) ends by connecting that feasibility ceiling, the archive, both coherent constructions and the score-based corollary under one operational model.
+
+## Channel-dependent memory costs
+
+The [thermal route](THERMAL_ROUTE.md) uses the same textbook foundations: CPTP maps and replacement channels, Choi-state fidelity, trace distance and diamond norm, and entanglement-breaking channels. The [thermal model](../science/thermal_model.md) derives the channel factorization and feasibility comparison.
+
+The source-to-project steps are the [stationary cold record and native conditional-history proof](../science/cold_archive.md), the [conditional logical Pauli entropy construction](../science/thermal_inner_codes.md), and the [transverse-mass converse](../science/thermal_converses.md). These are not attributed to Watrous as textbook results. The dephrasure formula and dual-rail construction retain their own primary citations.
+
+The [finite example](../science/thermal_examples.md) makes the Choi convention concrete: its matrix is normalized to trace one, the reference marginal is maximally mixed, and half-diamond error is certified from an exact rational comparison. The cold construction and depolarizing converse use the same endpoint convention but different channels.

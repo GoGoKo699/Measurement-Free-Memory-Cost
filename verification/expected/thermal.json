@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "channel_algebra.py",
+      "status": "PASS",
+      "reference_output": "verification/thermal/expected/channel_algebra_results.json"
+    },
+    {
+      "check": "thermal_envelopes.py",
+      "status": "PASS",
+      "reference_output": "verification/thermal/expected/thermal_envelopes_results.json"
+    },
+    {
+      "check": "stationary_record.py",
+      "status": "PASS",
+      "reference_output": "verification/thermal/expected/stationary_record_results.json"
+    },
+    {
+      "check": "stabilizer_compiler.py",
+      "status": "PASS",
+      "reference_output": "verification/thermal/expected/stabilizer_10_1_3_certificate.json"
+    },
+    {
+      "check": "repetition_extension.py",
+      "status": "PASS",
+      "reference_output": null
+    },
+    {
+      "check": "steane_rate_certificate.py",
+      "status": "PASS",
+      "reference_output": "verification/thermal/expected/steane_rate_certificate_results.json"
+    },
+    {
+      "check": "fixed_memory.py",
+      "status": "PASS",
+      "reference_output": "verification/thermal/expected/fixed_memory_results.json"
+    },
+    {
+      "check": "exact_fixed_memory.py",
+      "status": "PASS",
+      "reference_output": "verification/thermal/expected/exact_fixed_memory_results.json"
+    },
+    {
+      "check": "audit_fixed_memory.py",
+      "status": "PASS",
+      "reference_output": null
+    }
+  ],
+  "scope": "Finite channel/record/code identities and exact certificates; general theorems use the written proofs.",
+  "native_half_diamond_upper_less_than": "0.0178685",
+  "steane_score_interval": [
+    "0.000164603598007",
+    "0.000164603598019"
+  ]
+}

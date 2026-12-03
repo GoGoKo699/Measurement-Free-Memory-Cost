@@ -1,5 +1,7 @@
 # Memory model and scientific results
 
+This chapter states the depolarizing baseline. The same live-width, fixed-control, and endpoint conventions also define the [thermal model](thermal_model.md), whose channel-dependent constructions and converses have separate proofs. In particular, the logarithmic zero-T lifetime below is a depolarizing result.
+
 ## The question
 
 A quantum memory must remove errors while retaining the unknown state and its entanglement with other systems. Supplying clean qubits removes entropy. Processing the syndrome determines which correction to apply. This project asks how much non-Clifford processing is necessary when that processing must occur inside the noisy device, without a protected external classical controller.
@@ -285,6 +287,9 @@ Then the same limiting hypotheses give
 The [full proof and finite-width version](guessing_decay.md) retain the initial width and count every prescribed gate slot. The improvement comes from the noise-profile composition, without improving the branchwise guessing theorem.
 
 ## 5. Reading and verification routes
+
+For the noise-dependent comparison, continue to [relaxation and dephasing](thermal_model.md), the [native cold archive](cold_archive.md), [finite inner codes](thermal_inner_codes.md), and [thermal converses](thermal_converses.md). The [17-qubit native example](thermal_examples.md) connects that route to exact finite certificates.
+
 
 Read [Binary Pauli envelopes](pauli_envelopes.md) for the forgetting proof, then [Control cost](control_cost.md) for the fidelity bottleneck and gate budgets and [Reliability processing](reliability_processing.md) for the absorbing-extinction argument and all-payload fixed-noise matching law. The constructive chapters [Clifford quantum lifetime](clifford_lifetime.md), [five-qubit coherent recovery](coherent_recovery.md), and [Tanner memory](tanner_memory.md) establish the different ways to pay for storage. [Interpretation](interpretation.md) states the matching-order regime and the remaining questions about coefficients, finite constants and physical implementation.
 

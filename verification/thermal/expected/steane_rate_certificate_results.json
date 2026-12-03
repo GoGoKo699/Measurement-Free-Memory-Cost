@@ -1,0 +1,39 @@
+{
+  "native_b": "9/10",
+  "native_a_squared": "8/25",
+  "certificates": [
+    {
+      "name": "Shor_innerZ1_outerX3_dual",
+      "n": 3,
+      "k": 1,
+      "probability_denominator": 8000000,
+      "distinct_entropy_terms": 5,
+      "score_lower": "15707143897/250000000000000",
+      "score_upper": "6282857559/100000000000000",
+      "score_lower_decimal": 6.2828575588e-05,
+      "score_upper_decimal": 6.282857559e-05,
+      "rate_per_dualrail_lower": "15707143897/750000000000000",
+      "rate_per_dualrail_upper": "2094285853/100000000000000"
+    },
+    {
+      "name": "Steane_713",
+      "n": 7,
+      "k": 1,
+      "probability_denominator": 12800000000000000,
+      "distinct_entropy_terms": 20,
+      "score_lower": "164603598007/1000000000000000",
+      "score_upper": "164603598019/1000000000000000",
+      "score_lower_decimal": 0.000164603598007,
+      "score_upper_decimal": 0.000164603598019,
+      "rate_per_dualrail_lower": "164603598007/7000000000000000",
+      "rate_per_dualrail_upper": "23514799717/1000000000000000"
+    }
+  ],
+  "relative_rate_gain_lower": "18003588297/146600009710",
+  "relative_rate_gain_upper": "7715823563/62828575588",
+  "relative_rate_gain_decimal": [
+    0.12280755187270581,
+    0.12280755199030313
+  ],
+  "method": "All probabilities are exact integers; logarithms use rational atanh-series enclosures."
+}
