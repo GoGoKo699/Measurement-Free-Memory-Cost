@@ -45,7 +45,7 @@ The reference-stable error and endpoint conventions agree with [the baseline mod
 The physical noise factors as thermal amplitude damping followed by $`(1-d)\mathrm{id}+d\Delta_Z`$. Thermal damping is the mixture of downward damping and its bit-flip conjugate, with weights $`1-\tau,\tau`$. Downward damping has Kraus operators
 
 ```math
-K_0=\operatorname{diag}(1,\sqrt b),\qquad K_1=\sqrt p\,|0\rangle\langle1|.
+K_0=\mathrm{diag}(1,\sqrt b),\qquad K_1=\sqrt p\,|0\rangle\langle1|.
 ```
 
 Applying the maps to the matrix units verifies the factorization. Pure dephasing does not change computational-basis populations.
@@ -120,7 +120,7 @@ The upper bound attains half-diamond accuracy using the inherited code family. T
 and off-diagonal block $`pI_2`$. The first block has determinant $`p^2`$ and trace at most two, so the full frame lower bound is at least $`p^2/2`$. Tensoring gives, for any pure physical states $`u,v`$,
 
 ```math
-\operatorname{Tr}\!\left[
+\mathrm{Tr}\!\left[
 \mathcal A_p^{\otimes n}(|u\rangle\langle u|)
 \mathcal A_p^{\otimes n}(|v\rangle\langle v|)
 \right]\ge(p^2/2)^n.
@@ -200,7 +200,7 @@ Use a dilation
 ```
 
 with $`\|v\|^2=b`$, $`\|w\|^2=1-b`$, $`\langle e,v\rangle=a`$, and $`w\perp e,v`$.
-For input $`\operatorname{diag}(1-t,t)`$, as $`t\downarrow0`$,
+For input $`\mathrm{diag}(1-t,t)`$, as $`t\downarrow0`$,
 
 ```math
 S(\text{output})=bt\ln(1/t)+O(t),\qquad

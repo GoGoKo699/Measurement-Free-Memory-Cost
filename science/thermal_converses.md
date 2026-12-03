@@ -8,7 +8,7 @@ The physical channel has Bloch action
 
 ```math
 \mathcal E:(x,y,z)\longmapsto(ax,ay,bz+c),
-\qquad 0\le a<1,\quad 0\le b\le1,\quad b+|c|\le1.
+\qquad 0\le a\lt 1,\quad 0\le b\le1,\quad b+|c|\le1.
 ```
 
 Each complete layer applies this channel independently at every allocated site, with independent environments at different layers. The channel is understood to be CPTP. For the thermal family, $`a^2\le b`$ and $`c=(1-b)(1-2\tau)`$, which ensure these conditions. Write $`K=2^k`$, with $`k\ge1`$, and let $`\Omega_K`$ be the normalized maximally entangled projector. For the recovered logical channel $`\Lambda`$,
@@ -16,7 +16,7 @@ Each complete layer applies this channel independently at every allocated site, 
 ```math
 e_\diamond=\tfrac12\|\Lambda-\mathrm{id}_K\|_\diamond,
 \qquad
-F_e=\operatorname{Tr}[\Omega_K(\mathrm{id}\otimes\Lambda)(\Omega_K)].
+F_e=\mathrm{Tr}[\Omega_K(\mathrm{id}\otimes\Lambda)(\Omega_K)].
 ```
 
 A half-diamond guarantee $`e_\diamond\le\epsilon`$ implies $`F_e\ge1-\epsilon`$. All logarithms are natural unless a base is displayed.
@@ -25,10 +25,10 @@ A half-diamond guarantee $`e_\diamond\le\epsilon`$ implies $`F_e\ge1-\epsilon`$.
 
 | Channel regime | Necessary resource bound | Constructive comparison and remaining gap |
 |---|---|---|
-| Any thermal channel with $`a<1`$ | The coherence budget in Section 2; at fixed payload and fidelity, $`m_T=\Omega(D2^{-n})-O(1)`$ | For pure damping, the resulting zero-$`T`$ lifetime upper bound is exponential in width; a sharp general lifetime law remains open. |
-| Nonpure equilibrium, finite relaxation | $`m_T=\Omega(D)-O(n)`$ at fixed rates and fidelity, by Section 4 | This holds for every $`0<\tau<1`$; it alone gives a linear, rather than logarithmic, zero-$`T`$ lifetime upper bound. |
-| $`0<a\le b<1`$, at any equilibrium | The finite-interval bound in Section 5; at fixed rates, zero-$`T`$ width is $`\Omega(D[k+\ln(D/\epsilon)])`$ | At weak cold noise, the archive upper bound has one additional logarithm for fixed payload and accuracy. |
-| Pure dephasing, $`b=1`$, $`0<a<1`$ | $`n_0=\Theta_{a,\epsilon_0}(D[k+\ln(D/\epsilon)])`$ | Section 6 gives both directions for $`0<\epsilon\le\epsilon_0<1/2`$. |
+| Any thermal channel with $`a\lt 1`$ | The coherence budget in Section 2; at fixed payload and fidelity, $`m_T=\Omega(D2^{-n})-O(1)`$ | For pure damping, the resulting zero-$`T`$ lifetime upper bound is exponential in width; a sharp general lifetime law remains open. |
+| Nonpure equilibrium, finite relaxation | $`m_T=\Omega(D)-O(n)`$ at fixed rates and fidelity, by Section 4 | This holds for every $`0\lt \tau\lt 1`$; it alone gives a linear, rather than logarithmic, zero-$`T`$ lifetime upper bound. |
+| $`0\lt a\le b\lt 1`$, at any equilibrium | The finite-interval bound in Section 5; at fixed rates, zero-$`T`$ width is $`\Omega(D[k+\ln(D/\epsilon)])`$ | At weak cold noise, the archive upper bound has one additional logarithm for fixed payload and accuracy. |
+| Pure dephasing, $`b=1`$, $`0\lt a\lt 1`$ | $`n_0=\Theta_{a,\epsilon_0}(D[k+\ln(D/\epsilon)])`$ | Section 6 gives both directions for $`0\lt \epsilon\le\epsilon_0\lt 1/2`$. |
 | A positive free-residual depolarizing rate, as specified in Section 7 | Depolarizing gate converses transfer, and zero-$`T`$ lifetime is at most logarithmic in width | At fixed sufficiently weak noise the corresponding gate and lifetime orders match constructive upper bounds. |
 
 Feasibility and processing cost are separate questions. The [cold feasibility boundary](thermal_model.md) determines when arbitrarily accurate storage is possible with unrestricted processing. The bounds here condition on a protocol meeting its stated fidelity target.
@@ -98,11 +98,11 @@ Let $`\Delta`$ completely dephase every live physical qubit in the computational
 The normalized Pauli formula for entanglement fidelity is
 
 ```math
-F_e(\Lambda)=\frac1{K^3}\sum_P\operatorname{Tr}[P\Lambda(P)].
+F_e(\Lambda)=\frac1{K^3}\sum_P\mathrm{Tr}[P\Lambda(P)].
 \qquad\text{(T3)}
 ```
 
-For example, it follows by using the Hilbert–Schmidt orthonormal basis $`P/\sqrt K`$ in $`F_e=K^{-2}\operatorname{Tr}_{\rm sup}\Lambda`$; the superoperator identity is proved in [Lemma C2a](control_cost.md#lemma-c2a--superoperator-rank-and-bell-entanglement-fidelity).
+For example, it follows by using the Hilbert–Schmidt orthonormal basis $`P/\sqrt K`$ in $`F_e=K^{-2}\mathrm{Tr}_{\rm sup}\Lambda`$; the superoperator identity is proved in [Lemma C2a](control_cost.md#lemma-c2a--superoperator-rank-and-bell-entanglement-fidelity).
 
 Every prefix is CPTP, so $`\|\mathcal C_{\rm prefix}(P)\|_1\le K`$. The identity terms cancel in the comparison with the dephased-cut channel. Hence
 
@@ -143,17 +143,17 @@ Clifford conjugation permutes Pauli labels up to sign and preserves their coeffi
 
 ```math
 \mathcal R_{\sigma,A}^{\dagger}(P_A\otimes P_B)
-=\operatorname{Tr}(\sigma P_A)I_A\otimes P_B.
+=\mathrm{Tr}(\sigma P_A)I_A\otimes P_B.
 ```
 
-Since $`|\operatorname{Tr}(\sigma P_A)|\le1`$, replacements are nonexpansive. This argument includes joint preparation of an entangled or nonstabilizer state on $`A`$. Preparations, discards, and variable width can be handled by padding with counted unused slots. A $`T/T^\dagger`$ conjugates a Pauli to at most two Paulis with total absolute coefficient at most $`\sqrt2`$, so it multiplies $`B`$ by at most that factor.
+Since $`|\mathrm{Tr}(\sigma P_A)|\le1`$, replacements are nonexpansive. This argument includes joint preparation of an entangled or nonstabilizer state on $`A`$. Preparations, discards, and variable width can be handled by padding with counted unused slots. A $`T/T^\dagger`$ conjugates a Pauli to at most two Paulis with total absolute coefficient at most $`\sqrt2`$, so it multiplies $`B`$ by at most that factor.
 
 ### 2.3 The potential has a floor and a cap
 
 Each $`O_P`$ is the adjoint image of a norm-one Hermitian operator under a CPTP suffix. Its operator norm is therefore at most one. Pauli orthogonality gives
 
 ```math
-\sum_Q|x_Q|^2=2^{-n}\operatorname{Tr}(O_P^2)\le1.
+\sum_Q|x_Q|^2=2^{-n}\mathrm{Tr}(O_P^2)\le1.
 ```
 
 There are $`4^n`$ Pauli labels. Cauchy–Schwarz yields $`\|O_P\|_{\mathcal P,1}\le2^n`$, and consequently $`B\le H`$ at every cut.
@@ -162,7 +162,7 @@ The identity contribution to (T3) is exactly $`K`$. Thus
 
 ```math
 K^3F_e-K
-=\sum_{P\ne I}\operatorname{Tr}[O_P\mathcal C_{\rm prefix}(P)]
+=\sum_{P\ne I}\mathrm{Tr}[O_P\mathcal C_{\rm prefix}(P)]
 \le KB,
 ```
 
@@ -222,7 +222,7 @@ The direct bounded-potential inequality (T2) gives stronger constants at large $
 m_T=\Omega(D2^{-n})-O(1).
 ```
 
-In particular, if $`n\le C\log_2D+O(1)`$ with $`0<C<1`$, then $`m_T=\Omega(D^{1-C})`$ whenever that width otherwise permits the target accuracy. This does not give a growing lower bound from the width assumption alone when $`C\ge1`$. The matching $`\Omega(D\log D)`$ law at a sufficiently large logarithmic width remains open for pure amplitude damping.
+In particular, if $`n\le C\log_2D+O(1)`$ with $`0\lt C\lt 1`$, then $`m_T=\Omega(D^{1-C})`$ whenever that width otherwise permits the target accuracy. This does not give a growing lower bound from the width assumption alone when $`C\ge1`$. The matching $`\Omega(D\log D)`$ law at a sufficiently large logarithmic width remains open for pure amplitude damping.
 
 ### A suffix-sensitive multiplicative bound
 
@@ -240,10 +240,10 @@ This form retains information about the final decoder. The bounded-potential for
 
 ### Theorem T2 — Warm-channel interval budget
 
-Assume $`0<\tau<1`$, finite relaxation with $`b<1`$, and $`a<1`$. Put
+Assume $`0\lt \tau\lt 1`$, finite relaxation with $`b\lt 1`$, and $`a\lt 1`$. Put
 
 ```math
-q_* = \max\{a,b+|c|\}<1.
+q_* = \max\{a,b+|c|\}\lt 1.
 ```
 
 For any recovered Bell fidelity $`F_e>K^{-2}`$, every interval of $`L`$ complete noise layers and $`m_I`$ counted gates obeys
@@ -280,18 +280,18 @@ This theorem covers every nonpure equilibrium in the finite-relaxation family. I
 ## 5. Dephasing or sufficiently strong transverse decay
 
 A different argument gives a stronger reliability-sensitive bound when
-$`0<a\le b<1`$ at any equilibrium, and for pure dephasing $`b=1`$, $`0<a<1`$. At fixed physical round duration, $`a\le b`$ means $`T_2\le T_1`$. Pure damping with $`a=\sqrt b>b`$ is outside the first case.
+$`0\lt a\le b\lt 1`$ at any equilibrium, and for pure dephasing $`b=1`$, $`0\lt a\lt 1`$. At fixed physical round duration, $`a\le b`$ means $`T_2\le T_1`$. Pure damping with $`a=\sqrt b>b`$ is outside the first case.
 
 ### Theorem T3 — Entanglement-breaking interval bound
 
-Suppose $`F_e\ge1-\epsilon`$ with $`0<\epsilon<1-2^{-k}`$. Set
+Suppose $`F_e\ge1-\epsilon`$ with $`0\lt \epsilon\lt 1-2^{-k}`$. Set
 
 ```math
 \delta=\frac{\epsilon}{1-2^{-k}},\qquad
 \theta=
 \begin{cases}
-1-b,&0<a\le b<1,\\
-1-a,&b=1,\ 0<a<1.
+1-b,&0\lt a\le b\lt 1,\\
+1-a,&b=1,\ 0\lt a\lt 1.
 \end{cases}
 ```
 
@@ -307,11 +307,11 @@ For any interval of $`L\ge1`$ complete noise layers and $`m_I`$ counted gates,
 \qquad\text{(T11)}
 ```
 
-**Proof.** If $`a\le b`$, define $`\sigma_\tau=\operatorname{diag}(1-\tau,\tau)`$ and
+**Proof.** If $`a\le b`$, define $`\sigma_\tau=\mathrm{diag}(1-\tau,\tau)`$ and
 
 ```math
 \mathcal D_u=\frac{1+u}{2}\mathrm{id}
-+\frac{1-u}{2}\operatorname{Ad}_Z.
++\frac{1-u}{2}\mathrm{Ad}_Z.
 ```
 
 The local thermal channel is exactly
@@ -354,7 +354,7 @@ For the payload term, let $`2s`$ be the symplectic rank of $`V`$. The kernel of 
 This is the secant bound on $`0\le h\le k`$ and is trivial for $`h\ge k`$. Stopped branches satisfy the same bound with bookkeeping $`h=0`$. Averaging at every cut gives
 $`\mathbb E[\mathbf1_{\mathrm{live}_j}h_j]\ge k(1-\delta)`$. Combining the payload and hazard estimates with rank telescoping proves (T11). $`\square`$
 
-At fixed $`\theta>0`$, $`0<\epsilon\le\epsilon_0<1/2`$, and $`n\le C[k+\ln(D/\epsilon)]`$, equation (T11) implies
+At fixed $`\theta>0`$, $`0\lt \epsilon\le\epsilon_0\lt 1/2`$, and $`n\le C[k+\ln(D/\epsilon)]`$, equation (T11) implies
 
 ```math
 m_T=\Omega\!\left(D[k+\ln(D/\epsilon)]\right)
@@ -374,7 +374,7 @@ The one-logarithm gap is an open archive-efficiency problem.
 
 ## 6. Pure dephasing has a sharp zero-T law
 
-Fix $`0<a<1`$, $`b=1`$, and $`0<\epsilon\le\epsilon_0<1/2`$. Let $`n_0(k,D,\epsilon)`$ be the least width with zero counted gates. Then
+Fix $`0\lt a\lt 1`$, $`b=1`$, and $`0\lt \epsilon\le\epsilon_0\lt 1/2`$. Let $`n_0(k,D,\epsilon)`$ be the least width with zero counted gates. Then
 
 ```math
 \boxed{
@@ -386,7 +386,7 @@ n_0(k,D,\epsilon)
 
 The lower bound follows from Theorem T3. Indeed, $`\delta\le2\epsilon`$ and $`1-\delta\ge1-2\epsilon_0>0`$. The reliability logarithm in (T11) differs from $`\ln(D/\epsilon)`$ by a bounded additive term, which the payload term $`k\ge1`$ absorbs.
 
-For achievability, one physical round is independent $`Z`$ noise with probability $`p_Z=(1-a)/2<1/2`$. Choose $`p_Z<q<1/2`$. Take a uniformly random binary $`k`$-dimensional subspace $`C\le\mathbb F_2^r`$ with parity-check matrix $`H_C`$. Its $`r-k`$ independent rows define $`X`$-type stabilizers and an $`[[r,k]]`$ quantum code. A $`Z`$ error $`e`$ has syndrome $`H_Ce`$.
+For achievability, one physical round is independent $`Z`$ noise with probability $`p_Z=(1-a)/2\lt 1/2`$. Choose $`p_Z\lt q\lt 1/2`$. Take a uniformly random binary $`k`$-dimensional subspace $`C\le\mathbb F_2^r`$ with parity-check matrix $`H_C`$. Its $`r-k`$ independent rows define $`X`$-type stabilizers and an $`[[r,k]]`$ quantum code. A $`Z`$ error $`e`$ has syndrome $`H_Ce`$.
 
 There are at most $`2^{rh_2(q)}`$ error strings of weight at most $`qr`$. For two distinct strings, their difference belongs to $`C`$ with probability
 
@@ -417,7 +417,7 @@ This section gives explicit sufficient regimes for transferring the stronger [de
 
 ### 7.1 A Pauli-and-reset residual
 
-Assume $`0<b<1`$, $`0<a\le\sqrt b`$, and $`0<\tau<1`$. Set
+Assume $`0\lt b\lt 1`$, $`0\lt a\le\sqrt b`$, and $`0\lt \tau\lt 1`$. Set
 
 ```math
 h=\min\{1-b,1+b-2a\},\qquad
@@ -433,7 +433,7 @@ If $`\eta>0`$, the channel factors as
 \qquad\text{(T13)}
 ```
 
-where $`\mathcal F`$ is a convex mixture of Pauli conjugations and fixed-state replacements. To prove this, let $`\sigma_c`$ be the computational-basis pure state with Bloch $`z`$ coordinate $`\operatorname{sgn}(c)`$, with arbitrary choice when $`c=0`$. Define
+where $`\mathcal F`$ is a convex mixture of Pauli conjugations and fixed-state replacements. To prove this, let $`\sigma_c`$ be the computational-basis pure state with Bloch $`z`$ coordinate $`\mathrm{sgn}(c)`$, with arbitrary choice when $`c=0`$. Define
 
 ```math
 w_I=(1-h+2a+b)/4,\qquad
@@ -449,7 +449,7 @@ The weights are nonnegative and sum to $`1-h`$. Their affine Bloch matrices give
 ```math
 \mathcal E=\eta\mathcal R_{I/2}
 +|c|\mathcal R_{\sigma_c}
-+\sum_{P\in\{I,X,Y,Z\}}w_P\operatorname{Ad}_P.
++\sum_{P\in\{I,X,Y,Z\}}w_P\mathrm{Ad}_P.
 ```
 
 Dividing the last two terms by $`1-\eta`$ defines the trace-preserving $`\mathcal F`$ in (T13). If $`a\le b`$, this rate is
@@ -472,7 +472,7 @@ Put $`p=1-b`$, $`d=[a-b]_+`$, and
 When $`\eta_{\rm aux}>0`$, all Bell-based depolarizing gate converses transfer at rate $`\eta_{\rm aux}`$ with comparison width $`n+1`$. For $`a>b`$, the condition is equivalently
 
 ```math
-a<b+(1-b)\sqrt{\tau(1-\tau)}.
+a\lt b+(1-b)\sqrt{\tau(1-\tau)}.
 ```
 
 For $`a\le b`$, the rate agrees with Section 7.1. For $`a>b`$, let
@@ -517,13 +517,13 @@ D\le
 \qquad\text{(T15)}
 ```
 
-For the following matching comparisons take $`0<\epsilon\le\epsilon_0<1/2`$. At fixed sufficiently weak channel parameters, the [thermal upper transfer](thermal_model.md#3-fixed-schedule-transfer-of-constructive-upper-bounds) and the [depolarizing archive](clifford_lifetime.md) give the matching zero-$`T`$ lifetime $`\Theta(\ln n)`$ for fixed payload and accuracy. The [depolarizing long-duration gate theorem](weak_noise_tradeoff.md#3-gate-lower-bound-and-matching-scale), together with the same upper transfer, gives
+For the following matching comparisons take $`0\lt \epsilon\le\epsilon_0\lt 1/2`$. At fixed sufficiently weak channel parameters, the [thermal upper transfer](thermal_model.md#3-fixed-schedule-transfer-of-constructive-upper-bounds) and the [depolarizing archive](clifford_lifetime.md) give the matching zero-$`T`$ lifetime $`\Theta(\ln n)`$ for fixed payload and accuracy. The [depolarizing long-duration gate theorem](weak_noise_tradeoff.md#3-gate-lower-bound-and-matching-scale), together with the same upper transfer, gives
 
 ```math
 m_T=\Theta\!\left(D[k+\ln(D/\epsilon)]\right)
 ```
 
-at a sufficiently large fixed multiple of $`k+\ln(D/\epsilon)`$ physical width. Constants may depend on the physical channel and on the chosen code family. For a version uniform in weak noise, set $`g=1-(2a+b)/3`$, assume $`0<g\le1/20`$, and require $`\eta_{\rm eff}\ge c_0g`$ for fixed $`c_0>0`$. Then, at the width scale $`W_g=k+\ln((1+gD)/\epsilon)`$ and sufficiently large $`gD`$, the matching gate order is $`gDW_g`$. The inequalities $`\eta_{\rm eff}\le\min(1-b,1+b-2a)\le g`$ align the two noise scales.
+at a sufficiently large fixed multiple of $`k+\ln(D/\epsilon)`$ physical width. Constants may depend on the physical channel and on the chosen code family. For a version uniform in weak noise, set $`g=1-(2a+b)/3`$, assume $`0\lt g\le1/20`$, and require $`\eta_{\rm eff}\ge c_0g`$ for fixed $`c_0>0`$. Then, at the width scale $`W_g=k+\ln((1+gD)/\epsilon)`$ and sufficiently large $`gD`$, the matching gate order is $`gDW_g`$. The inequalities $`\eta_{\rm eff}\le\min(1-b,1+b-2a)\le g`$ align the two noise scales.
 
 These are sufficient parameter regimes. The rates vanish or become unusable in part of the cold and warm parameter space. In particular, positive temperature alone gives Theorem T2, not an unconditional logarithmic zero-$`T`$ lifetime theorem. Pure damping at a pure equilibrium is not covered by the depolarizing transfers; its universal bound is Theorem T1.
 

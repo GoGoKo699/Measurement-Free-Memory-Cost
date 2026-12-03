@@ -63,7 +63,7 @@ c_Z\approx-3.7490252773\times10^{-7}.
 These decimals describe an exactly rational Choi certificate; all 16 entries are in the [exact certificate](../verification/thermal/expected/exact_fixed_memory_results.json).
 
 For an analytic error bound, Pauli-twirl the recovered logical channel only as a mathematical comparison. That comparison channel has half-diamond error $`1-F_e`$. Its difference from the actual recovered channel is
-$`A\mapsto\operatorname{Tr}(A)c_Z Z/2`$, with diamond norm $`|c_Z|`$. Therefore
+$`A\mapsto\mathrm{Tr}(A)c_Z Z/2`$, with diamond norm $`|c_Z|`$. Therefore
 
 ```math
 1-F_e\le e_\diamond

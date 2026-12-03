@@ -19,10 +19,10 @@ One physical layer has Bloch action
 ```math
 \mathcal E:(x,y,z)\longmapsto(ax,ay,bz+1-b),\qquad
 b=e^{-\Delta/T_1},\quad a=e^{-\Delta/T_2},\quad
-0<a\le\sqrt b.
+0\lt a\le\sqrt b.
 ```
 
-Here $`\Delta>0`$ is the layer duration and $`\tau=0`$. Define
+Here $`\Delta\gt 0`$ is the layer duration and $`\tau=0`$. Define
 
 ```math
 p=1-b,\qquad d_\phi=1-\frac a{\sqrt b},\qquad
@@ -44,8 +44,8 @@ All logarithms below are natural except $`\log_2`$. The functions $`h_{\mathrm{n
 Assume
 
 ```math
-\tau=0,\qquad 0<b<1,\qquad 0<g\le\frac1{192},\qquad
-k,D\ge1,\qquad 0<\epsilon<\frac12.
+\tau=0,\qquad 0\lt b\lt 1,\qquad 0\lt g\le\frac1{192},\qquad
+k,D\ge1,\qquad 0\lt \epsilon\lt \frac12.
 ```
 
 Choose data batches of length at most
@@ -58,9 +58,9 @@ h_d=\min\!\left\{D,\left\lfloor\frac1{192g}\right\rfloor\right\},
 Put
 
 ```math
-R_0=1-h_2(1/8)-\frac18\log_2 3>0,
+R_0=1-h_2(1/8)-\frac18\log_2 3\gt 0,
 \qquad
-c_*=\frac{\ln64}{16}-h_{\mathrm{nat}}(1/16)>0,
+c_*=\frac{\ln64}{16}-h_{\mathrm{nat}}(1/16)\gt 0,
 ```
 
 ```math
@@ -83,7 +83,7 @@ Define
 A_D=1+\frac{2pD}{\ln2}.
 ```
 
-When $`M>0`$, choose
+When $`M\gt 0`$, choose
 
 ```math
 r=\left\lceil\max\left\{
@@ -129,7 +129,7 @@ The cutoff $`g\le1/192`$ is a sufficient range obtained from the elementary norm
 Let $`\mathcal A_p`$ be downward amplitude damping, with Kraus operators
 
 ```math
-K_0=\operatorname{diag}(1,\sqrt{1-p}),\qquad
+K_0=\mathrm{diag}(1,\sqrt{1-p}),\qquad
 K_1=\sqrt p\,|0\rangle\langle1|.
 ```
 
@@ -174,13 +174,13 @@ Controls on disjoint archive registers do not interrupt this product data channe
 
 ### 2.2 Product-noise correction without a twirl
 
-Let $`\mathcal V`$ encode a distance-$`>2w`$ stabilizer code, and let $`\mathcal R`$ be its Pauli syndrome recovery. For every syndrome attained by a Pauli of weight at most $`w`$, choose a corresponding correctable representative. For all other syndromes choose any Pauli with the required syndrome. This recovery corrects every CPTP error supported on at most $`w`$ sites.
+Let $`\mathcal V`$ encode a distance-$`\gt 2w`$ stabilizer code, and let $`\mathcal R`$ be its Pauli syndrome recovery. For every syndrome attained by a Pauli of weight at most $`w`$, choose a corresponding correctable representative. For all other syndromes choose any Pauli with the required syndrome. This recovery corrects every CPTP error supported on at most $`w`$ sites.
 
 For product noise $`\mathcal N=\bigotimes_{i=1}^m\mathcal N_i`$ with $`\|\mathcal N_i-\mathrm{id}\|_\diamond\le\nu`$, put $`\Delta_i=\mathcal N_i-\mathrm{id}`$. Multilinear expansion gives
 
 ```math
 \|\mathcal R\mathcal N\mathcal V-\mathrm{id}\|_\diamond
-\le\sum_{j>w}\binom mj\nu^j.
+\le\sum_{j\gt w}\binom mj\nu^j.
 ```
 
 Every nonempty term supported on at most $`w`$ sites vanishes. To see this for the non-CP maps $`\Delta_i`$, expand each as $`\mathcal N_i-\mathrm{id}`$. Every resulting subset channel is corrected exactly, and the signed coefficients sum to zero. For the remaining terms, diamond-norm contractivity and tensor multiplicativity give the displayed estimate.
@@ -188,13 +188,13 @@ Every nonempty term supported on at most $`w`$ sites vanishes. To see this for t
 For $`w=\lfloor m/16\rfloor`$ and $`\nu\le1/64`$,
 
 ```math
-\sum_{j>w}\binom mj\nu^j\le e^{-c_*m}.
+\sum_{j\gt w}\binom mj\nu^j\le e^{-c_*m}.
 ```
 
-Indeed, put $`q=1/16`$ and $`z=q/[\nu(1-q)]>1`$. Since an integer $`j>w`$ satisfies $`j>qm`$,
+Indeed, put $`q=1/16`$ and $`z=q/[\nu(1-q)]\gt 1`$. Since an integer $`j\gt w`$ satisfies $`j\gt qm`$,
 
 ```math
-\sum_{j>w}\binom mj\nu^j
+\sum_{j\gt w}\binom mj\nu^j
 \le z^{-qm}(1+\nu z)^m
 =\exp\{m[h_{\mathrm{nat}}(q)+q\ln\nu]\}.
 ```
@@ -216,8 +216,8 @@ where $`F_h`$ is a tensor-product Pauli and $`\rho_h`$ is a positive, possibly u
 In this virtual frame, the next native batch becomes
 
 ```math
-\mathcal N_h=\operatorname{Ad}_{F_h^\dagger}\circ
-\mathcal N\circ\operatorname{Ad}_{F_h}.
+\mathcal N_h=\mathrm{Ad}_{F_h^\dagger}\circ
+\mathcal N\circ\mathrm{Ad}_{F_h}.
 ```
 
 It remains a product of local channels with unchanged local diamond distances from the identity. A fixed Pauli representative for the incremental syndrome updates the virtual frame. This update is bookkeeping for the proof and endpoint recovery; no conditional gate is applied during storage.
@@ -232,7 +232,7 @@ Thus, for the current logical-reference marginal $`\rho=\sum_h\rho_h`$,
 
 ```math
 \left\|\sum_h(\Lambda_h\otimes\mathrm{id})(\rho_h)-\rho\right\|_1
-\le e^{-c_*m}\sum_h\operatorname{Tr}\rho_h
+\le e^{-c_*m}\sum_h\mathrm{Tr}\rho_h
 =e^{-c_*m}.
 ```
 
@@ -278,8 +278,8 @@ Suppose the effective batch survival is $`\beta`$, and put $`q=1-\beta`$. The ex
 
 ```math
 \lambda_A(v)=
-q^{\operatorname{wt}(v\oplus Av)}
-(q^2+\beta^2)^{\operatorname{wt}(v\wedge Av)}.
+q^{\mathrm{wt}(v\oplus Av)}
+(q^2+\beta^2)^{\mathrm{wt}(v\wedge Av)}.
 ```
 
 Each folded coordinate is the XOR of two independently thinned bits. An exclusive one vanishes with probability $`q`$; a pair of ones gives zero with probability $`q^2+\beta^2`$. Distinct coordinates use disjoint pairs of physical noise variables.
@@ -287,8 +287,8 @@ Each folded coordinate is the XOR of two independently thinned bits. An exclusiv
 Since $`q\le\sqrt{q^2+\beta^2}`$ and
 
 ```math
-\operatorname{wt}(v\oplus Av)+2\operatorname{wt}(v\wedge Av)
-=\operatorname{wt}(v)+\operatorname{wt}(Av)
+\mathrm{wt}(v\oplus Av)+2\mathrm{wt}(v\wedge Av)
+=\mathrm{wt}(v)+\mathrm{wt}(Av)
 \ge d_{\mathrm{rec}},
 ```
 
@@ -300,10 +300,10 @@ the extinction bound is
 
 Zero remains zero exactly. An invertible $`B`$ preserves zero versus nonzero. Choosing $`B=(I+A)^{-1}`$ also makes a refresh with no physical losses return the original word. The bound is uniform over the entering nonzero word, so it remains valid after conditioning on any prior record history or reference state.
 
-For any fixed $`0<b<1`$, refresh after each physical layer and define
+For any fixed $`0\lt b\lt 1`$, refresh after each physical layer and define
 
 ```math
-\kappa_b=-\frac12\ln\bigl((1-b)^2+b^2\bigr)>0.
+\kappa_b=-\frac12\ln\bigl((1-b)^2+b^2\bigr)\gt 0.
 ```
 
 The uniform one-step bound gives, over $`L`$ layers,
@@ -312,7 +312,7 @@ The uniform one-step bound gives, over $`L`$ layers,
 \Pr(\text{record loss})\le L e^{-\kappa_b d_{\mathrm{rec}}}.
 ```
 
-Using the matrix family below with $`d_{\mathrm{rec}}\ge r/10`$, a record of width $`2r=O_b(1+\ln(L/\eta))`$ has loss at most $`\eta`$. This fixed-channel bound applies throughout $`0<b<1`$; Section 3.3 strengthens its dependence on weak relaxation by predetermined batching.
+Using the matrix family below with $`d_{\mathrm{rec}}\ge r/10`$, a record of width $`2r=O_b(1+\ln(L/\eta))`$ has loss at most $`\eta`$. This fixed-channel bound applies throughout $`0\lt b\lt 1`$; Section 3.3 strengthens its dependence on weak relaxation by predetermined batching.
 
 ### 3.2 Deterministic matrix synthesis
 
@@ -321,20 +321,20 @@ Represent $`\mathbb F_{2^r}`$ in a fixed polynomial basis and let $`A_\alpha`$ b
 For every nonzero $`v`$, the product $`\alpha v`$ ranges without repetition over the field excluding $`0,v`$. Consequently, the average number of nonzero codewords of weight below $`d_{\mathrm{rec}}`$ is at most
 
 ```math
-\frac{\sum_{j<d_{\mathrm{rec}}}\binom{2r}{j}}{2^r-2}.
+\frac{\sum_{j\lt d_{\mathrm{rec}}}\binom{2r}{j}}{2^r-2}.
 ```
 
-For $`r\ge10`$, choose $`d_{\mathrm{rec}}=\lfloor r/5\rfloor`$. The numerator is at most $`2^{2r h_2(1/10)}`$, and $`h_2(1/10)<0.47`$, so this average is below one. Some $`\alpha`$ therefore gives the required distance. Select the first such element in a fixed enumeration. Also,
+For $`r\ge10`$, choose $`d_{\mathrm{rec}}=\lfloor r/5\rfloor`$. The numerator is at most $`2^{2r h_2(1/10)}`$, and $`h_2(1/10)\lt 0.47`$, so this average is below one. Some $`\alpha`$ therefore gives the required distance. Select the first such element in a fixed enumeration. Also,
 
 ```math
 d_{\mathrm{rec}}\ge r/10.
 ```
 
-One can deterministically enumerate an irreducible polynomial, field elements, and nonzero words in $`O(4^r\operatorname{poly}(r))`$ bit operations. This is exponential in record-block length and polynomial in the horizon/error ratio when $`r=O(\log(D/\epsilon))`$ with other parameters fixed. Each refresh uses $`O(r^2)`$ ideal CNOT/SWAP operations and no T gates.
+One can deterministically enumerate an irreducible polynomial, field elements, and nonzero words in $`O(4^r\mathrm{poly}(r))`$ bit operations. This is exponential in record-block length and polynomial in the horizon/error ratio when $`r=O(\log(D/\epsilon))`$ with other parameters fixed. Each refresh uses $`O(r^2)`$ ideal CNOT/SWAP operations and no T gates.
 
 ### 3.3 Predetermined batching with uniform weak-relaxation constants
 
-For $`1/2\le b<1`$, set
+For $`1/2\le b\lt 1`$, set
 
 ```math
 h_r=\left\lceil\frac{\ln(1/2)}{\ln b}\right\rceil,
@@ -349,7 +349,7 @@ The two record blocks are encoded at the start of the batch and left under nativ
 \qquad \kappa_*=\frac12\ln(8/5).
 ```
 
-For a record of age $`L=qh_r+\ell`$, $`0\le\ell<h_r`$, perform $`q`$ complete refreshes. If $`\ell>0`$, encode the final pair and expose it for the remaining $`\ell`$ layers. The endpoint tests whether the entire $`2r`$-wire pair is zero, without XOR-folding this incomplete batch. This nonlinear test belongs to the unrestricted final decoder.
+For a record of age $`L=qh_r+\ell`$, $`0\le\ell\lt h_r`$, perform $`q`$ complete refreshes. If $`\ell\gt 0`$, encode the final pair and expose it for the remaining $`\ell`$ layers. The endpoint tests whether the entire $`2r`$-wire pair is zero, without XOR-folding this incomplete batch. This nonlinear test belongs to the unrestricted final decoder.
 
 Conditional on a nonzero word before the residual batch, at least $`d_{\mathrm{rec}}`$ bits in its encoded pair were one. Since $`b^\ell\ge1/4`$, residual extinction is at most
 
@@ -404,7 +404,7 @@ The [record verifier](../verification/thermal/stationary_record.py) also compare
 Let $`E`$ be the set of nonzero binary Pauli labels on $`m`$ qubits of weight at most $`2w`$. Suppose
 
 ```math
-|E|\frac{2^{m+k}-1}{2^{2m}-1}<1.
+|E|\frac{2^{m+k}-1}{2^{2m}-1}\lt 1.
 ```
 
 A deterministic algorithm constructs an isotropic stabilizer subspace $`S`$ of dimension $`m-k`$ with $`E\cap S^\perp=\varnothing`$. The resulting stabilizer code has distance greater than $`2w`$.
@@ -425,7 +425,7 @@ This potential is the expected number of bad labels in the final normalizer unde
 Enumerate $`g\in S_j^\perp\setminus S_j`$ and select the first minimizing
 
 ```math
-\Phi(\operatorname{span}(S_j,g)).
+\Phi(\mathrm{span}(S_j,g)).
 ```
 
 The average over these $`g`$ equals $`\Phi(S_j)`$. Every final extension contains the same number $`2^{m-k}-2^j`$ of eligible vectors, and symmetry gives the same number of final extensions containing each eligible vector. Therefore the chosen potential never increases.
@@ -443,7 +443,7 @@ This proves the required deterministic code choice. To specify the decoder, enum
 
 ### 4.2 Exact implementation and complexity
 
-A straightforward enumeration costs $`O(16^m\operatorname{poly}(m))`$. The [included compiler](../verification/thermal/stabilizer_compiler.py) uses exact fast Walsh-Hadamard transforms to count all candidate commutations simultaneously.
+A straightforward enumeration costs $`O(16^m\mathrm{poly}(m))`$. The [included compiler](../verification/thermal/stabilizer_compiler.py) uses exact fast Walsh-Hadamard transforms to count all candidate commutations simultaneously.
 
 Set $`E_j=E\cap S_j^\perp`$. For each candidate $`g`$,
 
@@ -474,7 +474,7 @@ IIIXXIIXII
 XXIXXIIIXI
 ```
 
-The initial potential is exactly $`59363/69905<1`$. The [certificate](../verification/thermal/expected/stabilizer_10_1_3_certificate.json) verifies rank nine, pairwise commutation, and detection of all 435 weight-one and weight-two Pauli labels. The weight-three normalizer element `ZZIIIIXIII` lies outside the stabilizer span, so the logical distance is exactly three.
+The initial potential is exactly $`59363/69905\lt 1`$. The [certificate](../verification/thermal/expected/stabilizer_10_1_3_certificate.json) verifies rank nine, pairwise commutation, and detection of all 435 weight-one and weight-two Pauli labels. The weight-three normalizer element `ZZIIIIXIII` lies outside the stabilizer span, so the logical distance is exactly three.
 
 ## 5. Resource consequences
 

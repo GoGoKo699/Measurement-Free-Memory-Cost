@@ -26,7 +26,7 @@ The [cold archive chapter](cold_archive.md) supplies a deterministic stationary 
 For computational-basis repetition inner codes, a positive gap exists at some finite length exactly when
 
 ```math
-\boxed{a^4>b(1-b).}
+\boxed{a^4\gt b(1-b).}
 ```
 
 This is an exact positivity boundary for that repetition family. The underlying dephrasure coherent-information formula and repetition threshold are established channel results of Leditzky, Leung, and Smith [2]. The additional statement here is their realization as a repeated memory with noisy internal flags and syndromes, explicit physical chronology, and polynomial width. Section 6 also gives an exact finite certificate that a Steane inner code improves the conditional hashing rate at one parameter point.
@@ -39,7 +39,7 @@ Write the cold one-qubit channel as
 \mathcal E\!\begin{pmatrix}\rho_{00}&\rho_{01}\\\rho_{10}&\rho_{11}\end{pmatrix}
 =\begin{pmatrix}\rho_{00}+(1-b)\rho_{11}&a\rho_{01}\\
 a\rho_{10}&b\rho_{11}\end{pmatrix},
-\qquad 0<a^2\le b\le1.
+\qquad 0\lt a^2\le b\le1.
 ```
 
 Thus $`b=e^{-\Delta/T_1}`$ and $`a=e^{-\Delta/T_2}`$ in the conventions of the thermal model. Set
@@ -48,7 +48,7 @@ Thus $`b=e^{-\Delta/T_1}`$ and $`a=e^{-\Delta/T_2}`$ in the conventions of the t
 p=1-b,\qquad t=\frac{a^2}{b},\qquad z=\frac{1-t}{2}.
 ```
 
-All entropies use bits; $`\ln`$ denotes the natural logarithm. Let $`\mathcal Z_t`$ multiply off-diagonal matrix elements by $`t`$, and let $`\mathcal R_0(\rho)=|0\rangle\langle0|\operatorname{Tr}\rho`$.
+All entropies use bits; $`\ln`$ denotes the natural logarithm. Let $`\mathcal Z_t`$ multiply off-diagonal matrix elements by $`t`$, and let $`\mathcal R_0(\rho)=|0\rangle\langle0|\mathrm{Tr}\rho`$.
 
 Encode a source qubit and a blank flag wire by the Clifford map
 
@@ -196,14 +196,14 @@ Let $`\sigma_j`$ be the cumulative outer syndrome, with $`\sigma_0=0`$. The endp
 
 ```math
 \sigma_j\oplus\sigma_{j-1}
-=\operatorname{syn}_{\mathrm{out}}(L_j).
+=\mathrm{syn}_{\mathrm{out}}(L_j).
 ```
 
 Together with $`Y_j=(S_j,s_j)`$, this identifies the round's error whenever the conditional-typical decoder succeeds. The endpoint removes the product of the recovered Pauli errors and decodes the outer code. All nonlinear candidate selection, record zero-testing, and conditional corrections occur here. No internal computation of a syndrome-dependent logical representative is hidden in the construction.
 
 ### 3.3 One record construction for all fixed cold channels
 
-Use the stationary two-block record from [the cold archive chapter, Section 3](cold_archive.md#3-a-stationary-deterministic-classical-record), with a refresh after every physical layer. Its unbatched estimate holds for every fixed $`0<b<1`$, even outside that chapter's quantitative weak-noise data range.
+Use the stationary two-block record from [the cold archive chapter, Section 3](cold_archive.md#3-a-stationary-deterministic-classical-record), with a refresh after every physical layer. Its unbatched estimate holds for every fixed $`0\lt b<1`$, even outside that chapter's quantitative weak-noise data range.
 
 For completeness, choose an $`r\times r`$ binary matrix $`A`$ such that $`I+A`$ is invertible and the systematic code
 
@@ -217,17 +217,17 @@ A record of zero is $`v=0`$ and a record of one starts at $`v=e_1`$. Before a la
 
 ```math
 \lambda_A(v)
-=p^{\operatorname{wt}(v\oplus Av)}
-(p^2+b^2)^{\operatorname{wt}(v\wedge Av)}
+=p^{\mathrm{wt}(v\oplus Av)}
+(p^2+b^2)^{\mathrm{wt}(v\wedge Av)}
 \le(p^2+b^2)^{d_{\mathrm{rec}}/2}.
 ```
 
 The inequality follows from $`p\le\sqrt{p^2+b^2}`$ and
 
 ```math
-\operatorname{wt}(v\oplus Av)
-+2\operatorname{wt}(v\wedge Av)
-=\operatorname{wt}(v)+\operatorname{wt}(Av).
+\mathrm{wt}(v\oplus Av)
++2\mathrm{wt}(v\wedge Av)
+=\mathrm{wt}(v)+\mathrm{wt}(Av).
 ```
 
 Zero is preserved exactly. The extinction estimate is uniform over the entering nonzero word, including after conditioning on an arbitrary earlier history. Define
@@ -249,7 +249,7 @@ The fresh history bits at each intermediate round are
 =2qN-k.
 ```
 
-Consequently, with $`H_{\mathrm{arc}}=(D-1)(2qN-k)`$, a sufficient total width for $`0<b<1`$ is
+Consequently, with $`H_{\mathrm{arc}}=(D-1)(2qN-k)`$, a sufficient total width for $`0\lt b<1`$ is
 
 ```math
 \boxed{n=2qN+2rH_{\mathrm{arc}}+1.}
@@ -308,7 +308,7 @@ s_i=u_i\oplus u_1\quad(2\le i\le r),\qquad
 L_X=u_1,\qquad L_Z=\bigoplus_{i=1}^r v_i.
 ```
 
-Conditioned on the loss pattern $`S`$, erased sites have independent uniform $`u_i,v_i`$, while surviving sites have $`u_i=0`$ and independent $`v_i\sim\operatorname{Bernoulli}(z)`$.
+Conditioned on the loss pattern $`S`$, erased sites have independent uniform $`u_i,v_i`$, while surviving sites have $`u_i=0`$ and independent $`v_i\sim\mathrm{Bernoulli}(z)`$.
 
 | Loss pattern | Conditional logical entropy $`H(L\mid S,s)`$ |
 |---|---:|
@@ -331,7 +331,7 @@ Every fixed $`r`$ with $`I_r>0`$ meets Theorem 1. At $`r=1`$, this is the elemen
 2(1-b)+b\,h_2\left(\frac{1-a^2/b}{2}\right)<1.
 ```
 
-**Proposition 2 — exact repetition-family positivity.** Some finite repetition length has $`I_r>0`$ if and only if $`a^4>b(1-b)`$.
+**Proposition 2 — exact repetition-family positivity.** Some finite repetition length has $`I_r>0`$ if and only if $`a^4\gt b(1-b)`$.
 
 **Proof.** The binary-entropy series gives, for $`0\le x\le1`$,
 
@@ -354,7 +354,7 @@ Consequently,
 \le I_r\le(bt^2)^r-p^r.
 ```
 
-If $`bt^2\le p`$, no length has positive score. If $`bt^2>p>0`$, every positive integer satisfying
+If $`bt^2\le p`$, no length has positive score. If $`bt^2\gt p>0`$, every positive integer satisfying
 
 ```math
 r>\frac{\ln(2\ln2)}{\ln[a^4/(b(1-b))]}
@@ -365,7 +365,7 @@ has positive score. If $`p=0`$, the assumed $`a>0`$ makes length one positive. S
 This proposition is a family-specific result, not a converse for arbitrary stabilizer inner codes or arbitrary memories with no internal T gates. The repetition criterion alone leaves the band
 
 ```math
-1-b<a^2\le\sqrt{b(1-b)}
+1-b\lt a^2\le\sqrt{b(1-b)}
 ```
 
 within the unrestricted cold feasibility region where the physical constraint $`a^2\le b`$ also holds. Parts of this band are already covered by other sufficient constructions; the figure shows their union. The remaining gap is not resolved by a general principle equating positive capacity with storage using no internal T gates: arbitrary encoding and recovery do not themselves supply a repeatable Clifford-only protocol or a deferred Pauli frame. For pure amplitude damping, $`a^2=b`$, Proposition 2 reduces to $`b>1/2`$.
@@ -467,7 +467,7 @@ Dual-rail conversion of amplitude damping to a flagged erasure is established [1
 p<\frac{(1-2z)^2}{1+(1-2z)^2}
 ```
 
-becomes $`a^4>b(1-b)`$. Proposition 2 includes an elementary proof for the unweighted stabilizer repetition family used by this memory.
+becomes $`a^4\gt b(1-b)`$. Proposition 2 includes an elementary proof for the unweighted stabilizer repetition family used by this memory.
 
 The memory statement combines the finite conditional-entropy criterion with repeated inner decoding, reset of both kinds of exposed ancillas, cumulative outer syndromes, stationary cold records, and offline frame selection. Its width includes every persistent flag, syndrome, record scratch block, and data wire. The exact Steane certificate is a finite additional rate witness, not a claim to an optimal code or a complete phase diagram.
 
