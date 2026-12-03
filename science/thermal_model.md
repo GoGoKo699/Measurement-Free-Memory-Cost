@@ -25,7 +25,7 @@ Thus $`a=\sqrt b(1-d)`$, $`0\le a^2\le b\le1`$, and the rotating-frame channel i
 \qquad u'=bu+(1-b)\tau.
 ```
 
-Its Bloch action is $`(x,y,z)\mapsto(ax,ay,bz+c)`$, where $`c=(1-b)(1-2\tau)`$. The cold case is $`\tau=0`$; $`\tau=1`$ is its bit-flip conjugate. A nonpure equilibrium has $`0<\tau<1`$. The two time constants alone do not specify $`\tau`$.
+Its Bloch action is $`(x,y,z)\mapsto(ax,ay,bz+c)`$, where $`c=(1-b)(1-2\tau)`$. The cold case is $`\tau=0`$; $`\tau=1`$ is its bit-flip conjugate. A nonpure equilibrium has $`0\lt \tau\lt 1`$. The two time constants alone do not specify $`\tau`$.
 
 A product noise layer applies $`\mathcal E^{\otimes n}`$, independently across sites and time. An uninterrupted batch of $`\ell`$ layers has parameters $`a^\ell,b^\ell,\tau`$. The physical interpretation of the time constants is standard; see [Krantz et al.](https://arxiv.org/abs/1904.06560).
 
@@ -58,10 +58,10 @@ Pure amplitude damping has a stronger obstruction to that transfer. If it contai
 
 ```math
 \begin{pmatrix}1-s&\sqrt b\\\sqrt b&b\end{pmatrix},
-\qquad \det=-sb<0
+\qquad \det=-sb\lt 0
 ```
 
-when $`0<b<1`$. Such a CP decomposition is impossible.
+when $`0\lt b\lt 1`$. Such a CP decomposition is impossible.
 
 Nelson, Rajakumar, and Gullans discuss amplitude damping in [Section 1.3](https://doi.org/10.4230/LIPIcs.CCC.2026.38). Here the preserved zero supports a constructive separation: for sufficiently weak fixed cold noise and fixed payload/error, the [deterministic archive](cold_archive.md) uses $`O(D\log^2D)`$ physical qubits and no internal T gates. The depolarizing zero-T lifetime is logarithmic in width; the cold construction gives at least order $`n/\log^2n`$. It does not establish exponential quantum lifetime.
 
@@ -79,7 +79,7 @@ For any recovered $`K`$-dimensional logical channel,
 
 The lower inequality tests the Bell projector. For the upper inequality, write any purified input as $`(A\otimes I)|\Omega_K\rangle`$ with $`\|A\|_\infty\le\sqrt K`$. Sandwiching the normalized Choi difference costs at most $`K`$ in trace norm, and the pure-state trace-distance bound finishes the estimate. Thus a baseline diamond target $`(\epsilon/K)^2`$ suffices for thermal half-diamond target $`\epsilon`$. This selects by fidelity, without interchanging averaging and the diamond norm.
 
-For $`0<g\le1/20`$, $`D\ge1`$, and integer
+For $`0\lt g\le1/20`$, $`D\ge1`$, and integer
 
 ```math
 1\le h\le\min\{D,\lfloor1/(20g)\rfloor\},\qquad J=\lceil D/h\rceil,
@@ -100,7 +100,7 @@ This is an upper-bound transfer. An optimized thermal protocol may exploit chann
 
 ## 4. Minimum width with unrestricted processing
 
-**Theorem.** Fix $`0<\epsilon_0<1/2`$. Uniformly over $`k,D\ge1`$, $`0<\epsilon\le\epsilon_0`$, $`\tau\in[0,1]`$, and $`0<g\le1/20`$,
+**Theorem.** Fix $`0\lt \epsilon_0\lt 1/2`$. Uniformly over $`k,D\ge1`$, $`0\lt \epsilon\le\epsilon_0`$, $`\tau\in[0,1]`$, and $`0\lt g\le1/20`$,
 
 ```math
 n_{\min}
@@ -146,7 +146,7 @@ Dd^n\le-\ln\!\left(1-\frac{\epsilon}{1-K^{-1}}\right).
 ```
 
 Now $`1-a\le p+d`$ and $`g\le p+d`$. At least one of $`p,d`$ is at least $`g/2`$, so
-$`\max\{p^2/2,d\}\ge g^2/8`$. Both right sides above are $`O_{\epsilon_0}(\epsilon)`$. Thus $`D(g^2/8)^n\le C_{\epsilon_0}\epsilon`$. The logarithm of $`8/g^2`$ is within a universal factor of $`\ln(1/g)`$ in the stated range. A width-$`n`$ bottleneck also gives $`F_e\le2^{n-k}`$ for $`n<k`$, forcing $`n\ge k`$. These bounds combine to give the theorem; Section 3 gives the upper bound.
+$`\max\{p^2/2,d\}\ge g^2/8`$. Both right sides above are $`O_{\epsilon_0}(\epsilon)`$. Thus $`D(g^2/8)^n\le C_{\epsilon_0}\epsilon`$. The logarithm of $`8/g^2`$ is within a universal factor of $`\ln(1/g)`$ in the stated range. A width-$`n`$ bottleneck also gives $`F_e\le2^{n-k}`$ for $`n\lt k`$, forcing $`n\ge k`$. These bounds combine to give the theorem; Section 3 gives the upper bound.
 
 The [finite channel checks](../verification/thermal/channel_algebra.py) verify the small Kraus-frame instances. The proof, rather than finite enumeration, supplies the arbitrary-width result.
 
@@ -165,7 +165,7 @@ n=O_{a,b}(k+\ln(D/\epsilon)),\qquad
 m_T=O_{a,b}(D[k+\ln(D/\epsilon)]).
 ```
 
-The width order is also necessary for $`0<\epsilon\le\epsilon_0<1/2`$. Constants need not be uniform near the boundary, and this statement does not assert efficient inner-code search.
+The width order is also necessary for $`0\lt \epsilon\le\epsilon_0\lt 1/2`$. Constants need not be uniform near the boundary, and this statement does not assert efficient inner-code search.
 
 ### Two-output obstruction
 
