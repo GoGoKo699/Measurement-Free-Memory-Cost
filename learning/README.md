@@ -11,3 +11,7 @@ The [30-milestone map](MILESTONES.md) has 12 background/preliminary targets and 
 For a specialist route, read the [model](../science/model.md), [Pauli envelopes](../science/pauli_envelopes.md) and [control cost](../science/control_cost.md), then compare [Clifford-only storage](../science/clifford_lifetime.md), [five-qubit coherent recovery](../science/coherent_recovery.md) and [constant-iteration Tanner recovery](../science/tanner_memory.md). The [score transfer](../science/guessing_processing.md) uses the same full-output envelope and budget rather than changing the storage model.
 
 The route ends with the ability to distinguish physical width, noisy time and charged processing; explain why a free final decoder does not eliminate interior interval constraints; identify which assumptions a guessing score does and does not test; and explain how fixed Boolean decoding, reference-safe resets, residual errors and code-length availability combine into a matching-order construction. The map expresses common scientific understanding targets, not any reader's progress or assessment history.
+
+## Thermal extension
+
+The [thermal reading route](THERMAL_ROUTE.md) extends M24–M30 without changing the common Watrous anchor or the thirty-milestone numbering. It compares noisy classical records across channels, derives the native deferred-frame construction and inner-code criterion, and connects the coherence converse to the exact 17-qubit certificate.

@@ -6,9 +6,11 @@
 **Reopened construction audit:** 5 November 2026, covering good Tanner-code decoding, code-length availability and passive measurement-free LDPC memories.
 **Scope:** the construction audit supplements the earlier manuscript-citation check. It is a targeted primary-source comparison, not an exhaustive novelty search. Bibliography keys refer to `references.bib`.
 
+The opening sections concern the depolarizing baseline. The [thermal extension comparison](#thermal-relaxation-and-noisy-history-memory) below attributes the additional channel ingredients and distinguishes them from the repeated-memory constructions.
+
 ## 1. Contribution in relation to prior work
 
-The main result is a quantitative requirement for **sustained coherent non-Clifford processing** in a noisy quantum memory. A finite amount of physical width supplies a logarithmic time allowance; maintaining a recoverable quantum payload beyond that allowance requires non-Clifford operations at an extensive rate. The statement remains meaningful when input-independent resets, even to magic states, are free.
+The depolarizing results quantify the requirement for **sustained coherent non-Clifford processing** in a noisy quantum memory. A finite amount of physical width supplies a logarithmic time allowance; maintaining a recoverable quantum payload beyond that allowance requires non-Clifford operations at an extensive rate. The statement remains meaningful when input-independent resets, even to magic states, are free.
 
 For $`n`$ physical qubits, $`D`$ independent noise rounds, $`q=1-\gamma\in(0,1)`$, and a recovered $`k`$-qubit channel of entanglement fidelity at least $`1-\epsilon`$, the gate-budget theorem is
 
@@ -189,3 +191,24 @@ Bharti, Haug and Tanggara, *Fault-tolerant quantum computation cannot be achieve
 The [reliability processing theorem](../science/reliability_processing.md) adapts that mechanism to a future-adapted backward Pauli envelope. Its conditional annihilation hazard depends on binary rank and its restricted symplectic form rather than physical live width. A paired-pivot argument gives the finite hazard $`\gamma^{r-s}`$; the exact survival product, existing coherent-block floor and retained exit rank strengthen finite counts. The existing rank contraction and T-growth bounds then charge only prescribed T/T-dagger slots while Clifford/reset processing remains free. The determinant identity, Jensen inequality and Schmidt-number tools remain standard. The prior location-count theorem does not imply this conversion: a cutwise CPTP algebra factorization supplies neither a causal forward virtual memory nor independent erasures of virtual qubits, and expected rank volume is not its worst-case physical-location cost.
 
 At fixed positive noise and width O(k+ln(D/epsilon)), combining the rank-extinction and payload converses matches the attributed Tanner construction's T-count order across payload sizes. The channel-dimension and complete-register-erasure bounds also prove that this is the minimum width order, so the matching T law applies within a sufficiently large fixed factor of minimum width. The negative rank-moment refinement gives finite zero-T forgetting $`1-(1-q^D)^M`$, strengthening the earlier union bound without changing lifetime order. The [uniform extensions](../science/weak_noise_tradeoff.md) retain the actual batch-noise exponent for width and use multiple-layer extinction for the gate lower bound. They yield matching order at long-batch width, while an optimal numerical coefficient and the full width/work frontier remain open. The comparison inspected the cited version and theorem/proof locations; it is not an exhaustive priority guarantee.
+
+## Thermal relaxation and noisy-history memory
+
+The [thermal model](../science/thermal_model.md) changes the physical channel while preserving the counted live width, ideal control gaps, arbitrary fixed-state resets, and unrestricted endpoints. The comparison is therefore about channel-dependent memory costs. The thermal construction is not a counterexample to a theorem whose hypothesis is depolarizing noise.
+
+| Primary source | Ingredient used | Memory result proved separately here |
+|---|---|---|
+| Duan, Grassl, Ji, and Zeng, [ISIT 2010](https://doi.org/10.1109/ISIT.2010.5513648), duan2010amplitude | Two amplitude-damping uses can be encoded as a flagged erasure channel | A repeated protocol stores every flag and syndrome on the same cold noisy hardware |
+| Leditzky, Leung, and Smith, [PRL 121, 160501](https://doi.org/10.1103/PhysRevLett.121.160501), leditzky2018dephrasure | Dephrasure coherent information and weighted-repetition threshold; equation (15) and Appendix F | A finite stabilizer inner-code criterion with archived side information, realized with zero internal T gates |
+| Mele, Salek, Giovannetti, and Lami, [PRA 110, 012460](https://doi.org/10.1103/PhysRevA.110.012460), mele2024lossdephasing | Qubit loss-dephasing antidegradability boundary in Appendix B.2 | A time-cut fidelity obstruction and a counted-width construction on the feasible side |
+| Devetak, [quantum coding theorem](https://arxiv.org/abs/quant-ph/0304127), devetak2003capacity | Positive coherent information gives entanglement-transmission codes | Constant-size inner protection composed with the explicitly counted outer recovery |
+| Garner et al., [PR Research 8, 023134](https://doi.org/10.1103/hgnj-v4j7), garner2026thermal | Positive Clifford/reset decomposition in the $`T_2\le T_1`$ regime | Entanglement-breaking interval budgets and explicit conditions for transferring stronger processing bounds |
+| Steane, [Proc. R. Soc. A 452, 2551](https://doi.org/10.1098/rspa.1996.0136), steane1996multiple | The seven-qubit stabilizer code | A certified conditional hashing-rate comparison at one thermal parameter point |
+
+[Krantz et al.](https://doi.org/10.1063/1.5089550), krantz2019engineer, provide physical background for relaxation/dephasing time constants. The equilibrium population remains a separate model input.
+
+The native weak-noise proof uses exact correctability of bounded-support channels, a product-channel expansion, and a history-dependent virtual Pauli frame. The [cold record](../science/cold_archive.md) uses a fixed binary linear code on two blocks, an exact extinction formula, and predetermined refresh timing. Finite-field graph-code counting and stabilizer conditional expectation are standard derandomization ingredients; their full arguments and computational costs are supplied, with no claim of efficient-in-blocklength synthesis.
+
+The [coherence-budget converse](../science/thermal_converses.md) compares each cut with complete dephasing to force transverse Pauli mass. It remains an intermediate pure-damping result: it does not establish the missing $`\Omega(D\log D)`$ gate law at every logarithmic width. The [exact 17-qubit example](../science/thermal_examples.md) verifies a specified native-noise circuit. Its ideal controls and different width from an unencoded qubit do not constitute a hardware break-even experiment.
+
+The repetition boundary $`a^4>b(1-b)`$ is exact for that positivity family and sufficient for the memory construction. The full cold arbitrary-gate boundary is $`a^2+b>1`$. The Steane rate improvement is at an already feasible point and does not change the proved boundary or directly give proportional finite-width savings. These distinctions are part of the theorem statements.

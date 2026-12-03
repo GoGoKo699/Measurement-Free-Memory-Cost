@@ -1,0 +1,53 @@
+# Thermal-memory finite verification
+
+The [thermal model](../../science/thermal_model.md), [cold archive](../../science/cold_archive.md), [finite inner codes](../../science/thermal_inner_codes.md), [converses](../../science/thermal_converses.md), and [native example](../../science/thermal_examples.md) contain the general proofs. This directory checks their finite channel identities, constructions, and certificates.
+
+## Run
+
+From the repository root:
+
+    python3 -m pip install -r verification/requirements.txt
+    python3 verification/run_all.py
+
+The top-level command runs the existing depolarizing checks and the thermal suite. To run the thermal checks alone:
+
+    python3 verification/thermal/run_all.py
+
+Run without Python -O, because the certificates use assertions. Generated results and logs go to output/, which is ignored by Git. The expected/ certificates are never replaced by a verification run. File-mode outputs are deleted immediately before each child runs, so stale files cannot pass a missing-write regression.
+
+## Core checks
+
+| Verifier | Finite evidence |
+|---|---|
+| [channel_algebra.py](channel_algebra.py) | Kraus-frame lower bounds, thermal factorizations, cold record averages, and a small averaged-channel archive |
+| [thermal_envelopes.py](thermal_envelopes.py) | Exact subspace/mask checks for thermal rank loss and entanglement-breaking hazards |
+| [stationary_record.py](stationary_record.py) | Exact extinction product, finite-field graph codes, normalized refresh, physical-thinning enumeration, and the r=8 example |
+| [stabilizer_compiler.py](stabilizer_compiler.py) | Executed conditional-expectation compiler and the exact ten-qubit code certificate |
+| [repetition_extension.py](repetition_extension.py) | Conditional logical-error distributions and rational sign certificates |
+| [steane_rate_certificate.py](steane_rate_certificate.py) | Integer probabilities and rational logarithm bounds for the Steane rate refinement |
+| [fixed_memory.py](fixed_memory.py) | Direct native-channel simulation of the finite memory |
+| [exact_fixed_memory.py](exact_fixed_memory.py) | Rational Choi matrix and analytic half-diamond certificate |
+| [audit_fixed_memory.py](audit_fixed_memory.py) | Independent all-integer Choi reconstruction from direct endpoint Kraus maps |
+
+The small averaged-channel archive in channel_algebra.py and the fixed native circuit in fixed_memory.py are different checks. The reported 17-qubit result belongs to the native circuit.
+
+The [exact native certificate](expected/exact_fixed_memory_results.json) has a=31/32, b=961/1024, two noisy layers, and half-diamond error strictly below 0.0178685. The independent audit does not import the first implementation's decoder matrices or logical residuals. It reads the committed certificate and matches every normalized Choi entry exactly.
+
+The [Steane certificate](expected/steane_rate_certificate_results.json) bounds the conditional hashing score at b=.9,a²=.32 by [0.000164603598007,0.000164603598019]. Its improvement over three-qubit repetition is a coding-rate comparison, not a proportional finite-memory-width claim.
+
+## Optional code scan and figure
+
+The [finite-code scan](finite_inner_code_scan.py) is exploratory. Its negative results are not converses. To reproduce its saved output:
+
+    python3 verification/thermal/run_all.py --extended
+
+The [region figure](figures/cold_memory_regions.png) shows the union of established sufficient tests and the cold feasibility boundary. Its [SVG](figures/cold_memory_regions.svg) and [boundary data](figures/cold_memory_regions.json) are committed.
+
+    python3 -m pip install -r verification/Graph/requirements.txt
+    python3 verification/thermal/plot_regions.py --check
+
+This command regenerates the figure only under output/ and compares the numeric boundaries with committed data. The existing figure CI job runs it. Updating committed figure artifacts is a separate explicit operation:
+
+    python3 verification/thermal/plot_regions.py --write-expected
+
+All finite checks use the stated ideal-control model. They do not replace the asymptotic proofs, establish a complete thermal classification, or test noisy elementary gates.

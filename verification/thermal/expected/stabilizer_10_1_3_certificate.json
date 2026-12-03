@@ -1,0 +1,98 @@
+{
+  "m": 10,
+  "k": 1,
+  "correctable_weight": 1,
+  "bad_labels": 435,
+  "initial_potential": "59363/69905",
+  "initial_potential_float": 0.8491953365281454,
+  "basis": [
+    127,
+    3980,
+    61827,
+    406064,
+    69781,
+    672916,
+    51,
+    152,
+    283
+  ],
+  "pauli_generators": [
+    "XXXXXXXIII",
+    "ZZXXIIIXXX",
+    "XXZZZZIXXI",
+    "IIZZXXIZZX",
+    "XIYIXIZXII",
+    "ZIXIYIIYIZ",
+    "XXIIXXIIII",
+    "IIIXXIIXII",
+    "XXIXXIIIXI"
+  ],
+  "rank": 9,
+  "minimum_nonzero_normalizer_weight": 3,
+  "all_bad_labels_detected": true,
+  "steps": [
+    {
+      "j": 1,
+      "g": 127,
+      "pauli": "XXXXXXXIII",
+      "commuting_bad_labels": 211,
+      "potential": "71951/87381"
+    },
+    {
+      "j": 2,
+      "g": 3980,
+      "pauli": "ZZXXIIIXXX",
+      "commuting_bad_labels": 99,
+      "potential": "16863/21845"
+    },
+    {
+      "j": 3,
+      "g": 61827,
+      "pauli": "XXZZZZIXXI",
+      "commuting_bad_labels": 43,
+      "potential": "85/127"
+    },
+    {
+      "j": 4,
+      "g": 406064,
+      "pauli": "IIZZXXIZZX",
+      "commuting_bad_labels": 15,
+      "potential": "127/273"
+    },
+    {
+      "j": 5,
+      "g": 69781,
+      "pauli": "XIYIXIZXII",
+      "commuting_bad_labels": 5,
+      "potential": "105/341"
+    },
+    {
+      "j": 6,
+      "g": 672916,
+      "pauli": "ZIXIYIIYIZ",
+      "commuting_bad_labels": 0,
+      "potential": "0"
+    },
+    {
+      "j": 7,
+      "g": 51,
+      "pauli": "XXIIXXIIII",
+      "commuting_bad_labels": 0,
+      "potential": "0"
+    },
+    {
+      "j": 8,
+      "g": 152,
+      "pauli": "IIIXXIIXII",
+      "commuting_bad_labels": 0,
+      "potential": "0"
+    },
+    {
+      "j": 9,
+      "g": 283,
+      "pauli": "XXIXXIIIXI",
+      "commuting_bad_labels": 0,
+      "potential": "0"
+    }
+  ]
+}

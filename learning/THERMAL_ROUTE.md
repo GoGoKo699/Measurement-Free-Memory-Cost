@@ -1,0 +1,37 @@
+# Learning route: the noise acting on the records
+
+This route extends M24–M30 of the [existing milestone map](MILESTONES.md). The educational anchor remains John Watrous, *The Theory of Quantum Information* (2018), through the [common source bridge](WATROUS_BRIDGE.md). The thermal channel, record construction, and resource theorems are proved in the research chapters linked below.
+
+## Start from the same device
+
+The device stores an unknown state while all its persistent data and controller records are noisy. Cliffords and fixed-state resets are free, internal T gates are counted, and final decoding is unrestricted. Changing the noise does not give the controller a protected register.
+
+Read the [thermal model](../science/thermal_model.md). Distinguish transverse retention $`a`$, excitation retention $`b`$, and equilibrium population $`\tau`$. Explain why $`a^2\le b`$, why $`T_1,T_2`$ alone do not specify equilibrium, and why a cold zero remains zero.
+
+## Compare the two archives
+
+The [depolarizing archive](../science/clifford_lifetime.md) uses growing trees of noisy records and pays exponential width. The [cold archive](../science/cold_archive.md) stores a classical bit as zero versus nonzero, refreshes a two-block linear code with a fixed circuit, and pays logarithmic width per reliable record.
+
+The logical payload is never copied. Only stabilizer syndrome information is copied and explicitly dephased. The conditional-history proof permits those histories to depend on the logical input; the uniform diamond bound controls their sum.
+
+At this point one should be able to account for every record and scratch wire, explain why an incomplete record batch is read across both blocks, and identify the extra logarithm in total archive width.
+
+## Follow the inner-code information
+
+Read [finite inner codes](../science/thermal_inner_codes.md). Track the loss flags $`S`$, inner syndrome $`s`$, and logical Pauli $`L`$. The sufficient criterion is $`\ell-H(L\mid S,s)>0`$. All side information is archived in noisy physical records; conditional corrections are deferred.
+
+For repetition, separate no erasures, partial erasures, and total erasure. In the partial-erasure case a surviving site and the syndrome determine the logical X label even if the anchor site was erased. Derive the repetition score and understand why its positivity boundary is a family boundary, rather than a classification of all memories.
+
+The [finite certificates](../verification/thermal/README.md) then compare repetition with a Steane inner code. A higher asymptotic conditional hashing rate does not directly specify the same proportional improvement in finite memory width.
+
+## Understand the converse's remaining allowance
+
+Read the [coherence converse](../science/thermal_converses.md). Complete computational dephasing at any cut makes the recovered channel entanglement-breaking. High Bell fidelity therefore requires transverse Pauli mass at every cut. Thermal noise consumes that mass, while a T gate can increase the coefficient norm by at most a fixed factor.
+
+For the cold proof, include the physical identity coefficient in the potential. For the warm proof, omit it to obtain strict multiplicative contraction. The unrestricted endpoint may have coefficient norm exponential in width, which explains the remaining weakness of the pure-damping bound at larger logarithmic-width constants.
+
+## Connect the theorem to a finite circuit
+
+Finish with the [17-qubit example](../science/thermal_examples.md). Follow the two physical noise layers, four three-wire records, endpoint OR operations, syndrome differences, and final correction. The two integer implementations reconstruct the same logical Choi matrix.
+
+The resulting understanding target is a comparison across channels with the same resources: identify what is proved by a circuit, what is forced by a converse, what is inherited from channel coding, and which gaps remain.

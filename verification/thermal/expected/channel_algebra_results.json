@@ -1,0 +1,42 @@
+{
+  "choi_frame": {
+    "1": 5,
+    "2": 5
+  },
+  "archive_GL": {
+    "gl_sizes": {
+      "1": 1,
+      "2": 6,
+      "3": 168
+    },
+    "exact_input_rate_trials": 70
+  },
+  "exact_channel_factorization": {
+    "boundary": 24,
+    "positive": 68,
+    "outside": 28
+  },
+  "five_qubit_archive": {
+    "data_sites": 5,
+    "rounds": 2,
+    "k": 1,
+    "archive_bits": 4,
+    "sites_per_bit": 3,
+    "data_labels_per_round": 1024,
+    "quotient_archive_configurations": 20736,
+    "single_excitation_survival": "961/1024",
+    "twirled_strength": "127/3072",
+    "one_bit_loss": "30089097/1073741824",
+    "exact_infidelity": "1389795846579059332082010108973762652071791951667399388539574647698419/58961403361058449230936761995311932283244434852096232016173595615035392",
+    "infidelity": 0.023571281675038313,
+    "union_bound": 0.13015306895737222
+  },
+  "basis_output_obstruction": {
+    "affine_truth_tables": 8,
+    "max_uniform_AND_agreement": "3/4",
+    "single_node_X_correction_Walsh_histogram": {
+      "-1/4": 6,
+      "1/4": 10
+    }
+  }
+}

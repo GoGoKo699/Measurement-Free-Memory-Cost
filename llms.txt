@@ -1,7 +1,8 @@
 # Measurement-Free Memory Cost
 
 This repository studies the internal non-Clifford processing needed to preserve
-unknown quantum information through independent depolarizing noise. The complete
+unknown quantum information through independent depolarizing or thermal
+relaxation/dephasing noise. The channel is part of each theorem's hypotheses. The complete
 scientific account is organized by topic under science/.
 
 Canonical entrypoints:
@@ -9,6 +10,20 @@ Canonical entrypoints:
   purpose and contact.
 - science/model.md: authoritative operational model, noise convention, endpoints,
   Bell-fidelity and half-diamond conventions, exact claims and reading route.
+- science/thermal_model.md: relaxation/dephasing/equilibrium conventions, fixed-schedule
+  constructive transfer, uniform minimum width, exact cold arbitrary-gate feasibility,
+  and explicit native five-qubit recovery.
+- science/cold_archive.md: deterministic native-noise deferred-frame theorem,
+  stationary two-block records, full width/scheduling, and stabilizer synthesis.
+- science/thermal_inner_codes.md: finite stabilizer inner-code conditional entropy,
+  noisy side-information archive, repetition-family region a^4>b(1-b), and exact Steane rate refinement.
+- science/thermal_converses.md: transverse Pauli coefficient budget including pure
+  damping, nonpure-equilibrium norm bound, EB interval transfer, pure dephasing,
+  and explicitly restricted stronger warm-channel transfer regimes.
+- science/thermal_examples.md: fixed 17-qubit native two-round circuit and rational
+  half-diamond error certificate below 0.0178685.
+- verification/thermal/README.md: thermal finite checks, immutable certificates,
+  independent integer Choi verification, and reproducible region figure.
 - science/pauli_envelopes.md: binary support envelope, Clifford/reset updates,
   expected-rank contraction, replacement branches and diamond forgetting.
 - science/control_cost.md: channel-rank and algebra bottlenecks, the 4^(-k)
@@ -55,6 +70,7 @@ Learning entrypoints:
 - learning/README.md: project-specific route using the common Watrous (2018) anchor.
 - learning/WATROUS_BRIDGE.md: selected Watrous sections, conventions, two-qubit
   algebra example, missing proof bridges and guessing-score application.
+- learning/THERMAL_ROUTE.md: channel-dependent extension of M24-M30 with the same educational anchor.
 - learning/MILESTONES.md: exactly 30 learner-independent milestones (12 background, 18 innovation).
 
 Reader routes:
@@ -87,8 +103,20 @@ Preserve these distinctions:
 - The scalar injection optimum is a lower bound from necessary rank constraints,
   not an attained physical optimum for T-count.
 - A general final decoder can have support rank much larger than 2k.
-- Zero-T quantum storage uses exponential noisy width and defers nonlinear
-  computation to unrestricted final recovery.
+- The depolarizing zero-T archive uses exponential noisy width. The cold native
+  archive uses O(D log^2 D) width at fixed payload/error and sufficiently weak
+  noise. Both defer nonlinear computation to unrestricted final recovery.
+- Cold means tau=0 (tau=1 is its bit-flip conjugate). A nonpure equilibrium is
+  0<tau<1. Every stored record remains noisy and counted.
+- The deterministic native theorem's g<=1/192 is a conservative sufficient range.
+  Stronger-noise inner-code results retain offline data-frame selection.
+- The dephrasure formula and repetition positivity threshold are prior channel
+  results. The repeated-memory realization stores every flag and syndrome on
+  noisy wires. a^4>b(1-b) is a sufficient memory region and exact only for the
+  specified repetition family; the general cold arbitrary-gate boundary is a^2+b>1.
+- The pure-damping coherence bound is intermediate. It does not prove
+  Omega(D log D) T count at every logarithmic width. Steane's 12.28% gain concerns
+  a conditional hashing rate, not proportional total memory-width savings.
 - The five-qubit coherent construction uses the standard code and exact
   seven-T Toffoli synthesis. Its six Toffoli-equivalent gates need no extra
   work qubits; their 42-T bound is not claimed optimal.

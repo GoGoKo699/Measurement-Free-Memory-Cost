@@ -51,6 +51,7 @@ jobs:
           python -m pip install -r verification/Graph/requirements.txt
           python verification/Graph/generate_plots.py --check
           python verification/Graph/generate_figures.py --check
+          python verification/thermal/plot_regions.py --check
 
   hosted-mathematics:
     runs-on: ubuntu-24.04
