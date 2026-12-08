@@ -35,6 +35,8 @@ CHECKS=(
     ("audit_fixed_memory.py",None,None),
     ("rail_masks.py","stdout","rail_masks_results.json"),
     ("rail_benchmark.py","stdout","rail_benchmark_results.json"),
+    ("linear_rail_flags.py","stdout","linear_rail_flags_results.json"),
+    ("linear_rail_ram.py","stdout","linear_rail_ram_results.json"),
 )
 
 def main():
