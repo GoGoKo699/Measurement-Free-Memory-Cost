@@ -66,13 +66,13 @@ Use three copies of the whole polynomial flag on the same groups. A site in a bl
 
 The middle quotient is the Tanner code. On each binary coordinate of the additional quotient in the $`v=r-dN`$ longer blocks use the flag $`0\subseteq0\subseteq\mathbb F_2^v\subseteq\mathbb F_2^v`$. Its middle copy is the identity. The combined isometry before the final outer restriction encodes $`M=mr`$ binary qubits.
 
-For a fixed erased set $`E`$, the lost shifts of any single polynomial quotient form either zero or the whole field, because they are the image of a field-linear map to one symbol. The same holds for phases, separately. Thus their binary coordinates factor in the chosen dual bases. The three copies have identical lost spaces, and a constant-size local isometry lets every erased group support every Pauli on its symbol. Apply the dimension identity to the Tanner flags and sum over the polynomial quotients. Applying it again to each polynomial flag yields
+For a fixed erased set $`E`$, the lost shifts of any single polynomial quotient form either zero or the whole field, because they are the image of a field-linear map to one symbol. The same holds for phases, separately. Thus their binary coordinates factor in the chosen dual bases. The three copies have identical lost spaces. Apply the dimension identity to the Tanner flags and sum over the polynomial quotients. Applying it again to each polynomial flag yields
 
 ```math
  \dim U(E)=2m|E|,
 ```
 
-where $`U(E)`$ is the logical image of all erased physical Paulis that normalize the combined code. Composition here is exact. A Pauli normalizing the concatenation must first normalize each inner code, since all inner stabilizers remain stabilizers. Conversely each available inner logical has a representative on the erased physical coordinates, and any combination obeying the Tanner normalizer constraints lifts to such a representative.
+where $`U(E)`$ is the logical image of all normalizing Paulis supported on the erased, unpacked binary coordinates. The erased rail symbol has the full operator algebra on its address, so this calculation describes the actual flagged loss. Composition here is exact. A Pauli normalizing the concatenation must first normalize each inner code, since all inner stabilizers remain stabilizers. Conversely each available inner logical has a representative on the erased physical coordinates, and any combination obeying the Tanner normalizer constraints lifts to such a representative.
 
 On the $`2M`$ binary logical Pauli coordinates define a fixed projection $`\pi`$. It selects the middle Tanner quotient of each common mode and retains the table's sectors. Its rank satisfies
 
@@ -118,4 +118,4 @@ Epoch overflow requires at least $`J_0+1`$ independent rare arrivals in $`W`$ wa
 
 The bank operations run alongside the $`O(r)`$ ordinary work every gap. Boolean ANDs on known-basis records can be compiled into a constant number of T slots and fixed Clifford gates, with reset for temporary bits. Only the packed data and jointly dephased records cross a noise layer. The result is a fixed peak charged-gate bound in the stated global-control model. The large block alphabets, offline outer-code selection and free input-independent joint resource are relevant when comparing it with the [finite circuits](rail_benchmark.md).
 
-[Finite flag and mask checks](../verification/thermal/linear_rail_flags.py) · [Serial-memory and scheduling checks](../verification/thermal/linear_rail_ram.py)
+The finite checks exhaust all 512 masks for a nine-group flag example, exercise cumulative corrections on 9,600 simulated updates, and check certified reads and writes on a small product memory. The asymptotic claims follow from the dimension, tail and scheduling arguments above. [Finite flag and mask checks](../verification/thermal/linear_rail_flags.py) · [Serial-memory and scheduling checks](../verification/thermal/linear_rail_ram.py)
