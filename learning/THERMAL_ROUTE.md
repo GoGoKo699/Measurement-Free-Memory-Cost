@@ -32,6 +32,12 @@ For the cold proof, include the physical identity coefficient in the potential. 
 
 ## Connect the theorem to a finite circuit
 
-Finish with the [17-qubit example](../science/thermal_examples.md). Follow the two physical noise layers, four three-wire records, endpoint OR operations, syndrome differences, and final correction. The two integer implementations reconstruct the same logical Choi matrix.
+Read the [17-qubit example](../science/thermal_examples.md). Follow the two physical noise layers, four three-wire records, endpoint OR operations, syndrome differences, and final correction. The two integer implementations reconstruct the same logical Choi matrix.
 
 The resulting understanding target is a comparison across channels with the same resources: identify what is proved by a circuit, what is forced by a converse, what is inherited from channel coding, and which gaps remain.
+
+## Count excitations separately from live width
+
+Read the [fixed-excitation theorem](../science/rail_excitations.md) and the [million-round benchmark](../science/rail_benchmark.md). Explain why one excitation on 64 rail sites can store a six-bit quantum address, and what the vacuum tells the decoder after loss. Account separately for excitations, sites, noisy records, and T gates inside a gap.
+
+Then compare the ordinary and deferred decoders in [rail processing](../science/rail_processing.md). Recovering too few full blocks can still leave enough partial evidence to determine the logical Pauli correction. Explain why saving that evidence fits linear width and where the logarithmic processing overhead enters. The open target is $`O(r)`$ T gates per round at sharp excitation precision and $`O(r)`$ total live width.

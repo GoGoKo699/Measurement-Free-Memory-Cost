@@ -4,23 +4,31 @@
 
 This project studies a memory whose data and syndrome records all remain noisy, with no protected external classical controller. It determines how the physical noise changes the cost of retaining unknown quantum information.
 
-For independent depolarization, payload- and reliability-dependent lower bounds match the achieved processing order at long-batch width, uniformly at weak noise and including a one-qubit payload. For cold relaxation and dephasing, a deterministic syndrome archive instead permits $`O(D\log^2D)`$ physical width and **zero internal T gates** at fixed payload, accuracy, and sufficiently weak noise. The thermal analysis also gives a larger sufficient region, a coherence-based converse for pure damping, and an exactly certified finite circuit.
+For independent depolarization, payload- and reliability-dependent lower bounds match the achieved processing order at long-batch width, uniformly at weak noise and including a one-qubit payload. For cold relaxation and dephasing, a deterministic syndrome archive instead permits $`O(D\log^2D)`$ physical width and **zero internal T gates** at fixed payload, accuracy, and sufficiently weak noise. The thermal analysis also gives a larger sufficient region, a polynomial lifetime bound for pure damping with Clifford controls, and finite circuits with certified errors.
 
 The model permits arbitrary ideal global Clifford operations and input-independent replacement resets between independent product-noise layers. The baseline theorems use depolarization; the thermal chapters specify relaxation, dephasing, and equilibrium population. Fresh reset states may include magic states. Initial encoding and final recovery may be arbitrary. Every internal T/T-dagger gate is counted, and every persistent register belongs to the noisy physical width.
 
 ## How the noise changes memory cost
 
-At fixed nonzero weak noise, fixed payload and fixed error, the same control and endpoint conventions give:
+At fixed nonzero weak noise, fixed payload and fixed small half-diamond error, the same control and endpoint conventions give:
 
 | Resource question | Depolarizing noise | Cold relaxation and dephasing |
 |---|---|---|
 | Minimum width with unrestricted internal processing | $`\Theta(\log D)`$ | $`\Theta(\log D)`$ |
 | Width sufficient for zero internal T gates | Exponential in $`D`$, matching the logarithmic lifetime converse | $`O(D\log^2D)`$ |
-| Gate order at sufficiently large logarithmic width | $`\Theta(D\log D)`$ | $`O(D\log D)`$; a matching lower bound holds in stated subregimes, while pure damping remains open |
+| Gate order at sufficiently large logarithmic width | $`\Theta(D\log D)`$ | $`O(D\log D)`$; the order matches for pure damping with one excitation per quantum group and in the thermal regimes covered by the converse |
 
 Start with the [thermal model and feasibility boundary](science/thermal_model.md). The [native cold archive](science/cold_archive.md) gives the direct diamond-error proof, a stationary CNOT/reset record, and deterministic stabilizer synthesis. The [finite-inner-code theorem](science/thermal_inner_codes.md) extends zero-T storage to the sufficient region $`a^4>b(1-b)`$, with $`a=e^{-\Delta/T_2}`$, $`b=e^{-\Delta/T_1}`$, and cold equilibrium. Its dephrasure channel ingredients are attributed separately.
 
-The [thermal converse](science/thermal_converses.md) quantifies transverse quantum coherence at every cut, including pure amplitude damping, and states the remaining gap at larger logarithmic widths. A [fixed 17-qubit example](science/thermal_examples.md) has two physical noise layers, no internal T gates, and certified half-diamond error below $`0.0178685`$.
+The [thermal converse](science/thermal_converses.md) quantifies transverse quantum coherence at every cut, including pure amplitude damping, and states the remaining unrestricted gate-count gap at larger logarithmic widths. The [pure-damping lifetime bounds](science/pure_damping_converses.md) also cover arbitrary quantum encodings at zero internal T count. A [fixed 17-qubit example](science/thermal_examples.md) has two physical noise layers, no internal T gates, and certified half-diamond error below $`0.0178685`$.
+
+## Pure damping at a fixed excitation count
+
+With independent loss probability $`0\lt p\lt 1/2`$ per excitation per wait, set $`L=\ln(D/\epsilon)`$ and $`A_p=-\ln(2\sqrt{p(1-p)})`$. For $`0\lt\epsilon\le\epsilon_0\lt 1/2`$ and $`D/\epsilon\to\infty`$, the minimum fixed number of quantum excitations at each noise entrance is $`r=(L-\tfrac12\ln L+O(1))/A_p`$. At fixed payload, $`O(r)`$ live qubits suffice. Noisy classical records and scratch count toward width. [Excitation theorem and proof](science/rail_excitations.md)
+
+At loss $`1/8`$ and error target $`0.1`$, **32 excitations are necessary and sufficient for one qubit over one million waits**. An explicit circuit uses 2,048 quantum rail sites, at most 4,096 live qubits and at most 40,664 T gates per internal gap. Its error is below $`0.090901246`$. [Circuit and finite certificate](science/rail_benchmark.md)
+
+**Open question.** Can the sharp excitation count and $`O(r)`$ live width be attained with $`O(r)`$ T gates per round? Linear processing is known with any fixed relative slack in the leading excitation count. The question asks for additive-constant precision. A fixed schedule achieves $`O(r\log^2 r)`$ per gap, with a sharper logarithmic exponent using fast matrix arithmetic. It retains partial block records when ordinary decoding fails. If every share has a uniformly bounded exact repair neighborhood, the leading excitation coefficient increases. [Processing theorem](science/rail_processing.md) · [Locality converse](science/rail_repair_locality.md)
 
 ## Run the coherent recovery
 

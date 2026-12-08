@@ -1,0 +1,14 @@
+{
+  "concatenated_code": {
+    "additional_global_recoveries": 1168,
+    "erasure_count_profiles": 125,
+    "globally_uncorrectable": 2706,
+    "harmful_outer_words": 96,
+    "whole_block_decoder": 222
+  },
+  "locality": {
+    "coarse_masks": 78,
+    "coarse_overlap": "11687/524288",
+    "raw_overlap": "3271/262144"
+  }
+}

@@ -45,6 +45,16 @@
       "check": "audit_fixed_memory.py",
       "status": "PASS",
       "reference_output": null
+    },
+    {
+      "check": "rail_masks.py",
+      "status": "PASS",
+      "reference_output": "verification/thermal/expected/rail_masks_results.json"
+    },
+    {
+      "check": "rail_benchmark.py",
+      "status": "PASS",
+      "reference_output": "verification/thermal/expected/rail_benchmark_results.json"
     }
   ],
   "scope": "Finite channel/record/code identities and exact certificates; general theorems use the written proofs.",
