@@ -1,0 +1,50 @@
+{
+  "cloners": {
+    "economical_matrix_units_per_output": 4,
+    "flag_basis_inputs": 2,
+    "universal_matrix_units_per_output": 4
+  },
+  "finite": {
+    "compact_ideal_error": 0.0909012315778574,
+    "compact_protected_error_upper": 0.0909012457887121,
+    "economical_tie_fidelity": 0.728553390593274,
+    "minority_probability": 3.84029908740191e-08,
+    "odd_threshold_error": 0.0506480124427904,
+    "r31_bell_fidelity_ceiling": 0.893941585275538,
+    "r31_exact_two_pair_deficit_lower": "186922688885298595869769801035/806296770178766680198387053998637056",
+    "r32_half_diamond_lower": 0.0837849138701095,
+    "tie_probability": 2.52128311874231e-07,
+    "universal_error_without_estimate": 0.0864345864490461,
+    "universal_protected_error_upper": 0.0863343439125226
+  },
+  "layers": 1000000,
+  "loss": "1/8",
+  "resources": {
+    "GF64_product_inputs_checked": 4096,
+    "compact_T_per_gap": 40664,
+    "compact_T_total": 40663959336,
+    "compact_rails": 2048,
+    "compact_width_cap": 4096,
+    "four_T_AND_basis_inputs_checked": 8,
+    "odd_T_per_gap": 44779,
+    "odd_rails": 2112,
+    "universal_T_per_gap_cap": 119000,
+    "universal_rails": 8192,
+    "universal_width_cap": 10000
+  },
+  "split_codes": [
+    {
+      "degree_pairing_moments": 33,
+      "field": 64,
+      "logical_alphabet": 2,
+      "tie_masks_with_complement_and_majority_test": 16
+    },
+    {
+      "degree_pairing_moments": 33,
+      "field": 256,
+      "logical_alphabet": 4,
+      "tie_masks_with_complement_and_majority_test": 16
+    }
+  ],
+  "status": "PASS"
+}

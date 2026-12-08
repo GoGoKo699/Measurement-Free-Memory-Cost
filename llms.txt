@@ -20,6 +20,13 @@ Canonical entrypoints:
 - science/thermal_converses.md: transverse Pauli coefficient budget including pure
   damping, nonpure-equilibrium norm bound, EB interval transfer, pure dephasing,
   and explicitly restricted stronger warm-channel transfer regimes.
+- science/pure_damping_converses.md: width and payload converses, one-excitation groups,
+  repeated losses, and coherent occupation cutoffs.
+- science/rail_excitations.md: sharp fixed-excitation law, binomial converse and linear width.
+- science/rail_processing.md: sharp excitation precision and linear live width with nearly
+  linear T gates per round. Exact O(r) T processing per round remains open.
+- science/rail_repair_locality.md: obstruction for bounded exact repair neighborhoods.
+- science/rail_benchmark.md: exact 32-excitation threshold and counted million-wait circuits.
 - science/thermal_examples.md: fixed 17-qubit native two-round circuit and rational
   half-diamond error certificate below 0.0178685.
 - verification/thermal/README.md: thermal finite checks, immutable certificates,

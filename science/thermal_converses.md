@@ -25,7 +25,7 @@ A half-diamond guarantee $`e_\diamond\le\epsilon`$ implies $`F_e\ge1-\epsilon`$.
 
 | Channel regime | Necessary resource bound | Constructive comparison and remaining gap |
 |---|---|---|
-| Any thermal channel with $`a\lt 1`$ | The coherence budget in Section 2; at fixed payload and fidelity, $`m_T=\Omega(D2^{-n})-O(1)`$ | For pure damping, the resulting zero-$`T`$ lifetime upper bound is exponential in width; a sharp general lifetime law remains open. |
+| Any thermal channel with $`a\lt 1`$ | The coherence budget in Section 2; at fixed payload and fidelity, $`m_T=\Omega(D2^{-n})-O(1)`$ | For pure damping the [interval bound](pure_damping_converses.md) gives zero-$`T`$ lifetime $`O(n^2)`$ at fixed loss and Bell-fidelity advantage. The sharp general lifetime exponent remains open. |
 | Nonpure equilibrium, finite relaxation | $`m_T=\Omega(D)-O(n)`$ at fixed rates and fidelity, by Section 4 | This holds for every $`0\lt \tau\lt 1`$; it alone gives a linear, rather than logarithmic, zero-$`T`$ lifetime upper bound. |
 | $`0\lt a\le b\lt 1`$, at any equilibrium | The finite-interval bound in Section 5; at fixed rates, zero-$`T`$ width is $`\Omega(D[k+\ln(D/\epsilon)])`$ | At weak cold noise, the archive upper bound has one additional logarithm for fixed payload and accuracy. |
 | Pure dephasing, $`b=1`$, $`0\lt a\lt 1`$ | $`n_0=\Theta_{a,\epsilon_0}(D[k+\ln(D/\epsilon)])`$ | Section 6 gives both directions for $`0\lt \epsilon\le\epsilon_0\lt 1/2`$. |
@@ -199,7 +199,7 @@ D_0(n)=O\!\left(\frac{2^n}{1-\sqrt b}\right)
 \qquad\text{(T7)}
 ```
 
-The second equality uses $`1/(1-\sqrt b)=(1+\sqrt b)/(1-b)`$. For the high-accuracy targets covered by the [general relaxation width argument](thermal_model.md#4-minimum-width-with-unrestricted-processing), that argument gives an exponential lifetime bound with base $`2/(1-b)^2`$. Equation (T7) reduces that base to two for zero-$`T`$ quantum storage. It still leaves a substantial gap to the polynomial lifetime of the cold archive.
+The second equality uses $`1/(1-\sqrt b)=(1+\sqrt b)/(1-b)`$. For the high-accuracy targets covered by the [general relaxation width argument](thermal_model.md#4-minimum-width-with-unrestricted-processing), that argument gives an exponential lifetime bound with base $`2/(1-b)^2`$. Equation (T7) reduces that base to two for zero-$`T`$ quantum storage. For pure damping, the [interval argument](pure_damping_converses.md) strengthens the ceiling to $`O(n^2)`$. The [cold archive](cold_archive.md) gives polynomial lifetime from below at sufficiently weak loss.
 
 ### Integer interval packing
 
@@ -222,7 +222,7 @@ The direct bounded-potential inequality (T2) gives stronger constants at large $
 m_T=\Omega(D2^{-n})-O(1).
 ```
 
-In particular, if $`n\le C\log_2D+O(1)`$ with $`0\lt C\lt 1`$, then $`m_T=\Omega(D^{1-C})`$ whenever that width otherwise permits the target accuracy. This does not give a growing lower bound from the width assumption alone when $`C\ge1`$. The matching $`\Omega(D\log D)`$ law at a sufficiently large logarithmic width remains open for pure amplitude damping.
+In particular, if $`n\le C\log_2D+O(1)`$ with $`0\lt C\lt 1`$, then $`m_T=\Omega(D^{1-C})`$ whenever that width otherwise permits the target accuracy. This does not give a growing lower bound from the width assumption alone when $`C\ge1`$. At larger logarithmic widths the general pure-damping gate law remains open. The [rail converse](pure_damping_converses.md) establishes the matching $`\Omega(D\log D)`$ lower bound when each quantum group carries exactly one excitation.
 
 ### A suffix-sensitive multiplicative bound
 
@@ -525,7 +525,7 @@ m_T=\Theta\!\left(D[k+\ln(D/\epsilon)]\right)
 
 at a sufficiently large fixed multiple of $`k+\ln(D/\epsilon)`$ physical width. Constants may depend on the physical channel and on the chosen code family. For a version uniform in weak noise, set $`g=1-(2a+b)/3`$, assume $`0\lt g\le1/20`$, and require $`\eta_{\rm eff}\ge c_0g`$ for fixed $`c_0>0`$. Then, at the width scale $`W_g=k+\ln((1+gD)/\epsilon)`$ and sufficiently large $`gD`$, the matching gate order is $`gDW_g`$. The inequalities $`\eta_{\rm eff}\le\min(1-b,1+b-2a)\le g`$ align the two noise scales.
 
-These are sufficient parameter regimes. The rates vanish or become unusable in part of the cold and warm parameter space. In particular, positive temperature alone gives Theorem T2, not an unconditional logarithmic zero-$`T`$ lifetime theorem. Pure damping at a pure equilibrium is not covered by the depolarizing transfers; its universal bound is Theorem T1.
+These are sufficient parameter regimes. The rates vanish or become unusable in part of the cold and warm parameter space. In particular, positive temperature alone gives Theorem T2, not an unconditional logarithmic zero-$`T`$ lifetime theorem. Pure damping at a pure equilibrium is not covered by the depolarizing transfers; Theorem T1 applies, and [pure-damping converses](pure_damping_converses.md) give a polynomial zero-T lifetime ceiling and stronger bounds for rail memories.
 
 ## 8. Interpretation and proof dependencies
 
@@ -537,4 +537,4 @@ The three mechanisms keep different information:
 
 The backward-envelope tools and quantum algebra bound are proved in [pauli_envelopes.md](pauli_envelopes.md) and [control_cost.md](control_cost.md). The matched upper bounds use the [existing coherent coding construction](tanner_memory.md), the [weak-noise tradeoff](weak_noise_tradeoff.md), and the explicit upper-transfer theorem in [thermal_model.md](thermal_model.md). The basic positive Clifford/reset representation in the $`T_2\le T_1`$ regime is also established in Garner et al., [*Simulation of thermal-relaxation noise for quantum error correction*](https://doi.org/10.1103/hgnj-v4j7); the formulas and memory consequences used here have been derived above.
 
-The unresolved problems are the sharp pure-damping gate law at a sufficiently large logarithmic width, the one-logarithm cold archive gap where Theorem T3 applies, and a complete zero-$`T`$ lifetime classification of the remaining nonpure thermal channels. Bounds for noisy, finite-speed, or geometrically local controls require a different control model.
+The unresolved problems are the sharp pure-damping gate law at a sufficiently large logarithmic width for unrestricted architectures, the one-logarithm cold archive gap where Theorem T3 applies, and a complete zero-$`T`$ lifetime classification of the remaining nonpure thermal channels. Bounds for noisy, finite-speed, or geometrically local controls require a different control model.

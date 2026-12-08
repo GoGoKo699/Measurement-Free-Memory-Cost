@@ -28,6 +28,10 @@ Run without Python -O, because the certificates use assertions. Generated result
 | [fixed_memory.py](fixed_memory.py) | Direct native-channel simulation of the finite memory |
 | [exact_fixed_memory.py](exact_fixed_memory.py) | Rational Choi matrix and analytic half-diamond certificate |
 | [audit_fixed_memory.py](audit_fixed_memory.py) | Independent all-integer Choi reconstruction from direct endpoint Kraus maps |
+| [rail_benchmark.py](rail_benchmark.py) | Exact exclusion of 31 excitations, finite-field codes and cloner identities, outward error bounds and the 32-excitation circuit budget |
+| [rail_masks.py](rail_masks.py) | Exhaustive ordinary and global decoding on 4,096 erasure masks, conditional logical-label counts, and the local-repair overlap example |
+
+The [rail benchmark certificate](expected/rail_benchmark_results.json) verifies one million waits at loss probability 1/8, including the compact circuit's error below 0.090901246 and its budget of 40,664 T gates per gap. The [mask certificate](expected/rail_masks_results.json) identifies 1,168 masks where a global solve succeeds using partial records after ordinary decoding fails. The asymptotic error and processing bounds use the [rail processing proof](../../science/rail_processing.md).
 
 The small averaged-channel archive in channel_algebra.py and the fixed native circuit in fixed_memory.py are different checks. The reported 17-qubit result belongs to the native circuit.
 
