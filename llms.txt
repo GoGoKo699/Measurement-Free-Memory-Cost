@@ -23,8 +23,12 @@ Canonical entrypoints:
 - science/pure_damping_converses.md: width and payload converses, one-excitation groups,
   repeated losses, and coherent occupation cutoffs.
 - science/rail_excitations.md: sharp fixed-excitation law, binomial converse and linear width.
-- science/rail_processing.md: sharp excitation precision and linear live width with nearly
-  linear T gates per round. Exact O(r) T processing per round remains open.
+- science/linear_rail_processing.md: additive-constant sharp excitation count, O(r) live
+  qubits and a fixed schedule of O(r) T or T-dagger gates in every internal gap.
+- science/rail_serial_memory.md: noisy classical product-code memory for serial processing
+  of rare Bell packets, with O(r) width and O(r) gates per gap.
+- science/rail_processing.md: earlier nearly linear decoder, arbitrary-rank completion
+  used by the linear processing theorem, and width/processing tradeoffs.
 - science/rail_repair_locality.md: obstruction for bounded exact repair neighborhoods.
 - science/rail_benchmark.md: exact 32-excitation threshold and counted million-wait circuits.
 - science/thermal_examples.md: fixed 17-qubit native two-round circuit and rational

@@ -1,0 +1,29 @@
+{
+  "adaptive_row_sampling": {
+    "binomial_upper_bound_on_failed_paths": 256,
+    "equally_likely_paths": 729,
+    "ticks": 6,
+    "worst_case_failed_paths": 127
+  },
+  "native_replicated_rail_cases": 24,
+  "product_memory": {
+    "cell_reads_with_column_guarantee": 136800,
+    "certified_cell_reads": 223920,
+    "fully_recovered_masks_by_erasure_weight": [
+      1,
+      9,
+      36,
+      84,
+      117,
+      81,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sampled_cell_reads": 589824,
+    "side": 3,
+    "systematic_toggles_checked": 32768,
+    "word_mask_pairs": 8192
+  }
+}

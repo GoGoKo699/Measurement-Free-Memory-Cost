@@ -1,0 +1,19 @@
+{
+  "full_flag": {
+    "binary_coordinates": 162,
+    "erasure_masks_checked": 512,
+    "logical_bits": 18,
+    "lower_css_dimension": 72,
+    "one_excitation_groups": 9,
+    "unknown_bits_per_erased_group_per_axis": 2,
+    "upper_css_dimension": 90
+  },
+  "repetition_frame_accumulator": {
+    "axis_updates_retaining_a_nonzero_residual": 11059,
+    "exceptional_updates": 1374,
+    "histories_checked": 80,
+    "ordinary_updates": 8226,
+    "rounds_per_history": 120,
+    "seed": 20261208
+  }
+}

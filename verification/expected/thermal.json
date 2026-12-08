@@ -55,6 +55,16 @@
       "check": "rail_benchmark.py",
       "status": "PASS",
       "reference_output": "verification/thermal/expected/rail_benchmark_results.json"
+    },
+    {
+      "check": "linear_rail_flags.py",
+      "status": "PASS",
+      "reference_output": "verification/thermal/expected/linear_rail_flags_results.json"
+    },
+    {
+      "check": "linear_rail_ram.py",
+      "status": "PASS",
+      "reference_output": "verification/thermal/expected/linear_rail_ram_results.json"
     }
   ],
   "scope": "Finite channel/record/code identities and exact certificates; general theorems use the written proofs.",

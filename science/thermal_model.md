@@ -263,7 +263,7 @@ The final correction is outside the charged interval. When $`\nu=0`$, storage is
 | Independent depolarization | Zero-T lifetime logarithmic in width; continuing processing bounds and matching regimes are proved in the baseline chapters |
 | Cold weak relaxation and dephasing | Deterministic zero-T archive of width $`O(D\log^2D)`$ |
 | Cold finite-inner-code region | Same archive order whenever the conditional logical Pauli entropy criterion is positive; repetition suffices for $`a^4>b(1-b)`$ |
-| Pure amplitude damping | Zero-T polynomial-width feasibility exactly for $`b>1/2`$; the sharp logarithmic-width T-count law remains open |
+| Pure amplitude damping | Zero-T polynomial-width feasibility exactly for $`b>1/2`$; the gate law at logarithmic width remains open for unrestricted encodings. The [one-excitation-per-group construction](linear_rail_processing.md) reaches the sharp excitation count with linear processing per gap. |
 | Pure dephasing | Sharp zero-T width order $`D[k+\ln(D/\epsilon)]`$, proved in the thermal converse chapter |
 | Nonpure thermal equilibrium | Universal Pauli-norm gate lower bound; stronger lifetime orders require the stated transfer regimes |
 

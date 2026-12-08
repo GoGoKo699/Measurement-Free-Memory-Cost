@@ -7,7 +7,7 @@ Let $`r_{\min}`$ minimize this count over physical widths and arbitrary ideal ga
 r_{\min}(D,\epsilon)
  =\frac{L-\tfrac12\ln L+O_{p,\epsilon_0}(1)}{A_p}.
 ```
-The bounded numerator term is uniform in $`K`$ at unrestricted width. At fixed payload, $`O(r)`$ live qubits suffice. A [fixed circuit](rail_processing.md) achieves that width and excitation precision with nearly linear T count per internal gap.
+The bounded numerator term is uniform in $`K`$ at unrestricted width. At fixed payload, $`O(r)`$ live qubits suffice. The [linear processing theorem](linear_rail_processing.md) achieves that width and excitation precision with at most $`O(r)`$ prescribed T gates in every internal gap.
 
 ## Lower bound from complementary losses
 
@@ -41,4 +41,4 @@ This follows from transitivity on nonzero Pauli labels and the normalizer size. 
 
 At $`p=1/8`$, one unknown qubit and half-diamond error $`0.1`$, the finite minimum for one million waits is exactly **32 quantum excitations**. [Finite lower bound, circuit and verifier](rail_benchmark.md)
 
-The active processing question asks whether the same additive-constant excitation precision can be achieved at $`O(r)`$ live width with **$`O(r)`$ T gates per round**. The current upper bound, its fixed schedule, and the conditions on the lower bound are in [rail processing](rail_processing.md). The [local repair converse](rail_repair_locality.md) constrains one class of candidate codes.
+The [processing proof](linear_rail_processing.md) obtains all three bounds simultaneously by accumulating the ordinary Pauli corrections and servicing rare erasure masks over later gaps. The [local repair converse](rail_repair_locality.md) shows why uniformly bounded exact repair neighborhoods would incur a penalty in the leading excitation coefficient.

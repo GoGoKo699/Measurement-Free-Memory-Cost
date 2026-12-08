@@ -78,7 +78,7 @@ In a sequence of such codes, use the $`p`$-probability branch when a group carri
  w\ \ge\ \frac{\log_2 r-\log_2\log_2 r-O(1)}{2m}
 ```
 
-for a uniform upper bound on generating weights applying to a positive fraction of the rounds. The obstruction constrains codes returned to exact subspaces at the entrances. Global Clifford checks of growing weight can cost zero T gates in the project model. Whether a linear-width global construction can also use only $`O(r)`$ T gates per round at this excitation count remains open. The [global decoding construction](rail_processing.md) gives a nearly linear processing bound.
+for a uniform upper bound on generating weights applying to a positive fraction of the rounds. The obstruction constrains codes returned to exact subspaces at the entrances. Global Clifford checks of growing weight can cost zero T gates in the project model. The [linear processing construction](linear_rail_processing.md) uses a global outer stabilizer and reaches the sharp excitation count at linear width with $`O(r)`$ T gates in every gap.
 
 ## Approximate repair
 

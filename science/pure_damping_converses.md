@@ -16,7 +16,7 @@ for sufficiently large $`n`$. Here $`D_0(n)`$ is the maximum lifetime for one qu
 | One quantum block with exactly two excitations | $`F_e\le 1/K+(1-1/K)b^D`$ for a $`K`$-dimensional payload, even with arbitrary gap controls |
 | Coherent superpositions of occupations up to $`r`$ | A qubit memory needs $`r=\Omega_b(\ln(D/\epsilon))`$. Section 10 gives a finite lower bound on its leading coefficient. |
 
-The [thermal model](thermal_model.md) gives the channel and feasibility assumptions. The [thermal converses](thermal_converses.md) establish interval and rank methods for other parameter regimes. [Fixed excitation counts](rail_excitations.md), [sharp-count processing costs](rail_processing.md) and [local repair](rail_repair_locality.md) develop the corresponding rail-memory results.
+The [thermal model](thermal_model.md) gives the channel and feasibility assumptions. The [thermal converses](thermal_converses.md) establish interval and rank methods for other parameter regimes. [Fixed excitation counts](rail_excitations.md), [sharp-count processing costs](linear_rail_processing.md) and [local repair](rail_repair_locality.md) develop the corresponding rail-memory results.
 
 ## 1. Finite-interval bound
 
