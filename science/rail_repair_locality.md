@@ -7,14 +7,14 @@ Write $`q=2\sqrt{p(1-p)}`$ and $`A=-\ln q`$. Suppose that every share has a repa
 ```math
  A\!\left[r-2^{1-k}\left\lfloor\frac{r}{4(k+1)}\right\rfloor\right]
  +\tfrac12\ln r\ \ge\ \ln(D/\epsilon)-O_{p,\epsilon_0}(1).
- \tag{RL1}
+ \qquad\text{(RL1)}
 ```
 
 For example, fixing $`k=2`$ increases the necessary leading excitation coefficient by at least a factor $`24/23`$. Any fixed $`k`$ incurs a positive fractional penalty. Attaining the [unrestricted fixed-count law](rail_excitations.md) $`r=[\ln(D/\epsilon)-\tfrac12\ln\ln(D/\epsilon)+O(1)]/A`$ forces $`2^k(k+1)=\Omega(r)`$, or
 
 ```math
  k\ \ge\ \log_2 r-\log_2\log_2 r-O(1).
- \tag{RL2}
+ \qquad\text{(RL2)}
 ```
 
 The same conclusions hold if the local repair hypothesis applies on a fixed positive fraction of the rounds. The constants can depend on that fraction and, for (RL2), the allowed additive error in the unrestricted count.
@@ -36,7 +36,7 @@ For a predetermined succession of codes, let $`\alpha_s`$ denote this mass in ro
  \qquad
  \sum_s\alpha_s\le-2\ln(1-2\epsilon)
  \quad\text{if the target is met}.
- \tag{RL3}
+ \qquad\text{(RL3)}
 ```
 
 ## Complementary-mask probability

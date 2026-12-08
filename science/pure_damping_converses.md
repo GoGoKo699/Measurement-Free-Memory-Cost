@@ -25,7 +25,7 @@ Let $`K=2^k`$ be the dimension of the logical system, let $`F_e`$ be the fidelit
 For any contiguous interval of $`L\ge1`$ complete noise layers containing $`t`$ charged gates between its layers, set
 
 ```math
-s=\operatorname{arcosh}(2/a-1)>0.
+s=\mathrm{arcosh}(2/a-1)>0.
 ```
 
 Then
@@ -35,7 +35,7 @@ Then
  L\delta\leq
  \frac{4e}{s^2}
  \big[1+(n+t/2)\ln 2\big]^2 .}
-\tag{PD1}
+\qquad\text{(PD1)}
 ```
 
 The circuit before the interval is an arbitrary channel from the logical input to the $`n`$ physical slots. The circuit after the interval is an arbitrary channel from those slots to the logical output. This convention allows all gates in either boundary gap to be absorbed into the corresponding endpoint. An untouched purifying reference is permitted throughout.
@@ -54,7 +54,7 @@ Let $`F_j`$ be the fidelity when dephasing occurs at cut $`j`$ alone. Complete d
 
 ```math
 F'(1)=\sum_{j=1}^L (F_e-F_j)\ \geq\ L\delta .
-\tag{PD2}
+\qquad\text{(PD2)}
 ```
 
 ### Complex disk bound from the physical width
@@ -70,7 +70,7 @@ Z\mapsto bZ+(1-b)I .
 
 On an $`I,Z`$-only Pauli string, the modified layer has absolute coefficient sum at most one. On a string containing $`X`$ or $`Y`$, $`G_z`$ supplies a factor $`z`$, and damping supplies at least one factor $`a`$. Each remaining site has coefficient sum at most one. Therefore the product layer with its probe is nonexpansive in $`\|\cdot\|_{\mathcal P,1}`$ throughout $`|z|\le1/a`$. The complex maps occur only in the polynomial estimate.
 
-A Clifford permutes signed Pauli strings. A fixed-state replacement on subsystem $`A`$ sends $`Q_A\otimes Q_B`$ backward to $`\operatorname{Tr}(\sigma Q_A)\,I_A\otimes Q_B`$, whose coefficient magnitude is at most one. A T gate sends each Pauli to an expansion of coefficient sum at most $`\sqrt2`$. These bounds apply to each prescribed operation independently.
+A Clifford permutes signed Pauli strings. A fixed-state replacement on subsystem $`A`$ sends $`Q_A\otimes Q_B`$ backward to $`\mathrm{Tr}(\sigma Q_A)\,I_A\otimes Q_B`$, whose coefficient magnitude is at most one. A T gate sends each Pauli to an expansion of coefficient sum at most $`\sqrt2`$. These bounds apply to each prescribed operation independently.
 
 For the suffix channel $`\mathcal S`$ and a logical Pauli $`P`$, the observable $`\mathcal S^\dagger(P)`$ has operator norm at most one. Pauli orthogonality gives $`\sum_Q |x_Q|^2\le1`$ for this observable, and the $`4^n`$ physical Pauli strings give initial coefficient sum at most $`2^n`$. After propagating backward through the interval its operator norm is at most $`M=2^{n+t/2}`$, since operator norm is bounded by Pauli coefficient sum.
 
@@ -78,7 +78,7 @@ For clarity, with prefix $`\mathcal C`$ and deformed interval $`\mathcal A_z`$, 
 
 ```math
 F(z)=K^{-3}\sum_{P}
-\operatorname{Tr}\big[\mathcal C(P)\,
+\mathrm{Tr}\big[\mathcal C(P)\,
      \mathcal A_z^{\mathrm{dual}}(\mathcal S^\dagger(P))\big].
 ```
 
@@ -86,7 +86,7 @@ Here $`P`$ ranges over the $`K^2`$ Hermitian logical Paulis. Each satisfies $`\|
 
 ```math
 |F(z)|\le M=2^{n+t/2}\quad (|z|\le1/a).
-\tag{PD3}
+\qquad\text{(PD3)}
 ```
 
 In particular, the disk radius exceeds one for every fixed, nonzero damping strength. This is the step that uses the restricted internal gate set.
@@ -101,7 +101,7 @@ Define $`H(w)=F((1+\cos w)/2)`$. On the real axis $`|H|\le1`$. Also
 \le \frac{1+\cosh y}{2}.
 ```
 
-It follows from (PD3) that $`|H|\le M`$ on the closed strip $`|\operatorname{Im} w|\le s`$. Applying the [three-lines theorem](https://www.ms.uky.edu/~rbrown/courses/ma773.s.08/notes.pdf) to the upper and lower halves separately gives
+It follows from (PD3) that $`|H|\le M`$ on the closed strip $`|\mathrm{Im} w|\le s`$. Applying the [three-lines theorem](https://www.ms.uky.edu/~rbrown/courses/ma773.s.08/notes.pdf) to the upper and lower halves separately gives
 
 ```math
 |H(x+iy)|\le M^{|y|/s}.
@@ -132,15 +132,15 @@ At fixed $`b\in(0,1)`$ and $`F_e\ge f>1/2`$, any interval of $`L`$ rounds with $
 
 ```math
  kL=O_{b,f}\big((n+t)^2\big).
-\tag{PD4}
+\qquad\text{(PD4)}
 ```
 
 Use the same dephasing polynomial as in Section 1. For $`0\le z\le1`$, at least one of the $`L`$ dephasings occurs with probability $`1-z^L`$. Every such branch is entanglement breaking. Thus $`F(z)\le K^{-1}+z^L`$. Set $`z_0=K^{-1/L}`$. The bound on $`[0,z_0]`$ is now $`2/K`$. Define
 
 ```math
 H_0(w)=F\big(z_0(1+\cos w)/2\big),\qquad
-u=\operatorname{arcosh}(2/z_0-1),\qquad
-v=\operatorname{arcosh}(2/(az_0)-1).
+u=\mathrm{arcosh}(2/z_0-1),\qquad
+v=\mathrm{arcosh}(2/(az_0)-1).
 ```
 
 On the real axis $`|H_0|\le2/K`$, and on the strip of half-width $`v`$, $`|H_0|\le M=2^{n+t/2}`$. At $`w=iu`$, the argument of $`F`$ is one. The three-lines theorem yields
@@ -160,7 +160,7 @@ Suppose the Clifford gates in an interval are real up to global phase in the dam
 ```math
  L\le\frac{n\ln2+\ln(2/\delta)}{-\ln a},
  \qquad \delta=F_e-1/K>0 .
-\tag{PD5}
+\qquad\text{(PD5)}
 ```
 
 Let $`\tau`$ be full matrix transposition in the computational basis of the memory and insert $`J_z=(\mathrm{id}+\tau)/2+z(\mathrm{id}-\tau)/2`$ after each selected layer. This is a linear proof device. The damping and every real control channel commute with transposition. Expanding the product, every term containing an even number of transposes gives the original fidelity $`F_e`$. Every odd term gives the same score $`F_-`$, with one transpose between two quantum channels. Moving that transpose through the final channel conjugates its Kraus operators and transposes its logical output. Consequently the logical Choi matrix is the output partial transpose of a density matrix. Since the partially transposed Bell projector equals the swap divided by $`K`$, $`F_-\le1/K`$, including for complex endpoints.
@@ -195,10 +195,10 @@ d\ge A p^{H/A}.
 Hence, with $`[x]_+=\max(x,0)`$,
 
 ```math
- 2n+t\ \ge\
+ 2n+t \ge
  pL(1-d)\,
  \frac{[\ln(L(1-d)/d)]_+}{\ln(1/p)}.
-\tag{PD6}
+\qquad\text{(PD6)}
 ```
 
 One may use a guaranteed fidelity $`1-\epsilon`$ in $`d`$, which also covers perfect fidelity by using any valid positive error allowance. The proof adapts the repository's rank and stopping argument for other thermal regimes to the exact whole-block channel induced by the rail promise. At fixed $`b`$ and fixed error below the entanglement-breaking threshold, zero internal T gates imply $`n=\Omega(D\log D)`$, or $`D=O(n/\log n)`$. In the dual-rail architecture, the known construction therefore comes within one logarithmic factor of optimal zero-T lifetime.
@@ -213,7 +213,7 @@ For every fixed $`1/2\lt b\lt 1`$, a fixed payload and a fixed small half-diamon
 
 ```math
  m_T=\Theta_b(D\log D).
-\tag{PD7}
+\qquad\text{(PD7)}
 ```
 
 The lower bound follows from (PD6). For the upper bound, encode each qubit of an outer memory into a constant-size stabilizer code and dual-rail encode every physical qubit of that inner code. Each rail pair exposes its erasure flag after its inverse Clifford encoder. Erasure probability is $`p\lt 1/2`$, independent across pairs and rounds.
@@ -222,7 +222,7 @@ Here is an existence argument for the fixed inner code. For a uniformly random $
 
 The erasure flags allow exact recovery on every correctable mask. For example, conditionally replace erased inner sites by maximally mixed qubits, extract a fixed stabilizer syndrome, and apply the correction from a finite mask/syndrome lookup. On an uncorrectable mask conditionally replace the decoded qubit by $`I/2`$. All masks and syndromes can be used coherently with reversible Boolean gates, controlled Paulis, controlled swaps and resets in a fixed finite Clifford+T circuit. The resulting logical channel is exactly $`(1-\eta)\mathrm{id}+\eta\mathcal R_{I/2}`$, with all trials included. Different inner blocks and uses give independent replacement noise.
 
-For a concrete instance take $`b=7/8`$. Encode one qubit in the five-qubit distance-three code, then dual-rail encode each of its five qubits on ten physical rails. Correct all masks with at most two erased pairs and deliberately return $`I/2`$ on every other mask. The effective depolarizing strength is exactly $`\Pr[\operatorname{Bin}(5,1/8)\ge3]=263/16384\lt 1/20`$.
+For a concrete instance take $`b=7/8`$. Encode one qubit in the five-qubit distance-three code, then dual-rail encode each of its five qubits on ten physical rails. Correct all masks with at most two erased pairs and deliberately return $`I/2`$ on every other mask. The effective depolarizing strength is exactly $`\Pr[\mathrm{Bin}(5,1/8)\ge3]=263/16384\lt 1/20`$.
 
 Now run the [counted depolarizing-memory construction](weak_noise_tradeoff.md) on these effective qubits with batch size one. It uses $`O(\log D)`$ virtual width and $`O(D\log D)`$ gates at fixed payload and error. Each virtual wire has constant physical overhead for this fixed $`b`$, and implementing the inner maps adds $`O(\log D)`$ gates per round. All quantum wires can be dual-rail encoded before the next physical layer, with gap-only scratch reset to computational basis states. This proves the claimed upper bound. For unrestricted pure-damping protocols at this width, (PD1) gives a one-qubit lower bound of $`\Omega(D/\log D)`$.
 
@@ -245,14 +245,14 @@ Write $`|st\rangle`$ for occupation of sites $`s\lt t`$. Zero, one, and two loss
  W|st\rangle=(|s\rangle|t\rangle+|t\rangle|s\rangle)/\sqrt2 .
 ```
 
-The channel to the surviving excitation is $`\operatorname{Tr}_2(W\rho W^\dagger)`$. In fact $`(I\otimes\langle j|)W`$ deletes $`j`$ from each occupied pair containing $`j`$, with factor $`1/\sqrt2`$, precisely the normalized physical Kraus operators. Either label has the same marginal. Applying the same receiver to each of the two labels therefore makes two equally good copies of the logical state, including their correlations with a reference.
+The channel to the surviving excitation is $`\mathrm{Tr}_2(W\rho W^\dagger)`$. In fact $`(I\otimes\langle j|)W`$ deletes $`j`$ from each occupied pair containing $`j`$, with factor $`1/\sqrt2`$, precisely the normalized physical Kraus operators. Either label has the same marginal. Applying the same receiver to each of the two labels therefore makes two equally good copies of the logical state, including their correlations with a reference.
 
 Let $`P_{RB}`$ denote the normalized $`K`$-dimensional Bell projector. On a reference and $`N`$ receiver outputs,
 
 ```math
  \left\|\sum_{i=1}^N P_{RB_i}\otimes I_{\ne i}\right\|_\infty
  \le 1+(N-1)/K .
- \tag{PD8}
+ \qquad\text{(PD8)}
 ```
 
 To see this, let $`A_i`$ insert the Bell vector on $`RB_i`$ into a tensor product of the other outputs. The sum is $`AA^\dagger`$ for the block row $`A=[A_1,\ldots,A_N]`$. The diagonal Gram blocks $`A_i^\dagger A_i`$ are identities. For $`i\ne j`$, contracting two normalized Bell vectors gives $`A_i^\dagger A_j`$ equal to a relabeling of one tensor factor divided by $`K`$. For any block vector with component norms $`v_i`$, the Gram quadratic form is thus bounded by $`\sum_i v_i^2+\sum_{i\ne j}v_i v_j/K`$, proving (PD8). Equal marginals have Bell fidelity at most $`1/K+(1-1/K)/N`$. For two qubit outputs the ceiling is $`3/4`$. Across all outcomes the upper bound is
@@ -260,7 +260,7 @@ To see this, let $`A_i`$ insert the Bell vector on $`RB_i`$ into a tensor produc
 ```math
  b^2+\tfrac34(2bp)+\tfrac14p^2
  =\tfrac14+b-\tfrac14 b^2.
- \tag{PD9}
+ \qquad\text{(PD9)}
 ```
 
 ### Why three sites fall short
@@ -271,16 +271,16 @@ Label a three-site weight-two basis vector by its empty site. The normalized one
  J=(I+\mathsf S_3)/2-\sum_i |ii\rangle\langle ii|,
 ```
 
-where $`\mathsf S_d`$ swaps two $`d`$-dimensional factors. For any trace-preserving qubit-to-qutrit encoder $`E`$ and qutrit-to-qubit receiver $`R`$, put $`H=(\bar E\otimes R^\dagger)(P_2)/2`$, where the bar conjugates Kraus matrices and $`P_2`$ is the normalized two-qubit Bell projector. Expansion in input matrix units gives $`F_e=\operatorname{Tr}(JH)`$. Positivity and trace preservation imply $`H\ge0`$, $`\operatorname{Tr}_1H=I_3/4`$ and $`\operatorname{Tr}H=3/4`$.
+where $`\mathsf S_d`$ swaps two $`d`$-dimensional factors. For any trace-preserving qubit-to-qutrit encoder $`E`$ and qutrit-to-qubit receiver $`R`$, put $`H=(\bar E\otimes R^\dagger)(P_2)/2`$, where the bar conjugates Kraus matrices and $`P_2`$ is the normalized two-qubit Bell projector. Expansion in input matrix units gives $`F_e=\mathrm{Tr}(JH)`$. Positivity and trace preservation imply $`H\ge0`$, $`\mathrm{Tr}_1H=I_3/4`$ and $`\mathrm{Tr}H=3/4`$.
 
 Write $`\Gamma`$ for transpose on the second factor and $`\rho=\bar E(I_2/2)`$. From $`P_2^\Gamma=\mathsf S_2/2\le I/2`$ and unitality of the conjugated $`R^\dagger`$, one gets $`H^\Gamma\le\rho\otimes I_3/2`$. Hence
 
 ```math
- \operatorname{Tr}(\mathsf S_3 H)
+ \mathrm{Tr}(\mathsf S_3 H)
  =3\langle\Omega_3|H^\Gamma|\Omega_3\rangle\le 1/2 .
 ```
 
-Dropping the nonpositive diagonal term of $`\operatorname{Tr}(JH)`$ gives $`F_e\le 3/8+1/4=5/8`$. The bound includes noisy encoders and every two-dimensional encoding plane. To attain it, store the qubit as one excitation on two sites, and prepare the third site excited. Conditional on one loss, the survivor's location tells whether the logical qubit survived. It survives with probability $`1/2`$. After loss of the logical excitation return $`I/2`$. Over all trials this returns the qubit with probability $`b`$ and $`I/2`$ otherwise.
+Dropping the nonpositive diagonal term of $`\mathrm{Tr}(JH)`$ gives $`F_e\le 3/8+1/4=5/8`$. The bound includes noisy encoders and every two-dimensional encoding plane. To attain it, store the qubit as one excitation on two sites, and prepare the third site excited. Conditional on one loss, the survivor's location tells whether the logical qubit survived. It survives with probability $`1/2`$. After loss of the logical excitation return $`I/2`$. Over all trials this returns the qubit with probability $`b`$ and $`I/2`$ otherwise.
 
 ### A four-site code attaining the ceiling
 
@@ -289,7 +289,7 @@ Number the sites $`0,1,2,3`$ around a square and set $`t_s=i^s`$. The coefficien
 ```math
  |0_L\rangle=\sum_{s\lt t}c_{st}|st\rangle,\qquad
  |1_L\rangle=\sum_{s\lt t}t_s t_t c_{st}|st\rangle .
- \tag{PD10}
+ \qquad\text{(PD10)}
 ```
 
 For an explicit decoder, label four internal basis vectors $`a=(0,0),\,e=(0,1),\,c=(1,0),\,d=(1,1)`$. The first digit is an auxiliary system and the second is the clone. Consider the two symmetric tensors
@@ -301,7 +301,7 @@ For an explicit decoder, label four internal basis vectors $`a=(0,0),\,e=(0,1),\
 
 They are orthonormal. Use the unitary $`U`$ with row $`s`$ equal to $`(1,-t_s^2,-t_s^{-1},t_s)/2`$ in the displayed basis order. Both transformed tensors $`(U\otimes U)|\psi_\ell\rangle`$ have zero amplitude for equal site labels, as follows from $`U_{sa}^2+U_{sc}U_{sd}=U_{sd}^2+U_{sa}U_{se}=0`$. Their amplitudes on distinct unordered pairs are exactly (PD10) under $`W`$. Thus the implementation uses ordinary qubit sites with at most one excitation at each site.
 
-Upon one loss, apply $`U^\dagger`$ on the single-survivor space and discard its auxiliary digit. Tracing either tensor label and that auxiliary digit sends logical $`|0\rangle\langle0|`$ to $`\operatorname{diag}(5/6,1/6)`$, interchanges those populations for $`|1\rangle\langle1|`$, and multiplies $`|0\rangle\langle1|`$ by $`2/3`$. The recovered map is $`\rho\mapsto (2/3)\rho+I_2/6`$. Decode the undamaged subspace isometrically and return $`I/2`$ on vacuum. This attains (PD9) and leaves the logical qubit in a depolarizing channel with visibility $`b^2+4bp/3`$. Additional sites can remain unoccupied. Four is the smallest width attaining (PD9) at $`0\lt b\lt 1`$.
+Upon one loss, apply $`U^\dagger`$ on the single-survivor space and discard its auxiliary digit. Tracing either tensor label and that auxiliary digit sends logical $`|0\rangle\langle0|`$ to $`\mathrm{diag}(5/6,1/6)`$, interchanges those populations for $`|1\rangle\langle1|`$, and multiplies $`|0\rangle\langle1|`$ by $`2/3`$. The recovered map is $`\rho\mapsto (2/3)\rho+I_2/6`$. Decode the undamaged subspace isometrically and return $`I/2`$ on vacuum. This attains (PD9) and leaves the logical qubit in a depolarizing channel with visibility $`b^2+4bp/3`$. Additional sites can remain unoccupied. Four is the smallest width attaining (PD9) at $`0\lt b\lt 1`$.
 
 For example, at $`b=7/8`$ the exact all-trial scores are $`29/32`$ and $`239/256`$. Their difference is $`7/256`$. A single unencoded damping qubit with the identity receiver scores $`(1+\sqrt b)^2/4`$, which exceeds (PD9) by $`\sqrt b(1-\sqrt b)^2(2+\sqrt b)/4`$ throughout $`0\lt b\lt 1`$. The gain quantified here comes from the fourth site under the fixed-two-excitation constraint.
 
@@ -321,7 +321,7 @@ Before every damping layer, suppose all quantum data are held in a single block 
 
 ```math
  \boxed{\displaystyle F_e\le \frac1K+\left(1-\frac1K\right)b^D.}
- \tag{PD11}
+ \qquad\text{(PD11)}
 ```
 
 In particular a qubit target $`F_e\ge 1/2+\delta`$ requires $`D\le \ln(1/(2\delta))/\ln(1/b)`$, independently of site count, processing cost and record size. For $`b=7/8`$ and target $`F_e\ge0.9`$, even the second layer is excluded, since (PD11) then gives $`113/128\lt 0.9`$.
@@ -335,7 +335,7 @@ If the block is the entire persistent state across each layer, a double loss era
 ```math
  F_e\le \frac{1-P_{\rm live}}{K^2}+\frac{P_{\rm live}}{K}
        +\left(1-\frac1K\right)b^D .
- \tag{PD12}
+ \qquad\text{(PD12)}
 ```
 
 For $`D=1,K=2`$, this recovers the attainable four-site bound (PD9). The large-$`D`$ leading term in (PD12) is also attainable with arbitrary control gaps, even at fixed width. Use $`2K`$ sites and encode each computational symbol into its own pair of excited sites. After zero losses keep the encoded state. A single survivor identifies its pair perfectly but dephases that logical basis. Reprepare the identified pair. On vacuum prepare a fixed pair. These are prescribed recovery channels with no external record. The all-no-loss history is quantum identity, histories with at least one single loss and no double loss are computational dephasing, and histories with a double loss are replacement. The achieved score is
@@ -350,7 +350,7 @@ Since $`b\lt 1-p^2`$ for $`0\lt b\lt 1`$, the upper and lower bounds give the ex
 ```math
  \lim_{D\to\infty}\frac{F_{\rm opt}(D)-1/K^2}{(1-p^2)^D}
  =\frac1K-\frac1{K^2}.
- \tag{PD13}
+ \qquad\text{(PD13)}
 ```
 
 The leading term measures the classical basis information surviving above the replacement baseline. The finite-$`D`$ quantum optimum beyond one round remains open. The [many-excitation benchmark](rail_benchmark.md) treats the higher-count regime. Equation (PD11) counts two excitations across all quantum sites together. If the memory holds additional quantum data elsewhere, those sites must be included and the total excitation count recalculated.
@@ -394,7 +394,7 @@ Suppose the quantum register is supported on occupations $`0,\ldots,r`$ at each 
 ```math
  F_e\le \frac12+\frac12
      \left[1-\left(\frac{p}{2-p}\right)^{2r}\right]^{D/2}.
- \tag{PD14}
+ \qquad\text{(PD14)}
 ```
 
 For $`p\lt 1/2`$, the [fixed-count construction](rail_excitations.md) and (PD14) give the matching order $`\Theta_p(\ln(D/\epsilon))`$ for the minimum hard cutoff at half-diamond accuracy $`0\lt \epsilon\le\epsilon_0\lt 1/2`$. The constants can depend on $`\epsilon_0`$. A bound on *mean* occupation alone would allow some weight above $`r`$. The converse assumes a hard cutoff.
@@ -434,7 +434,7 @@ Indeed the Choi matrix of $`J`$ is bounded by the Choi matrix of $`\mathcal A_b`
 ```math
  E_{\rm sq}({\rm recovered})\le
  \bigl(1-\tfrac12(p/b)^r\bigr)^D\log_2 K .
- \tag{PD15}
+ \qquad\text{(PD15)}
 ```
 
 For one logical qubit the same argument can use the concurrence of Section 9 and retain a linear dependence on the target error. To see this, first send half of a Bell pair, encoded in any two-dimensional input subspace, through the balanced splitter. Let $`t_0`$ be the trace distance of its reference–environment marginal from $`I_2/2\otimes\rho_E`$. By purification and Uhlmann's theorem a recovery on the receiver can achieve Bell fidelity at least $`(1-t_0)^2`$ by purifying the product state with a Bell pair on the reference and a fresh output and using the receiver's purifying isometry. But the two marginals of the splitter coincide, so (PD8) bounds every such Bell fidelity by $`3/4`$. Hence $`t_0\ge1-\sqrt3/2`$. In the Pauli expansion of the reference–environment state, the triangle inequality gives $`t_0\le(d_X+d_Y+d_Z)/2`$, where $`d_i`$ is the trace distance of the two environment outputs from orthogonal logical Pauli-$`i`$ eigenstates. Thus some $`d_i\ge d_*=(2-\sqrt3)/3`$. Applying the Helstrom measurement and concurrence argument of Section 9 in that Bell basis bounds the output concurrence by $`c_*=\sqrt{1-d_*^2}\lt 1`$.
@@ -445,7 +445,7 @@ Every pure state of the qubit reference and that two-dimensional subspace is a r
  F_e\le\frac{1+[1-(1-c_*)(p/b)^r]^D}{2},\qquad
  r\ge\frac{\ln(D/\epsilon)-O_{\epsilon_0}(1)}{\ln(b/p)}
  \quad(0\lt \epsilon\le\epsilon_0\lt 1/2).
- \tag{PD16}
+ \qquad\text{(PD16)}
 ```
 
 The second inequality follows from $`F_e\ge1-\epsilon`$. The symmetric subchannel is optimal for an *exactly* equal pair of marginals. An approximate split yields a stronger cutoff converse.
@@ -470,7 +470,7 @@ Indeed $`\|(I\otimes(H-I))W\|_\infty\le\sqrt\gamma`$, and $`\|(I\otimes H)W\|_\i
  \boxed{\displaystyle r\ge
  \frac{2\ln(D/\epsilon)}{\ln(b/p)}
  -O_{p,\epsilon_0}\!\left(\sqrt{\ln(D/\epsilon)}+1\right).}
- \tag{PD17}
+ \qquad\text{(PD17)}
 ```
 
 The coefficient in (PD17) is twice that in (PD16). Writing $`A_p=-\ln(2\sqrt{p(1-p)})`$, its leading coefficient divided by the achievable fixed-count coefficient is $`2A_p/\ln(b/p)`$, tending to one as $`p\downarrow0`$. Their equality at fixed $`0\lt p\lt 1/2`$ remains open.
