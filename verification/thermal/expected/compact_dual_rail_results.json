@@ -1,0 +1,88 @@
+{
+  "dual_rail_matrix_units": 4,
+  "five_qubit_node": {
+    "good_mask_paulis_up_to_stabilizer": 2896,
+    "good_mask_supported_paulis": 181,
+    "mask_syndrome_inputs_simulated": 512,
+    "pair_forms_X_Z_hex_by_lexicographic_pair": [
+      [
+        "f",
+        "6"
+      ],
+      [
+        "a",
+        "4"
+      ],
+      [
+        "d",
+        "1"
+      ],
+      [
+        "8",
+        "3"
+      ],
+      [
+        "1",
+        "c"
+      ],
+      [
+        "b",
+        "8"
+      ],
+      [
+        "5",
+        "2"
+      ],
+      [
+        "2",
+        "7"
+      ],
+      [
+        "9",
+        "f"
+      ],
+      [
+        "4",
+        "e"
+      ]
+    ],
+    "pair_syndrome_entries": 160,
+    "pauli_words_in_full_enumeration": 1024
+  },
+  "node_resources": {
+    "classical_CCX_per_node": 43,
+    "four_T_CCX_basis_inputs": 8,
+    "reused_scratch_slots": 10
+  },
+  "trees": {
+    "asymmetric_73_leaves": {
+      "T_or_T_dagger_per_internal_gap_upper": 3096,
+      "five_qubit_nodes": 18,
+      "peak_live_qubits_upper": 156,
+      "quantum_excitations": 73,
+      "rail_sites": 146,
+      "root_failure_exact": "266073829186600890783238968528617218296693465891057829/3213876088517980551083924184682325205044405987565585670602752",
+      "seven_T_CCX_fallback_per_internal_gap": 5418,
+      "union_bound_exact": "4157403581040638918488108883259644035885835404547778578125/50216813883093446110686315385661331328818843555712276103168",
+      "union_bound_less_than": "0.082790",
+      "waits": 1000000
+    },
+    "balanced_125_leaves": {
+      "T_or_T_dagger_per_internal_gap_upper": 5332,
+      "five_qubit_nodes": 31,
+      "peak_live_qubits_upper": 260,
+      "quantum_excitations": 125,
+      "rail_sites": 250,
+      "root_failure_exact": "23581189467502613792314674742829115125318491190563670540951950290067630497094112858633178287/35835915874844867368919076489095108449946327955754392558399825615420669938882575126094039892345713852416",
+      "seven_T_CCX_fallback_per_internal_gap": 9331,
+      "union_bound_exact": "368456085429728340504916792856704923833101424852557352202374223282306726517095513416143410734375/559936185544451052639360570142111069530411374308662383724997275240947967795040236345219373317901778944",
+      "union_bound_less_than": "6.581e-7",
+      "waits": 1000000
+    },
+    "intermediate_flag_probabilities": {
+      "A_5_leaves": "263/16384",
+      "B_17_leaves": "128196558781/140737488355328",
+      "balanced_25_leaves": "23832020709381109/590295810358705651712"
+    }
+  }
+}

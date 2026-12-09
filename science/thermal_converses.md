@@ -222,7 +222,7 @@ The direct bounded-potential inequality (T2) gives stronger constants at large $
 m_T=\Omega(D2^{-n})-O(1).
 ```
 
-In particular, if $`n\le C\log_2D+O(1)`$ with $`0\lt C\lt 1`$, then $`m_T=\Omega(D^{1-C})`$ whenever that width otherwise permits the target accuracy. This does not give a growing lower bound from the width assumption alone when $`C\ge1`$. At larger logarithmic widths the general pure-damping gate law remains open. The [rail converse](pure_damping_converses.md) establishes the matching $`\Omega(D\log D)`$ lower bound when each quantum group carries exactly one excitation.
+In particular, if $`n\le C\log_2D+O(1)`$ with $`0\lt C\lt 1`$, then $`m_T=\Omega(D^{1-C})`$ whenever that width otherwise permits the target accuracy. This does not give a growing lower bound from the width assumption alone when $`C\ge1`$. At logarithmic width the separate [pure-damping interval argument](pure_damping_converses.md#lifetime-and-gate-consequences) gives an unrestricted lower bound of $`\Omega(D/\log D)`$. The [general gate order at that width](interpretation.md#the-unrestricted-pure-damping-comparison) remains open. The [rail converse](pure_damping_converses.md) establishes the matching $`\Omega(D\log D)`$ lower bound when each quantum group carries exactly one excitation.
 
 ### A suffix-sensitive multiplicative bound
 
