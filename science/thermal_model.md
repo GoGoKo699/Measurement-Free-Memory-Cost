@@ -63,7 +63,19 @@ Pure amplitude damping has a stronger obstruction to that transfer. If it contai
 
 when $`0\lt b\lt 1`$. Such a CP decomposition is impossible.
 
-Nelson, Rajakumar, and Gullans discuss amplitude damping in [Section 1.3](https://doi.org/10.4230/LIPIcs.CCC.2026.38). Here the preserved zero supports a constructive separation: for sufficiently weak fixed cold noise and fixed payload/error, the [deterministic archive](cold_archive.md) uses $`O(D\log^2D)`$ physical qubits and no internal T gates. The depolarizing zero-T lifetime is logarithmic in width; the cold construction gives at least order $`n/\log^2n`$. It does not establish exponential quantum lifetime.
+Nelson, Rajakumar, and Gullans discuss amplitude damping in [Section 1.3](https://doi.org/10.4230/LIPIcs.CCC.2026.38).
+
+### Changing only the replacement state
+
+Store one qubit for $`D`$ waits with half-diamond error at most $`0.1`$, under the common width ceiling $`n\le D^2`$. In each wait each site is independently replaced with probability $`\gamma=1/256`$ and otherwise left alone. The two channels have the form
+
+```math
+\mathcal N_{\sigma}(X)=(1-\gamma)X+\gamma\,\sigma\,\mathrm{Tr}(X).
+```
+
+For $`\sigma=I/2`$, the minimum total internal T count is $`\Theta(D\log D)`$ for all sufficiently large $`D`$. In the [weak-noise gate bound](weak_noise_tradeoff.md#3-gate-lower-bound-and-matching-scale), take $`x=D/256`$, $`k=1`$ and $`L=\ln(10(1+x))`$. Then $`D^2\le e^{x/8}(1+L)`$ eventually, so the lower bound $`\Omega(x(1+L))`$ applies throughout the width budget. The matching recovery circuit uses $`O(1+L)`$ width.
+
+For $`\sigma=|0\rangle\langle0|`$, the minimum is zero for all sufficiently large $`D`$. The Bloch map has $`a=b=255/256`$ and $`\tau=0`$, giving $`g=1/256\lt1/192`$. The [deterministic cold archive](cold_archive.md#1-a-finite-deterministic-memory-theorem) therefore has one-wait batches, $`O(\log D)`$ data qubits, $`O(D\log D)`$ syndrome bits and $`O(\log D)`$ wires per protected bit. Its total width $`O(D\log^2D)`$ fits the same ceiling. The stable ground state lets the circuit preserve syndrome information until the final decoder. Here $`a=b`$ includes dephasing in addition to damping. Pure amplitude damping at the same population retention has $`a=\sqrt b`$.
 
 ## 3. Fixed-schedule transfer of constructive upper bounds
 

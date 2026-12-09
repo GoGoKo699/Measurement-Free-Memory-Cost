@@ -2,8 +2,7 @@
 
 ## Result and scope
 
-This is the depolarizing archive and its matching logarithmic lifetime. The [cold relaxation archive](cold_archive.md) uses the same endpoint convention but a different classical-record mechanism, giving polynomial width. Each result retains its stated noise channel.
-
+The zero-T lifetime under weak depolarization grows logarithmically with width. The [comparison at fixed replacement probability](thermal_model.md#changing-only-the-replacement-state) explains how changing the replacement state changes the cost of protecting the archive.
 
 This chapter writes the total noisy physical width as $`N`$ to distinguish it from the data-block width $`n_0`$. It is the same resource denoted $`n`$ in the [general model](model.md).
 
@@ -20,7 +19,7 @@ All data, live records, retired record registers, and temporary fanout targets a
 
 The construction uses the **global ideal control model**: an arbitrary Clifford unitary can be completed between two consecutive noise rounds, with no noise inside that unitary. This is the unrestricted model of the converse. It does not imply the same lifetime for a bounded-depth, geometrically local, or noisy-gate implementation. Initial encoding and final recovery are noiseless endpoints outside the storage interval; their computational complexity is not bounded here. No measurement result, external classical register, or noiseless ancillary memory is available during storage.
 
-The code-existence argument and the classical broadcast process are established ingredients. The contribution of this chapter is their integration into a precisely scheduled, entirely Clifford, measurement-free quantum memory, with finite error and workspace accounting. Together with the logarithmic Clifford-memory converse, this proves the order of the zero-non-Clifford lifetime in the stated model. It does not establish the optimal width constant or a matching minimum non-Clifford gate rate at polynomial width.
+The code-existence argument and the classical broadcast process are established ingredients. The contribution of this chapter is their integration into a precisely scheduled, entirely Clifford, measurement-free quantum memory, with finite error and workspace accounting. Together with the Clifford-memory converse, this proves the order of the zero-T lifetime. The leading constant remains open.
 
 ## 1. Noise, endpoints, and parameters
 
@@ -401,7 +400,7 @@ throughout the stated small-noise regime, with constants depending on the fixed 
 - The theorem concerns $`0\lt \epsilon\lt 1`$. Exact error zero under nonzero depolarization is not asserted. For $`\epsilon\ge1`$, the stated approximation target is vacuous.
 - The explicit constant $`1/16`$ is a convenient sufficient noise range, not a threshold claim. Better codes, larger branching factors, or better tree decoders can change constants.
 - The result is an existence construction. It uses a finite stabilizer search and a possibly exponential-time final syndrome decoder. It does not supply efficient code search, a local gate schedule, or a decoder available during storage.
-- This construction shows that exponential noisy width is a possible zero-T escape from the converse. Optimal non-Clifford resource rates for polynomial width remain a separate problem.
+- At fixed $`0\lt\gamma\le1/20`$, fixed nonzero payload and fixed $`0\lt\epsilon\lt1/2`$, the [processing bounds](weak_noise_tradeoff.md#3-gate-lower-bound-and-matching-scale) give optimal total T count $`\Theta(D\log D)`$ under any width ceiling $`D^c`$ with fixed $`c>0`$, for sufficiently large $`D`$. The recovery circuit fits within $`O(\log D)`$ width.
 
 ## 8. Verification and provenance
 
