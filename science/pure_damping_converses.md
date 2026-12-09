@@ -417,7 +417,7 @@ For a recovered two-qubit state $`F_e\le(1+C_{\rm out})/2`$ by the Schmidt decom
 
 ### Mean total excitation at loss probability one eighth
 
-Let $`p=1/8`$, $`b=7/8`$, and let $`N=\sum_i |1\rangle\langle1|_i`$ count occupied sites across the entire live memory, including records and scratch. In the one-qubit Bell experiment write $`E_j=\operatorname{Tr}(N\rho_j)`$ immediately before wait $`j`$. Allow arbitrary encoders, gap channels and recovery, and coherent superpositions of all occupation numbers. If the final Bell infidelity is at most $`0\lt\epsilon\lt1/2`$, put $`k_0=1-2\epsilon`$. Then
+Let $`p=1/8`$, $`b=7/8`$, and let $`N=\sum_i |1\rangle\langle1|_i`$ count occupied sites across the entire live memory, including records and scratch. In the one-qubit Bell experiment write $`E_j=\mathrm{Tr}(N\rho_j)`$ immediately before wait $`j`$. Allow arbitrary encoders, gap channels and recovery, and coherent superpositions of all occupation numbers. If the final Bell infidelity is at most $`0\lt\epsilon\lt1/2`$, put $`k_0=1-2\epsilon`$. Then
 
 ```math
  E_j\ge\frac{[\log_2(1/\epsilon)-2]_+}{112}\quad\text{for every }j.
@@ -432,11 +432,11 @@ For $`0\lt\epsilon\le\epsilon_0\lt1/2`$ and growing $`D/\epsilon`$, the minimum 
 
 **Bath distinguishability.** Let $`u,v`$ be orthonormal vectors on the memory and an optional unchanged auxiliary system. Put $`X=|u\rangle\langle u|-|v\rangle\langle v|`$, $`Y=(\mathcal A_p^{\otimes n}\otimes\mathrm{id})(X)`$, and $`E=(\langle N\rangle_u+\langle N\rangle_v)/2`$. We show that $`\|Y\|_1/2\ge2^{-56E}`$.
 
-Set $`g=p/2=1/16`$, $`G=g^{N/2}`$, and $`H=\operatorname{sign}(GXG)`$. For a site subset $`T`$, let $`L_T`$ lower each site in $`T`$ and act identically elsewhere. Define
+Set $`g=p/2=1/16`$, $`G=g^{N/2}`$, and $`H=\mathrm{sign}(GXG)`$. For a site subset $`T`$, let $`L_T`$ lower each site in $`T`$ and act identically elsewhere. Define
 
 ```math
  \Psi_z(X)=\sum_T z^{|T|}L_TX L_T^\dagger,\qquad
- f(z)=\operatorname{Tr}[H G\Psi_z(X)G] .
+ f(z)=\mathrm{Tr}[H G\Psi_z(X)G] .
 ```
 
 The positive map obtained by taking coefficient magnitudes has adjoint effect $`(g+|z|)^N`$. Hence $`|f(z)|\le2`$ for $`|z|\le1-g`$. With $`G'=(g/p)^{N/2}`$, the sitewise damping formula gives $`G\Psi_{b+pz}(X)G=G'\Psi_z(Y)G'`$. The same effect bound gives $`|f(z)|\le\|Y\|_1`$ on $`|z-b|\le p-g`$.

@@ -23,25 +23,25 @@ Fix an input isometry $`V`$ and write $`J`$ for the result of sending half a nor
  \le 1-\tfrac12\sum_a p_a|r_a|^2.
 ```
 
-For each Pauli axis $`i`$ define $`\Delta_i=\operatorname{Tr}_R[(\sigma_i\otimes I)\rho_{RE}]`$ and solve $`(\tau L_i+L_i\tau)/2=\Delta_i`$ on the support of $`\tau`$. In an eigenbasis of $`L_i`$, the conditional component $`r_{a,i}=\langle a|\Delta_i|a\rangle/p_a`$ is its eigenvalue. Thus $`\operatorname{Tr}\tau L_i^2\le2\eta`$. Set $`\sigma=I_R/2\otimes\tau`$ and $`L=\sum_i\sigma_i\otimes L_i`$. Pauli orthogonality gives
+For each Pauli axis $`i`$ define $`\Delta_i=\mathrm{Tr}_R[(\sigma_i\otimes I)\rho_{RE}]`$ and solve $`(\tau L_i+L_i\tau)/2=\Delta_i`$ on the support of $`\tau`$. In an eigenbasis of $`L_i`$, the conditional component $`r_{a,i}=\langle a|\Delta_i|a\rangle/p_a`$ is its eigenvalue. Thus $`\mathrm{Tr}\tau L_i^2\le2\eta`$. Set $`\sigma=I_R/2\otimes\tau`$ and $`L=\sum_i\sigma_i\otimes L_i`$. Pauli orthogonality gives
 
 ```math
  (\sigma L+L\sigma)/2=\rho_{RE}-\sigma,\qquad
- \operatorname{Tr}\sigma L^2\le6\eta .
+ \mathrm{Tr}\sigma L^2\le6\eta .
 ```
 
-For a joint measurement with effects $`H_a`$ and outcome probabilities $`u_a,v_a`$ on $`\rho_{RE},\sigma`$, Cauchy–Schwarz gives $`(u_a-v_a)^2\le v_a\operatorname{Tr}(H_a L\sigma L)`$. With $`f=\sum_a\sqrt{u_av_a}`$, it follows that
+For a joint measurement with effects $`H_a`$ and outcome probabilities $`u_a,v_a`$ on $`\rho_{RE},\sigma`$, Cauchy–Schwarz gives $`(u_a-v_a)^2\le v_a\mathrm{Tr}(H_a L\sigma L)`$. With $`f=\sum_a\sqrt{u_av_a}`$, it follows that
 
 ```math
  1-f^2\le 2(1-f)
  \le \sum_{a:v_a>0}(u_a-v_a)^2/v_a\le6\eta .
 ```
 
-On the support of $`\sigma`$, choose the eigenbasis of $`T=\sigma^{-1/2}(\sigma^{1/2}\rho_{RE}\sigma^{1/2})^{1/2}\sigma^{-1/2}`$. Since $`\rho_{RE}=T\sigma T`$, this measurement attains the quantum root fidelity $`\operatorname{Tr}\sigma T`$. Uhlmann's theorem gives a receiver isometry whose purification overlap with a Bell pair tensored with a purification of $`\tau`$ is this large. Discarding the extra output yields Bell fidelity at least $`1-6\eta`$. Hence $`C(J)\le1-e_j/6`$ for every input plane.
+On the support of $`\sigma`$, choose the eigenbasis of $`T=\sigma^{-1/2}(\sigma^{1/2}\rho_{RE}\sigma^{1/2})^{1/2}\sigma^{-1/2}`$. Since $`\rho_{RE}=T\sigma T`$, this measurement attains the quantum root fidelity $`\mathrm{Tr}\sigma T`$. Uhlmann's theorem gives a receiver isometry whose purification overlap with a Bell pair tensored with a purification of $`\tau`$ is this large. Discarding the extra output yields Bell fidelity at least $`1-6\eta`$. Hence $`C(J)\le1-e_j/6`$ for every input plane.
 
 Every entangled pure input of $`R`$ and the physical register has the form $`(A\otimes V)|\Phi\rangle`$ by Schmidt decomposition. The reference filter commutes with the interval, so its output concurrence is at most $`(1-e_j/6)`$ times its input concurrence. Product inputs have zero concurrence. Convexity extends the contraction to all mixed inputs. Iterate over the selected intervals, use monotonicity on the remaining operations, and apply $`F\le(1+C)/2`$ to the final two qubits. The latter follows from the pure-state Schmidt coefficients and the convex roof. This proves the product and Bell-error bounds.
 
-To obtain the half-diamond bound, use endpoints optimizing $`e=e_j`$. Write the recovered channel's Kraus operators as $`K_i=a_i I+B_i`$, where $`a_i=\operatorname{Tr}(K_i)/2`$. Then $`\sum_i|a_i|^2=1-e`$ and $`Q=\sum_i B_i^\dagger B_i`$ has trace $`2e`$. Optimality under every final unitary $`\exp(isH)`$ makes $`G=\sum_i a_i^*B_i`$ Hermitian by differentiation at zero. Trace preservation gives $`2G=eI-Q`$, so
+To obtain the half-diamond bound, use endpoints optimizing $`e=e_j`$. Write the recovered channel's Kraus operators as $`K_i=a_i I+B_i`$, where $`a_i=\mathrm{Tr}(K_i)/2`$. Then $`\sum_i|a_i|^2=1-e`$ and $`Q=\sum_i B_i^\dagger B_i`$ has trace $`2e`$. Optimality under every final unitary $`\exp(isH)`$ makes $`G=\sum_i a_i^*B_i`$ Hermitian by differentiation at zero. Trace preservation gives $`2G=eI-Q`$, so
 
 ```math
  (\Lambda-\mathrm{id})(X)=\sum_i B_i X B_i^\dagger-(QX+XQ)/2 .
