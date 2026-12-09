@@ -397,7 +397,7 @@ Suppose the quantum register is supported on occupations $`0,\ldots,r`$ at each 
  \qquad\text{(PD14)}
 ```
 
-For $`p\lt 1/2`$, the [fixed-count construction](rail_excitations.md) and (PD14) give the matching order $`\Theta_p(\ln(D/\epsilon))`$ for the minimum hard cutoff at half-diamond accuracy $`0\lt \epsilon\le\epsilon_0\lt 1/2`$. The constants can depend on $`\epsilon_0`$. A bound on *mean* occupation alone would allow some weight above $`r`$. The converse assumes a hard cutoff.
+For $`p\lt 1/2`$, the [fixed-count construction](rail_excitations.md) and (PD14) give the matching order $`\Theta_p(\ln(D/\epsilon))`$ for the minimum hard cutoff at half-diamond accuracy $`0\lt \epsilon\le\epsilon_0\lt 1/2`$. The constants can depend on $`\epsilon_0`$. Equation (PD14) assumes a hard cutoff. At loss probability one eighth, a [mean total excitation bound](#mean-total-excitation-at-loss-probability-one-eighth) also covers states with tails above any proposed cutoff.
 
 **Distinguishability in the environment.** Denote product damping at survival $`s`$ by $`\mathcal A_s`$. Its complementary channel for physical survival $`b`$ is $`\mathcal A_p`$, by the sitewise isometry $`|1\rangle\mapsto\sqrt b|10\rangle+\sqrt p|01\rangle,\ |0\rangle\mapsto|00\rangle`$. On a matrix unit labeled by occupied subsets $`x,y`$,
 
@@ -414,6 +414,40 @@ This algebraic formula extends to $`s>1`$. The composition law $`\mathcal A_s\ma
 For a pure input in Schmidt form $`\sqrt\lambda|0,u\rangle+\sqrt{1-\lambda}|1,v\rangle`$, use a distinguishing measurement on the environment for the two states above and refine it to rank-one outcomes $`j`$. Their two probability laws $`x_j,y_j`$ have total variation at least $`M_r^{-1}`$. Conditional on the outcome, the reference and receiver are pure. The contribution to average concurrence is at most $`2\sqrt{\lambda(1-\lambda)}\sqrt{x_j y_j}`$, by bounding the determinant of the unnormalized reference state by the product of its diagonal entries. Cauchy–Schwarz gives $`\sum_j\sqrt{x_jy_j}\le\sqrt{1-\mathrm{TV}(x,y)^2}`$. This environment ensemble supplies an upper bound on the convex roof. Thus each quantum noise layer contracts concurrence by a factor at most $`\sqrt{1-M_r^{-2}}`$. Apply this on each classical flag, and use local monotonicity for the classical register noise and the gap controls. Iteration from a Bell input gives $`C_{\rm out}\le(1-M_r^{-2})^{D/2}`$.
 
 For a recovered two-qubit state $`F_e\le(1+C_{\rm out})/2`$ by the Schmidt decomposition on pure states and convexity on an optimal ensemble. This proves (PD14). In particular $`F_e\ge1-\epsilon`$ requires $`D(p/(2-p))^{2r}\le -2\ln(1-2\epsilon)`$. The lower and upper logarithmic coefficients afforded by (PD14) and the [fixed-count construction](rail_excitations.md) can differ. Closing that gap requires more than the norm estimate used here.
+
+### Mean total excitation at loss probability one eighth
+
+Let $`p=1/8`$, $`b=7/8`$, and let $`N=\sum_i |1\rangle\langle1|_i`$ count occupied sites across the entire live memory, including records and scratch. In the one-qubit Bell experiment write $`E_j=\operatorname{Tr}(N\rho_j)`$ immediately before wait $`j`$. Allow arbitrary encoders, gap channels and recovery, and coherent superpositions of all occupation numbers. If the final Bell infidelity is at most $`0\lt\epsilon\lt1/2`$, put $`k_0=1-2\epsilon`$. Then
+
+```math
+ E_j\ge\frac{[\log_2(1/\epsilon)-2]_+}{112}\quad\text{for every }j.
+```
+
+```math
+ \frac1D\sum_{j=1}^{D}E_j\ge
+ \frac{k_0^2}{224}\left[\log_2\frac{Dk_0^2}{4\epsilon}\right]_+ .
+```
+
+For $`0\lt\epsilon\le\epsilon_0\lt1/2`$ and growing $`D/\epsilon`$, the minimum time-averaged mean total occupation therefore has order $`\Theta_{\epsilon_0}(\ln(D/\epsilon))`$. The same order holds for the minimum possible maximum of the $`E_j`$. The upper bound follows from the one-qubit rail construction at total live width $`O(\ln(D/\epsilon))`$, since the number of occupied sites in any state is bounded by its width. Its separate fixed quantum-rail excitation count has a sharper coefficient under that architecture's assumptions. [Linear-width rail construction](linear_rail_processing.md) · [Fixed quantum-rail count](rail_excitations.md)
+
+**Bath distinguishability.** Let $`u,v`$ be orthonormal vectors on the memory and an optional unchanged auxiliary system. Put $`X=|u\rangle\langle u|-|v\rangle\langle v|`$, $`Y=(\mathcal A_p^{\otimes n}\otimes\mathrm{id})(X)`$, and $`E=(\langle N\rangle_u+\langle N\rangle_v)/2`$. We show that $`\|Y\|_1/2\ge2^{-56E}`$.
+
+Set $`g=p/2=1/16`$, $`G=g^{N/2}`$, and $`H=\operatorname{sign}(GXG)`$. For a site subset $`T`$, let $`L_T`$ lower each site in $`T`$ and act identically elsewhere. Define
+
+```math
+ \Psi_z(X)=\sum_T z^{|T|}L_TX L_T^\dagger,\qquad
+ f(z)=\operatorname{Tr}[H G\Psi_z(X)G] .
+```
+
+The positive map obtained by taking coefficient magnitudes has adjoint effect $`(g+|z|)^N`$. Hence $`|f(z)|\le2`$ for $`|z|\le1-g`$. With $`G'=(g/p)^{N/2}`$, the sitewise damping formula gives $`G\Psi_{b+pz}(X)G=G'\Psi_z(Y)G'`$. The same effect bound gives $`|f(z)|\le\|Y\|_1`$ on $`|z-b|\le p-g`$.
+
+At zero, $`f(0)=\|GXG\|_1\ge2g^E`$. Indeed, the difference of the two rank-one positive operators has trace norm at least twice the square root of their vectors' Gram determinant. That determinant equals the determinant of the compression of $`g^N`$ to the span of $`u,v`$. Apply scalar Jensen to each normalized eigenvector of the compression and multiply the bounds. The tangent disks above map under $`w=(1-g+z)/(1-g-z)`$ to half-planes with boundary real parts zero and $`b/(p-g)`$. The origin maps to $`w=1`$. Three-lines interpolation gives $`\|Y\|_1/2\ge g^{bE/(p-g)}=2^{-56E}`$. [Three-lines theorem used in Section 1](#bounding-the-derivative)
+
+**Application at each wait.** Purify the prefix. Its images of the two logical basis vectors provide $`u,v`$, with earlier environments as the unchanged auxiliary system. Their equally weighted occupation is $`E_j`$. After the final decoder the global purification has trace distance at most $`\sqrt\epsilon`$ from a Bell pair tensored with an environment state, by Uhlmann's theorem. Testing the reference $`Z`$ and the sign of $`Y`$ on the earlier and current environments gives $`\|Y\|_1/2\le2\sqrt\epsilon`$. This proves the first inequality.
+
+For the time average, choose a concurrence-minimizing pure ensemble at the entrance of a wait. Write $`w_i,C_i,E_i`$ for its weights, concurrences and occupations. For $`C_i>0`$, the smaller Schmidt probability is at least $`C_i^2/4`$, so the equally weighted occupation of the two receiver Schmidt vectors is at most $`2E_i/C_i^2`$. The bath distinguishes these vectors with trace distance $`d_i\ge2^{-112E_i/C_i^2}`$. The Helstrom-measurement argument for (PD14) bounds their output concurrence by $`C_i\sqrt{1-d_i^2}`$. The drop is at least $`C_i^2 2^{-224E_i/C_i^2}/2`$.
+
+Let $`Q=\sum_i w_i C_i^2\ge k_0^2`$, since the original concurrence at this cut is at least $`k_0`$. Jensen with weights $`w_i C_i^2/Q`$ for $`C_i>0`$ gives a drop of at least $`(Q/2)2^{-224 E_j/Q}\ge(k_0^2/2)2^{-224 E_j/k_0^2}`$. The total drop over the waits is at most $`1-k_0=2\epsilon`$ by receiver-side monotonicity. Jensen over time gives the claimed average.
 
 ## 10. Symmetric subchannels at a coherent cutoff
 

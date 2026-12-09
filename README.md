@@ -29,7 +29,7 @@ The asymptotic peak-processing question for the sharp-count rail construction is
 
 ## Research focus
 
-**Can a general encoding retain one qubit under pure damping with logarithmic width and $`o(D\log D)`$ total internal T gates?** Fix loss at $`1/8`$ and half-diamond error at $`0.1`$. A circuit beating the rail order would identify a genuine processing advantage. A matching lower bound for arbitrary encodings would establish that the rail architecture already has the optimal order. The gap between the current bounds, and what would narrow it, are set out in the [research agenda](science/interpretation.md#7-scientific-reach-and-remaining-questions).
+**Can a general encoding retain one qubit under pure damping with logarithmic width and $`o(D\log D)`$ total internal T gates?** Fix loss at $`1/8`$ and half-diamond error at $`0.1`$. The rail gate order also holds when a prescribed stage follows each wait with a one-qubit handoff and sends its classical syndrome to a separate quantum processor. Any improvement must contain growing intervals that transmit a qubit with high accuracy and few internal T gates. A payload kept jointly encoded across waits remains a candidate. [Processor bound](science/syndrome_processor.md) · [Necessary block test](science/block_extraction.md) · [Research agenda](science/interpretation.md#the-unrestricted-pure-damping-comparison)
 
 ## Read the science
 

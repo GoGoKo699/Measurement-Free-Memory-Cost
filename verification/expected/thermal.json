@@ -7,6 +7,11 @@
       "reference_output": "verification/thermal/expected/channel_algebra_results.json"
     },
     {
+      "check": "syndrome_archives.py",
+      "status": "PASS",
+      "reference_output": "verification/thermal/expected/syndrome_archives_results.json"
+    },
+    {
       "check": "thermal_envelopes.py",
       "status": "PASS",
       "reference_output": "verification/thermal/expected/thermal_envelopes_results.json"

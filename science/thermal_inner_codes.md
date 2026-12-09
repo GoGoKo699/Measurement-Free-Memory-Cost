@@ -19,6 +19,8 @@ D[k+\ln(D/\epsilon)]
 \right).
 ```
 
+Protecting each history word jointly sharpens this to $`O(D[k+\ln(D/\epsilon)]\ln(2D))`$ at finite relaxation. [Word-coded archive](#36-protecting-each-history-word-with-a-binary-code)
+
 The constants depend on the fixed channel, the inner code, and its positive entropy gap. In particular, the width is $`O(D\log^2 D)`$ at fixed payload and accuracy. The result uses the [thermal model](thermal_model.md) at zero equilibrium excitation, $`\tau=0`$, with ideal global Clifford control between independent noise layers. Every persistent record and work wire is counted and is noisy. Internally the circuit uses only Clifford gates and resets to $`|0\rangle`$; there are no measurements, feedforward, postselection, protected classical records, or magic-state preparations.
 
 The [cold archive chapter](cold_archive.md) supplies a deterministic stationary record circuit and a native-channel data proof in a quantitative weak-noise range. This chapter extends the sufficient noise region using an offline choice of data Pauli frames. Its argument establishes a fixed schedule by averaging and selection; it does not provide an efficient procedure for finding that schedule or assert that identity frames work throughout the larger region. The [thermal converse chapter](thermal_converses.md) gives the separate limitations and remaining gaps.
@@ -298,6 +300,53 @@ r=\left\lceil\max\left\{
 The explicitly dephased birth histories are classical. Conditioned on any true history and any input-reference state, a coupling of ideal and actual records disagrees with probability at most $`\epsilon/2`$. The data never consults those records, so the two recovered channels differ in half-diamond distance by at most that probability. The triangle inequality proves total error at most $`\epsilon`$.
 
 This avoids placing the $`4^k`$ Bell-to-diamond penalty into the record size. Now $`r=O_b(1+\ln(ND^2/\epsilon))`$, which proves the sharper width stated at the start. The data-frame choice remains an existence argument; the record circuit itself has the deterministic synthesis described above.
+
+### 3.6 Protecting each history word with a binary code
+
+For the fixed cold channels and finite inner codes of Theorem 1 with $`0\lt b\lt1`$, there is a zero-T schedule with half-diamond error at most $`\epsilon`$ and width
+
+```math
+n=O\!\left(D[k+\ln(D/\epsilon)]\ln(2D)\right).
+```
+
+At fixed duration, this bound is linear in $`\ln(1/\epsilon)`$. At fixed payload and accuracy, it is $`O(D\log^2 D)`$. For $`b=1`$ the computational-basis records in Section 3.4 are already exact.
+
+Use the ideal-history data code and fixed frame schedule from Section 3.5 with error budget $`\epsilon/2`$. Every intermediate gap produces a word of $`s=2qN-k`$ bits. Choose a binary linear code of length $`L\ge4s`$, dimension $`s`$, and minimum distance at least $`\lceil L/8\rceil`$. For a uniformly random binary generator matrix, the expected number of nonzero messages with output weight below $`L/8`$ is at most $`2^{s-L[1-h_2(1/8)]}\lt1`$, where $`h_2`$ is binary entropy in bits. A generator avoiding these words has full rank. Put it in systematic form and fix it before storage.
+
+Copy and explicitly dephase the $`s`$ birth bits as in Section 3.1, using the first wire of each of the first $`s`$ record cells. CNOTs from these wires initialize the other $`L-s`$ coded bits. Each cell then uses the two $`r`$-wire blocks and refresh circuit of Section 3.3. With $`\kappa_b=-\tfrac12\ln[(1-b)^2+b^2]`$, take
+
+```math
+r=\left\lceil\max\{10,\,10\ln(64D)/\kappa_b\}\right\rceil .
+```
+
+The probability that an individual coded bit is wrong at the endpoint is at most $`1/64`$. Conditioned on the true birth word, different cells use independent noise and disjoint refresh registers. Their bit-error probabilities may differ. Nearest-word decoding succeeds if fewer than $`L/16`$ bits are wrong, so the conditional word failure probability is at most $`e^{-c_{\rm rec}L}`$, with
+
+```math
+c_{\rm rec}=\tfrac1{16}\ln 4+\tfrac{15}{16}\ln(20/21)\gt0 .
+```
+
+This is the binomial relative-entropy bound at threshold $`1/16`$ and error probability $`1/64`$. Choose $`L`$ to be the least integer at least $`\max\{4s,\ln(2D/\epsilon)/c_{\rm rec}\}`$. A union bound over the $`D-1`$ stored words gives error at most $`\epsilon/2`$. The data never consults those records. The coupling of Section 3.5 therefore bounds the resulting increase in half-diamond error for every input and reference. The schedule occupies at most $`2qN+2rL(D-1)+1`$ noisy qubits, including all future word slots, cell scratch and the reusable dephasing wire. At $`D=1`$ the endpoint reads the final word directly.
+
+**A bare-qubit handoff under pure damping.** Fix $`p=1-b\lt1/2`$ with $`p\gt0`$, store one logical qubit for $`h`$ waits, and choose $`p\lt u\lt1/2`$. A fixed $`[[m,1]]`$ stabilizer code and $`m`$ dual-rail pairs give a schedule with
+
+```math
+n\le C h m\ln(2h),\qquad m_T=0,\qquad
+e_\diamond\le C' h e^{-c m}.
+```
+
+In each gap unpack the rails, apply the inverse stabilizer encoder, and copy the $`m`$ loss flags and $`m-1`$ stabilizer syndrome bits. Reset the exposed ancillas, then Clifford-encode the bare data qubit for the next wait. The word goes to the classical archive above, with $`L=4(2m-1)`$. The final wait's word is read directly.
+
+Averaged over random stabilizer codes, the probability that the erased set supports a nonidentity normalizer Pauli is at most
+
+```math
+\Pr\{\mathrm{Bin}(m,p)\gt um\}+2^{1-(1-2u)m}.
+```
+
+Indeed, a fixed nonzero Pauli belongs to the normalizer with probability $`(2^{m+1}-1)/(4^m-1)\le2^{1-m}`$, and a set of at most $`um`$ erasures contains at most $`4^{um}-1`$ nonidentity labels. Fix one code with at most this average failure probability. The same code serves all waits.
+
+On every other mask, distinct Pauli errors on the erased sites have distinct stabilizer syndromes. Expand each Kraus operator of the native replacement on those sites in their Pauli basis. In any given syndrome branch all surviving terms give the same known logical Pauli on the exposed qubit, up to scalar factors. This holds on arbitrary data entangled with a reference. The endpoint inverts the product of those logical Paulis when the words are read correctly. The erasure mask is input-independent even for entangled rail groups, so the union of bad masks has probability at most $`h`$ times the one-wait bound. Adding the archive word failures gives the stated half-diamond bound directly. This pure-damping argument uses identity source frames. The general finite-inner-code construction above retains its fixed-frame selection.
+
+The [separate-processor bound](syndrome_processor.md) gives an upper bound of order $`1/h`$ on the zero-T reliability exponent per site at fixed duration. This construction achieves an exponent of order $`1/[h\ln(2h)]`$ as the width increases. [Five-qubit native erasure checks](../verification/thermal/README.md)
 
 ## 4. Repetition inner codes and their exact boundary
 

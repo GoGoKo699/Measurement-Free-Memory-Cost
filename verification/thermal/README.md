@@ -19,6 +19,7 @@ Run without Python -O, because the certificates use assertions. Generated result
 
 | Verifier | Finite evidence |
 |---|---|
+| [syndrome_archives.py](syndrome_archives.py) | Native receiver and bath probes, occupation filters, the flagged instruments in the [processor bound](../../science/syndrome_processor.md), and native reset Kraus maps for all one- and two-site erasures on a five-qubit code |
 | [channel_algebra.py](channel_algebra.py) | Kraus-frame lower bounds, thermal factorizations, cold record averages, and a small averaged-channel archive |
 | [thermal_envelopes.py](thermal_envelopes.py) | Exact subspace/mask checks for thermal rank loss and entanglement-breaking hazards |
 | [stationary_record.py](stationary_record.py) | Exact extinction product, finite-field graph codes, normalized refresh, physical-thinning enumeration, and the r=8 example |
