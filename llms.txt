@@ -31,6 +31,9 @@ Canonical entrypoints:
   used by the linear processing theorem, and width/processing tradeoffs.
 - science/rail_repair_locality.md: obstruction for bounded exact repair neighborhoods.
 - science/rail_benchmark.md: exact 32-excitation threshold and counted million-wait circuits.
+- science/compact_dual_rail.md: same million-wait test with 73 excitations, a
+  156-qubit width budget, and at most 3,096 T/T-dagger gates per internal gap.
+  The finite schedules optimize different resources.
 - science/thermal_examples.md: fixed 17-qubit native two-round circuit and rational
   half-diamond error certificate below 0.0178685.
 - verification/thermal/README.md: thermal finite checks, immutable certificates,
@@ -68,7 +71,9 @@ Canonical entrypoints:
   workspace, current-syndrome residual invariant, correlated X/Z tails, code
   length availability, batching, fixed-level five-qubit extension to gamma<=1/20 and matching-order construction.
 - science/interpretation.md: width and continuing work, catastrophic-reset
-  baseline, endpoint/controller distinctions, matching regime and limitations.
+  baseline, endpoint/controller distinctions, matching regime, and the main
+  unrestricted pure-damping question at logarithmic width. Section 7 defines
+  the resource comparison and a sufficient constructive block test.
 - references/RELATED_WORK.md: primary attribution and operational comparisons.
 - references/references.bib: structured primary-source bibliography.
 - verification/README.md: finite checks, dependencies and their limitations.
@@ -125,8 +130,10 @@ Preserve these distinctions:
   results. The repeated-memory realization stores every flag and syndrome on
   noisy wires. a^4>b(1-b) is a sufficient memory region and exact only for the
   specified repetition family; the general cold arbitrary-gate boundary is a^2+b>1.
-- The pure-damping coherence bound is intermediate. It does not prove
-  Omega(D log D) T count at every logarithmic width. Steane's 12.28% gain concerns
+- At fixed pure damping and logarithmic width, the unrestricted interval lower
+  bound is Omega(D/log D). The rail circuit supplies O(D log D) total T, and
+  there is a matching lower bound within the one-excitation-per-group model.
+  The open question admits general encodings. Steane's 12.28% gain concerns
   a conditional hashing rate, not proportional total memory-width savings.
 - The five-qubit coherent construction uses the standard code and exact
   seven-T Toffoli synthesis. Its six Toffoli-equivalent gates need no extra

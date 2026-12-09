@@ -14,4 +14,4 @@ The route ends with the ability to distinguish physical width, noisy time and ch
 
 ## Thermal extension
 
-The [thermal reading route](THERMAL_ROUTE.md) extends M24–M30 without changing the common Watrous anchor or the thirty-milestone numbering. It compares noisy classical records across channels, derives the native deferred-frame construction and inner-code criterion, and connects the coherence converse to the exact 17-qubit certificate.
+The [thermal reading route](THERMAL_ROUTE.md) extends M24–M30 without changing the common Watrous anchor or the thirty-milestone numbering. It compares noisy classical records across channels, derives the native deferred-frame construction and inner-code criterion, and connects the coherence converse to the exact 17-qubit certificate. Finish by comparing the [two million-wait designs](../science/compact_dual_rail.md) and the [unrestricted processing question](../science/interpretation.md#the-unrestricted-pure-damping-comparison).

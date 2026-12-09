@@ -29,9 +29,12 @@ Run without Python -O, because the certificates use assertions. Generated result
 | [exact_fixed_memory.py](exact_fixed_memory.py) | Rational Choi matrix and analytic half-diamond certificate |
 | [audit_fixed_memory.py](audit_fixed_memory.py) | Independent all-integer Choi reconstruction from direct endpoint Kraus maps |
 | [rail_benchmark.py](rail_benchmark.py) | Exact exclusion of 31 excitations, finite-field codes and cloner identities, outward error bounds and the 32-excitation circuit budget |
+| [compact_dual_rail.py](compact_dual_rail.py) | Two-erasure correction in a five-qubit block, unequal child erasure probabilities, exact million-wait error bounds, and the width and internal gate ledger |
 | [rail_masks.py](rail_masks.py) | Exhaustive ordinary and global decoding on 4,096 erasure masks, conditional logical-label counts, and the local-repair overlap example |
 | [linear_rail_flags.py](linear_rail_flags.py) | Direct physical CSS dimensions on all 512 masks of nine shared groups, plus cumulative Pauli corrections with residual errors |
 | [linear_rail_ram.py](linear_rail_ram.py) | Product-code erasure recovery, masked writes, certified reads and a finite adaptive sampling bound |
+
+The [dual-rail certificate](expected/compact_dual_rail_results.json) checks a second implementation at the same loss rate, horizon and accuracy target. See the [circuit and resource comparison](../../science/compact_dual_rail.md) for the 73-excitation schedule.
 
 The [rail benchmark certificate](expected/rail_benchmark_results.json) verifies one million waits at loss probability 1/8, including the compact circuit's error below 0.090901246 and its budget of 40,664 T gates per gap. The [mask certificate](expected/rail_masks_results.json) identifies 1,168 masks where a global solve succeeds using partial records after ordinary decoding fails. The [nearly linear decoder](../../science/rail_processing.md) gives the associated asymptotic construction.
 

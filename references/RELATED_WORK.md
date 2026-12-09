@@ -198,7 +198,7 @@ The [thermal model](../science/thermal_model.md) changes the physical channel wh
 
 | Primary source | Ingredient used | Memory result proved separately here |
 |---|---|---|
-| Duan, Grassl, Ji, and Zeng, [ISIT 2010](https://doi.org/10.1109/ISIT.2010.5513648), duan2010amplitude | Two amplitude-damping uses can be encoded as a flagged erasure channel | A repeated protocol stores every flag and syndrome on the same cold noisy hardware |
+| Duan, Grassl, Ji, and Zeng, [ISIT 2010](https://doi.org/10.1109/ISIT.2010.5513648), duan2010amplitude | Two amplitude-damping uses can be encoded as a flagged erasure channel | A repeated protocol stores every flag and syndrome on the same cold noisy hardware. A [counted dual-rail circuit](../science/compact_dual_rail.md) instead processes each wait’s erasure flags before the next wait. |
 | Leditzky, Leung, and Smith, [PRL 121, 160501](https://doi.org/10.1103/PhysRevLett.121.160501), leditzky2018dephrasure | Dephrasure coherent information and weighted-repetition threshold; equation (15) and Appendix F | A finite stabilizer inner-code criterion with archived side information, realized with zero internal T gates |
 | Mele, Salek, Giovannetti, and Lami, [PRA 110, 012460](https://doi.org/10.1103/PhysRevA.110.012460), mele2024lossdephasing | Qubit loss-dephasing antidegradability boundary in Appendix B.2 | A time-cut fidelity obstruction and a counted-width construction on the feasible side |
 | Devetak, [quantum coding theorem](https://arxiv.org/abs/quant-ph/0304127), devetak2003capacity | Positive coherent information gives entanglement-transmission codes | Constant-size inner protection composed with the explicitly counted outer recovery |

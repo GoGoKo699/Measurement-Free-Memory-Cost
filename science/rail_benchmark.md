@@ -12,6 +12,8 @@ Each excitation's position can encode a quantum symbol. Width includes empty rai
 
 These circuit budgets are upper bounds. The 32-excitation converse gives $`e_\diamond\ge0.0837849138701`$ to the shown precision. The exact minimum count also covers an entrance state diagonal in its total occupation sectors with a hard cap, since the protocol can read the sector without disturbance and pad it with independent excited spectators. Coherence between different total occupations requires a separate converse.
 
+A circuit with a smaller width budget is available if the excitation count can increase. Using 73 excitations, concatenated dual rails meet the same target with at most 156 live qubits and 3,096 T/T-dagger gates per internal gap. [Matched finite comparison](compact_dual_rail.md)
+
 ## 1. Complementary counts bound the lifetime
 
 For any fixed total $`r`$ let $`P_j=\binom rj b^jp^{r-j}`$. Define

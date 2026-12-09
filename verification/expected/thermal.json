@@ -57,6 +57,11 @@
       "reference_output": "verification/thermal/expected/rail_benchmark_results.json"
     },
     {
+      "check": "compact_dual_rail.py",
+      "status": "PASS",
+      "reference_output": "verification/thermal/expected/compact_dual_rail_results.json"
+    },
+    {
       "check": "linear_rail_flags.py",
       "status": "PASS",
       "reference_output": "verification/thermal/expected/linear_rail_flags_results.json"
