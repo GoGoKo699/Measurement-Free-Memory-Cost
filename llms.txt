@@ -101,7 +101,7 @@ Reader routes:
   science/control_cost.md and science/reliability_processing.md.
 - For an operational score premise, read science/guessing_processing.md after
   the model and algebra bottlenecks. The companion application is
-  https://github.com/GoGoKo699/Lattice-Memory-Certification/blob/main/science/noisy-processing.md.
+  https://github.com/GoGoKo699/Lattice-Memory-Certification/blob/main/science/noisy-processing.md
 - For constructive storage, compare science/clifford_lifetime.md and
   science/coherent_recovery.md and science/tanner_memory.md
   under the same noise and endpoint convention.
