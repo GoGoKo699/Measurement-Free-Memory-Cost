@@ -1,45 +1,25 @@
 # Learning route: the noise acting on the records
 
-This route extends M24–M30 of the [existing milestone map](MILESTONES.md). The educational anchor remains John Watrous, *The Theory of Quantum Information* (2018), through the [common source bridge](WATROUS_BRIDGE.md). The thermal channel, record construction, and resource theorems are proved in the research chapters linked below.
-
-## Start from the same device
-
-The device stores an unknown state while all its persistent data and controller records are noisy. Cliffords and fixed-state resets are free, internal T gates are counted, and final decoding is unrestricted. Changing the noise does not give the controller a protected register.
-
-Read the [thermal model](../science/thermal_model.md). Distinguish transverse retention $`a`$, excitation retention $`b`$, and equilibrium population $`\tau`$. Explain why $`a^2\le b`$, why $`T_1,T_2`$ alone do not specify equilibrium, and why a cold zero remains zero.
+This route extends M24–M30 of the [milestone map](MILESTONES.md) and uses the same [Watrous bridge](WATROUS_BRIDGE.md). Follow one question through the constructions. If a memory saves an error syndrome for later, what keeps that record usable until the final decoder reads it?
 
 ## Compare the two archives
 
-The [depolarizing archive](../science/clifford_lifetime.md) uses growing trees of noisy records and pays exponential width. The [cold archive](../science/cold_archive.md) stores a classical bit as zero versus nonzero, refreshes a two-block linear code with a fixed circuit, and pays logarithmic width per reliable record.
+Every data, syndrome and scratch qubit is noisy. Between waits the device has free Cliffords and fixed-state preparations, and every prescribed T or T-dagger gate counts. In the thermal channel, distinguish transverse retention $`a`$, excitation retention $`b`$ and equilibrium population $`\tau`$. Compare two channels that replace a site at the same rate. Sending a replaced site to the ground state makes a stored zero stable. Sending it to the maximally mixed state lets a zero turn into a one. [Memory model](../science/model.md) · [Changing only the replacement state](../science/thermal_model.md#changing-only-the-replacement-state)
 
-The logical payload is never copied. Only stabilizer syndrome information is copied and explicitly dephased. The conditional-history proof permits those histories to depend on the logical input; the uniform diamond bound controls their sum.
+Under depolarization, the Clifford-only archive maintains a syndrome bit in a growing tree of noisy copies. Under cold relaxation a stored zero stays zero, and the two-block archive can encode a bit as zero versus nonzero. Trace one syndrome through both constructions. Which physical sites coexist at a refresh? Why do the records suffice to recover the unknown logical state, including its entanglement with a reference? At fixed payload, accuracy and sufficiently weak noise, the cold construction uses $`O(D\log^2 D)`$ width for $`D`$ waits. [Depolarizing archive](../science/clifford_lifetime.md) · [Cold archive](../science/cold_archive.md)
 
-At this point one should be able to account for every record and scratch wire, explain why an incomplete record batch is read across both blocks, and identify the extra logarithm in total archive width.
+For a worked circuit, follow the four three-wire records through two waits and the final correction in the [17-qubit example](../science/thermal_examples.md). For the noise region, track how the loss flags and inner syndrome reduce uncertainty about the logical Pauli in the [inner-code criterion](../science/thermal_inner_codes.md). The [coherence converse](../science/thermal_converses.md) gives constraints imposed by the channel on any memory in its stated regime.
 
-## Follow the inner-code information
+## What logarithmic width buys under pure damping
 
-Read [finite inner codes](../science/thermal_inner_codes.md). Track the loss flags $`S`$, inner syndrome $`s`$, and logical Pauli $`L`$. The sufficient criterion is $`\ell-H(L\mid S,s)>0`$. All side information is archived in noisy physical records; conditional corrections are deferred.
+Begin with one excitation delocalized over 64 rail sites. Its position can encode a six-qubit state. Loss leaves a distinguishable vacuum. Compare two circuits for one qubit, one million waits, per-site loss $`1/8`$ and half-diamond error at most $`0.1`$. Which circuit minimizes fixed quantum excitation count? Which has smaller certified budgets for physical width and gates per gap? [32-excitation circuit](../science/rail_benchmark.md) · [73-excitation circuit](../science/compact_dual_rail.md)
 
-For repetition, separate no erasures, partial erasures, and total erasure. In the partial-erasure case a surviving site and the syndrome determine the logical X label even if the anchor site was erased. Derive the repetition score and understand why its positivity boundary is a family boundary, rather than a classification of all memories.
+There is also an occupation law for general encodings. At the same loss rate, count the mean number of excited sites in the entire memory, including records and scratch, just before each wait of a one-qubit Bell experiment. At fixed target error the minimum time average grows as $`\Theta(\log D)`$. This covers superpositions of different occupations. The finite 32-excitation optimum uses a fixed quantum occupation with any extra records jointly classical. [Mean total occupation](../science/pure_damping_converses.md#mean-total-excitation-at-loss-probability-one-eighth) · [Fixed-excitation theorem](../science/rail_excitations.md)
 
-The [finite certificates](../verification/thermal/README.md) then compare repetition with a Steane inner code. A higher asymptotic conditional hashing rate does not directly specify the same proportional improvement in finite memory width.
+Now follow the [linear per-gap construction](../science/linear_rail_processing.md). With $`r`$ quantum excitations within an additive constant of the minimum, it uses $`O(r)`$ live qubits and $`O(r)`$ T gates in every internal gap. An ordinary wait contributes Bell information to a running Pauli correction. A rare wait puts its mask and surviving Bell bits in a queue for later processing. The [arbitrary-rank completion routine](../science/rail_processing.md#3-decoding-in-a-fixed-measurement-free-circuit) solves the masked equations. The [noisy classical memory](../science/rail_serial_memory.md) lets the circuit spread that work over many waits within the per-gap gate budget.
 
-## Understand the converse's remaining allowance
+## Where the gate lower bound stops
 
-Read the [coherence converse](../science/thermal_converses.md). Complete computational dephasing at any cut makes the recovered channel entanglement-breaking. High Bell fidelity therefore requires transverse Pauli mass at every cut. Thermal noise consumes that mass, while a T gate can increase the coefficient norm by at most a fixed factor.
+At logarithmic width, fixed loss $`1/8`$ and error $`0.1`$, the rail gate order is $`\Theta(D\log D)`$. For general encodings the lower bound is $`\Omega(D/\log D)`$, and the rail circuit supplies the $`O(D\log D)`$ upper bound. Can a payload kept jointly encoded across waits beat that upper order? [Unrestricted comparison](../science/interpretation.md#the-unrestricted-pure-damping-comparison)
 
-For the cold proof, include the physical identity coefficient in the potential. For the warm proof, omit it to obtain strict multiplicative contraction. The unrestricted endpoint may have coefficient norm exponential in width, which explains the remaining weakness of the pure-damping bound at larger logarithmic-width constants.
-
-## Connect the theorem to a finite circuit
-
-Read the [17-qubit example](../science/thermal_examples.md). Follow the two physical noise layers, four three-wire records, endpoint OR operations, syndrome differences, and final correction. The two integer implementations reconstruct the same logical Choi matrix.
-
-The resulting understanding target is a comparison across channels with the same resources: identify what is proved by a circuit, what is forced by a converse, what is inherited from channel coding, and which gaps remain.
-
-## Count excitations separately from live width
-
-Read the [fixed-excitation theorem](../science/rail_excitations.md) and the [million-round benchmark](../science/rail_benchmark.md). Explain why one excitation on 64 rail sites can store a six-bit quantum address, and what the vacuum tells the decoder after loss. Account separately for excitations, sites, noisy records, and T gates inside a gap.
-
-Compare the [nearly linear decoder](../science/rail_processing.md) with the [linear per-gap construction](../science/linear_rail_processing.md). Trace an ordinary round into the running sum of Pauli corrections and a rare round into the packet queue. Explain why the endpoint needs only the combined correction, and how a [serial read from noisy classical memory](../science/rail_serial_memory.md) can take many waits while the gate budget in each wait stays linear.
-
-Then apply the same loss probability, one-million-wait horizon and half-diamond error target to the [73-excitation circuit](../science/compact_dual_rail.md). Explain why moving from a large rail address to dual rails reduces width and decoding work while increasing the excitation count. In the [unrestricted comparison](../science/interpretation.md#the-unrestricted-pure-damping-comparison), identify the extra assumption in the matching rail lower bound and the cost of passing quantum data and records between successive blocks. In the [necessary block test](../science/block_extraction.md), each interval has its own optimal encoder and decoder. In the [processor bound](../science/syndrome_processor.md), one qubit and a classical syndrome physically leave each stage. Explain which operations a repeatable circuit must pay for at the interface.
+Compare two ways of dividing a memory into stages. The [block-extraction lemma](../science/block_extraction.md) allows each interval its own optimized encoder and decoder. The [processor bound](../science/syndrome_processor.md) requires a physical handoff after each wait of one data qubit and a classical syndrome to a separate processor. Identify which registers actually pass to the next stage, and which operations must be charged when two stages are wired together.
