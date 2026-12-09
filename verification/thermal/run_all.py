@@ -25,6 +25,7 @@ compare=baseline.compare
 
 CHECKS=(
     ("channel_algebra.py","stdout","channel_algebra_results.json"),
+    ("syndrome_archives.py","stdout","syndrome_archives_results.json"),
     ("thermal_envelopes.py","stdout","thermal_envelopes_results.json"),
     ("stationary_record.py","stdout","stationary_record_results.json"),
     ("stabilizer_compiler.py","stdout","stabilizer_10_1_3_certificate.json"),

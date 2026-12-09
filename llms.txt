@@ -21,7 +21,11 @@ Canonical entrypoints:
   damping, nonpure-equilibrium norm bound, EB interval transfer, pure dephasing,
   and explicitly restricted stronger warm-channel transfer regimes.
 - science/pure_damping_converses.md: width and payload converses, one-excitation groups,
-  repeated losses, and coherent occupation cutoffs.
+  repeated losses, coherent occupation cutoffs, and mean excitation under pure damping.
+- science/block_extraction.md: local reliability with independently optimized endpoints.
+- science/syndrome_processor.md: at loss 1/8, a prescribed one-qubit stage per wait
+  with a classical syndrome handoff to a separate processor needs Omega(D log D)
+  internal T gates at logarithmic width. Persistent joint encodings remain open.
 - science/rail_excitations.md: sharp fixed-excitation law, binomial converse and linear width.
 - science/linear_rail_processing.md: additive-constant sharp excitation count, O(r) live
   qubits and a fixed schedule of O(r) T or T-dagger gates in every internal gap.

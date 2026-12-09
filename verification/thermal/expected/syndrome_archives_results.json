@@ -1,0 +1,10 @@
+{
+  "pauli_probes": 336,
+  "occupation_filters": 12,
+  "flagged_instruments": 25,
+  "five_qubit_native_erasure": {
+    "good_masks": 16,
+    "nonzero_syndrome_branches": 181,
+    "projected_reset_kraus": 816
+  }
+}
