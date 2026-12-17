@@ -36,7 +36,7 @@ This includes every sequence $`v\to0`$ eventually. At $`v=0`$, $`S=D`$ and we re
 |---|---|---|
 | $`a=0`$ | $`\Theta(D\ln D)`$ | Zero |
 | $`0\lt a\lt1/4`$ | $`\Theta(D^{1+4a})`$ | Zero |
-| $`a=1/4`$ | $`\Theta(D^2)`$ | $`O(D)`$, with zero unresolved at the exact ceiling |
+| $`a=1/4`$ | $`\Theta(D^2)`$ | $`O(D)`$ from the general tradeoff. (P2) alone leaves the constant undetermined. |
 | $`a\gt1/4`$ | $`\Theta(D^{1+4a})`$ | $`\Theta(D\ln D)`$ |
 
 There are intermediate gate orders. For $`v=(\ln D+\ln\ln D)/(4D)`$ the optimum at width $`D^2`$ is $`\Theta(D\ln\ln D)`$. The factor four and this intermediate regime use the [information bound](pauli_information.md).

@@ -284,7 +284,7 @@ Indeed, a fixed nonzero Pauli belongs to the normalizer with probability $`(2^{m
 
 On every other mask, distinct Pauli errors on the erased sites have distinct stabilizer syndromes. Expand each Kraus operator of the native replacement on those sites in their Pauli basis. In any given syndrome branch all surviving terms give the same known logical Pauli on the exposed qubit, up to scalar factors. This holds on arbitrary data entangled with a reference. The endpoint inverts the product of those logical Paulis when the words are read correctly. The erasure mask is input-independent even for entangled rail groups, so the union of bad masks has probability at most $`h`$ times the one-wait bound. Adding the archive word failures gives the stated half-diamond bound directly. This pure-damping argument uses identity source frames. The general finite-inner-code construction above retains its fixed-frame selection.
 
-The [separate-processor bound](syndrome_processor.md) gives an upper bound of order $`1/h`$ on the zero-T reliability exponent per site at fixed duration. This construction achieves an exponent of order $`1/[h\ln(2h)]`$ as the width increases. [Five-qubit native erasure checks](../verification/thermal/README.md)
+At $`p=1/8`$, a schedule of $`h\ge2`$ waits as above has $`h-1`$ internal handoffs. The [separate-processor bound](syndrome_processor.md) then upper-bounds the zero-T reliability exponent per site by $`O(1/h)`$ at fixed duration. The construction guarantees an exponent of $`\Omega(1/[h\ln(2h)])`$ as the width increases. [Five-qubit native erasure checks](../verification/thermal/README.md)
 
 ## 4. Repetition inner codes and their exact boundary
 

@@ -25,7 +25,7 @@ Keep the same payload, error target and $`D^2`$ width budget. Hold the total non
 | $`v=(\ln D+\ln\ln D)/(4D)`$ | $`\Theta(D\ln\ln D)`$ |
 | $`v=a\ln D/D`$, fixed $`a\gt1/4`$ | $`\Theta(D\ln D)`$ |
 
-At exactly $`a=1/4`$, the minimum zero-T width is $`\Theta(D^2)`$. The constant needed to fit the exact ceiling remains open. [Width and gate tradeoff](science/biased_pauli.md#trading-width-for-processing) · [Quadratic-width transition](science/biased_pauli.md#4-the-transition-at-quadratic-width) · [Information bound](science/pauli_information.md)
+At exactly $`a=1/4`$, the minimum zero-T width is $`\Theta(D^2)`$. This order estimate alone cannot tell whether the exact ceiling suffices. [Width and gate tradeoff](science/biased_pauli.md#trading-width-for-processing) · [Quadratic-width transition](science/biased_pauli.md#4-the-transition-at-quadratic-width) · [Information bound](science/pauli_information.md)
 
 ### What can a loss report buy?
 

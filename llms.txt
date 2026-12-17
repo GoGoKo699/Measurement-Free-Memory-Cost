@@ -122,7 +122,7 @@ Preserve these distinctions:
 - In the biased Pauli results, p is the total nonidentity probability and
   v=p-max(q_X,q_Y,q_Z). For fixed positive weak p, fixed payload and accuracy,
   and n<=D^2, v=a ln(D)/D gives zero T below a=1/4 and Theta(D ln D) above.
-  At equality, the zero-T width order D^2 leaves its constant open. The choice
+  At equality, P2 gives order D^2 without a sharp constant. The choice
   4vD=ln D+ln ln D gives Theta(D ln ln D) gates.
 - Restored loss has a=b=1-p after reports are discarded. Here p denotes loss
   probability. It differs from pure damping. H<1 suffices for zero T, while
@@ -169,9 +169,10 @@ Preserve these distinctions:
   seven-T Toffoli synthesis. Its six Toffoli-equivalent gates need no extra
   work qubits; their 42-T bound is not claimed optimal.
 - The Tanner construction uses a fixed bounded-size local circuit with all
-  minimizations, comparisons, ties and routing charged; scratch is reset on a
-  fixed schedule and counted in n. The Gu et al. decoder/invariant and existing
-  MFQEC mechanism are inherited. With a fixed number of inner five-qubit levels, for gamma<=1/20,
+  nonlinear comparison and tie-breaking logic charged. Fixed routing and
+  fanout are Clifford. Resettable scratch counts toward n. The Gu et al.
+  decoder and invariant and the existing MFQEC mechanism are inherited.
+  With a fixed number of inner five-qubit levels, for gamma<=1/20,
   n=O(k+ln(J/epsilon)), m_T=O(nJ), J=O(gamma D+1). It matches processing order
   for every payload at fixed positive gamma, D growing, epsilon bounded above
   below 1/2 and n=O(k+ln(D/epsilon)), by combining payload and reliability
@@ -206,10 +207,10 @@ Preserve these distinctions:
   remain absorbing in every chosen envelope update.
 - Finite checks establish their tested identities, not unrestricted asymptotic
   truth or external peer review.
-- In the depolarizing proof, paired physical pivots give extinction hazard
-  gamma^(r-s), with 2s the restricted symplectic rank. Keep the exact survival
-  product and separate Bell/BB84 coherent-block floors, then retain exit rank
-  in the gate count. Zero-T negative moments bound half-diamond forgetting by
+- In the depolarizing proof, paired physical pivots give a conditional
+  extinction probability of at least gamma^(r-s) for symplectic rank 2s.
+  Keep the exact survival product and separate Bell/BB84 coherent-block
+  floors, then retain exit rank in the gate count. Zero-T negative moments bound half-diamond forgetting by
   1-(1-q^D)^M.
 - At fixed positive depolarizing noise in the constructive range and error
   ceiling below 1/2, n_min=Theta_gamma(k+ln(D/epsilon)). The gate bounds

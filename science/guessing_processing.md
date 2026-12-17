@@ -157,7 +157,7 @@ m_T\ge\left\lceil
 \qquad\text{(G14)}
 ```
 
-The second inequality applies to an actual Clifford+T implementation and counts both T and T-dagger. The stronger [discrete injection bound](control_cost.md#5-exact-finite-depth-bound-from-discrete-injections) is
+The second inequality applies to an actual Clifford+T implementation and counts both T and T-dagger. The complementary [discrete injection bound](control_cost.md#5-exact-finite-depth-bound-from-discrete-injections) is
 
 ```math
 \begin{aligned}

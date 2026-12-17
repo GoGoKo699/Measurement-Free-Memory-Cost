@@ -4,7 +4,7 @@ The scientific conclusions are analytical. These deterministic calculations chec
 
 ## Environment and command
 
-The checked environment is Python 3.12.14 with NumPy 2.3.5 and SciPy 1.17.0. The archive checker uses only the standard library; the two matrix checkers use NumPy. The score-transfer checker uses SciPy for an independently solved linear program.
+The [pinned dependencies](requirements.txt) are NumPy 2.3.5, SciPy 1.17.0 and mpmath 1.3.0. The reference checks use Python 3.12. The archive checker uses the standard library, while the score-transfer checker uses SciPy to solve an independent linear program.
 
 From the repository root:
 
@@ -158,8 +158,6 @@ The [Pauli-envelope proof](../science/pauli_envelopes.md) establishes dimension-
 Small-system matrix identities do not certify all possible channels or circuit sizes. Finite tree enumeration does not prove arbitrary-depth reconstruction. Exactness of the continuous scalar injection relaxation does not imply a physical circuit attains the optimal T count. The written induction, conditioning, and resource-accounting arguments supply those distinctions.
 
 No sampled hardware threshold or noisy-gate implementation is inferred from this suite. The constructions retain ideal global control between the specified noise layers.
-
-
 
 ## Exponential-moment processing checks
 

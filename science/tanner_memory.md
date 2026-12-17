@@ -307,7 +307,7 @@ Different inner blocks use disjoint fresh physical-error samples. Conditional on
 
 Apply the two marginal Chernoff bounds and a union bound, using the same $`c=\mathrm{KL}(u\|u/2)`$ as before. With probability at least $`1-2Je^{-cN}`$, every fresh outer error has each CSS component of weight at most $`uN`$. Section 5's residual invariant then applies without change. In particular, inner decoding failures are corrected by the outer code when they lie in this region; no unnecessary union bound requiring every inner block to succeed is imposed.
 
-The exact inner correction channel, the outer channel (T6), and the Clifford reencoder compose as CPTP maps on the entire system and reference. Every trajectory in the good event has the same correctable final outer residual. The free endpoint first decodes the inner encoding and then applies the fixed outer endpoint decoder. It is the identity logical channel on every good trajectory. The input-independent trajectory mixture proves the same half-diamond bound as Section 7.
+The exact inner correction channel, the outer channel (T6), and the Clifford reencoder compose as CPTP maps on the entire system and reference. Every good trajectory leaves an outer residual within the correction radius of the same endpoint decoder. The free endpoint first decodes the inner encoding and then applies the fixed outer endpoint decoder. It is the identity logical channel on every good trajectory. The input-independent trajectory mixture proves the same half-diamond bound as Section 7.
 
 ### Width, prescribed processing and reliability
 

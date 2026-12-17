@@ -23,6 +23,8 @@ A half-diamond guarantee $`e_\diamond\le\epsilon`$ implies $`F_e\ge1-\epsilon`$.
 
 ## 1. Results and parameter regimes
 
+The asymptotic comparisons use fixed channel parameters. In rows involving $`\epsilon`$ take $`F_e\ge1-\epsilon`$ with $`0\lt\epsilon\le\epsilon_0\lt1/2`$. The nonpure-equilibrium bound and the depolarizing lifetime upper bound require a fixed positive gap above $`K^{-2}`$. The quadratic bound requires a gap above $`1/K`$.
+
 | Channel regime | Necessary resource bound | Constructive comparison and remaining gap |
 |---|---|---|
 | Any channel above with $`0\lt a\lt1`$ | At fixed $`a`$ and fixed $`F_e-1/K\gt0`$, zero-T lifetime is $`O(n^2)`$ and $`m_T\ge\Omega(D/n)-O(n)`$ | [Section 2.4](#24-quadratic-interval-bound) and [interval packing](#integer-interval-packing) apply throughout. At $`a=0`$ one wait breaks entanglement. |
