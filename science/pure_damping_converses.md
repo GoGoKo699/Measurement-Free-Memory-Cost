@@ -16,13 +16,13 @@ for sufficiently large $`n`$. Here $`D_0(n)`$ is the maximum lifetime for one qu
 | One quantum block with exactly two excitations | $`F_e\le 1/K+(1-1/K)b^D`$ for a $`K`$-dimensional payload, even with arbitrary gap controls |
 | Coherent superpositions of occupations up to $`r`$ | A qubit memory needs $`r=\Omega_b(\ln(D/\epsilon))`$. Section 10 gives a finite lower bound on its leading coefficient. |
 
-The [thermal model](thermal_model.md) gives the channel and feasibility assumptions. The [thermal converses](thermal_converses.md) establish interval and rank methods for other parameter regimes. [Fixed excitation counts](rail_excitations.md), [sharp-count processing costs](linear_rail_processing.md) and [local repair](rail_repair_locality.md) develop the corresponding rail-memory results.
+The [thermal model](thermal_model.md) gives the channel and feasibility assumptions. The [thermal interval proof](thermal_converses.md#24-quadratic-interval-bound) applies here and also to damping with extra dephasing. [Fixed excitation counts](rail_excitations.md), [sharp-count processing costs](linear_rail_processing.md) and [local repair](rail_repair_locality.md) develop the corresponding rail-memory results.
 
 ## 1. Finite-interval bound
 
 Let $`K=2^k`$ be the dimension of the logical system, let $`F_e`$ be the fidelity with the normalized logical Bell state after encoding, storage and recovery, and suppose $`\delta=F_e-1/K>0`$. Let $`D`$ be the total number of independent noise layers and $`m_T`$ the total number of charged gates strictly between them. Throughout, $`0\lt b\lt 1`$, $`p=1-b`$, and logarithms without a base are natural. A half-diamond error of at most $`\epsilon`$ implies $`F_e\ge1-\epsilon`$. All persistent information and workspace occupy at most $`n`$ qubits. Each noise layer independently applies pure amplitude damping at every site. Its transverse attenuation is $`a=\sqrt b`$. Ideal gaps may contain arbitrary global Cliffords, replacement of a subsystem by an arbitrary fixed state independent of the retained system, and prescribed, counted $`T`$ or $`T^\dagger`$ gates. The fixed reset states can themselves be entangled or nonstabilizer. There is no protected record, postselection, or external measurement feedback. Initial encoding and final decoding may be arbitrary quantum channels.
 
-For any contiguous interval of $`L\ge1`$ complete noise layers containing $`t`$ charged gates between its layers, set
+Apply the [quadratic interval bound (T7)](thermal_converses.md#24-quadratic-interval-bound) to pure damping with $`a=\sqrt b`$ and $`c=1-b`$. For any contiguous interval of $`L\ge1`$ complete noise layers containing $`t`$ charged gates between its layers, set
 
 ```math
 s=\mathrm{arcosh}(2/a-1)>0.
@@ -42,85 +42,29 @@ The circuit before the interval is an arbitrary channel from the logical input t
 
 ### Sensitivity to dephasing at a single cut
 
-Let $`\Delta`$ dephase the entire physical register in its joint computational basis. Immediately after each of the $`L`$ selected noise layers insert the linear map
+The following two estimates from the general proof will also be used below. Let $`F(z)`$ be the Bell overlap after inserting $`G_z=\Delta+z(\mathrm{id}-\Delta)`$ immediately after each selected noise layer, with $`\Delta`$ full computational dephasing. Write $`F_j`$ for the score when only cut $`j`$ is dephased. Each such cut is entanglement breaking, giving
 
 ```math
-G_z=\Delta+z(\mathrm{id}-\Delta).
-```
-
-Let $`F(z)`$ be the Bell overlap through this modified circuit. It is a polynomial of degree at most $`L`$. On the real segment $`0\le z\le1`$, the circuit is physical and $`0\le F(z)\le1`$. Its original value is $`F(1)=F_e`$.
-
-Let $`F_j`$ be the fidelity when dephasing occurs at cut $`j`$ alone. Complete dephasing is a measure-and-prepare channel on the entire memory. The reference and the retrieved system are consequently separable across that cut. The overlap of any separable state with a normalized $`K`$-dimensional Bell state is at most $`1/K`$. Thus $`F_j\le1/K`$. The product rule at $`z=1`$ gives
-
-```math
-F'(1)=\sum_{j=1}^L (F_e-F_j)\ \geq\ L\delta .
+F'(1)=\sum_{j=1}^L(F_e-F_j)\ge L\delta.
 \qquad\text{(PD2)}
 ```
 
 ### Complex disk bound from the physical width
 
-Expand an operator in the unnormalized Hermitian Pauli basis as $`O=\sum_Q x_Q Q`$, and write $`\|O\|_{\mathcal P,1}=\sum_Q |x_Q|`$. Backward propagation below uses the trace dual, extended linearly in $`z`$. This convention keeps $`F(z)`$ holomorphic.
-
-One-site damping has the backward action
+For pure damping the adjoint sends $`Z`$ to $`bZ+(1-b)I`$, of absolute coefficient sum one. Each Pauli string containing $`X`$ or $`Y`$ acquires at least one factor $`\sqrt b`$. Thus the disk estimate of (T7) becomes
 
 ```math
-I\mapsto I,\qquad X\mapsto aX,\qquad Y\mapsto aY,\qquad
-Z\mapsto bZ+(1-b)I .
-```
-
-On an $`I,Z`$-only Pauli string, the modified layer has absolute coefficient sum at most one. On a string containing $`X`$ or $`Y`$, $`G_z`$ supplies a factor $`z`$, and damping supplies at least one factor $`a`$. Each remaining site has coefficient sum at most one. Therefore the product layer with its probe is nonexpansive in $`\|\cdot\|_{\mathcal P,1}`$ throughout $`|z|\le1/a`$. The complex maps occur only in the polynomial estimate.
-
-A Clifford permutes signed Pauli strings. A fixed-state replacement on subsystem $`A`$ sends $`Q_A\otimes Q_B`$ backward to $`\mathrm{Tr}(\sigma Q_A)\,I_A\otimes Q_B`$, whose coefficient magnitude is at most one. A T gate sends each Pauli to an expansion of coefficient sum at most $`\sqrt2`$. These bounds apply to each prescribed operation independently.
-
-For the suffix channel $`\mathcal S`$ and a logical Pauli $`P`$, the observable $`\mathcal S^\dagger(P)`$ has operator norm at most one. Pauli orthogonality gives $`\sum_Q |x_Q|^2\le1`$ for this observable, and the $`4^n`$ physical Pauli strings give initial coefficient sum at most $`2^n`$. After propagating backward through the interval its operator norm is at most $`M=2^{n+t/2}`$, since operator norm is bounded by Pauli coefficient sum.
-
-For clarity, with prefix $`\mathcal C`$ and deformed interval $`\mathcal A_z`$, the Pauli formula for normalized Bell overlap is
-
-```math
-F(z)=K^{-3}\sum_{P}
-\mathrm{Tr}\big[\mathcal C(P)\,
-     \mathcal A_z^{\mathrm{dual}}(\mathcal S^\dagger(P))\big].
-```
-
-Here $`P`$ ranges over the $`K^2`$ Hermitian logical Paulis. Each satisfies $`\|\mathcal C(P)\|_1\le K`$, because $`\mathcal C`$ is trace-norm contractive on Hermitian inputs. This proves
-
-```math
-|F(z)|\le M=2^{n+t/2}\quad (|z|\le1/a).
+|F(z)|\le M=2^{n+t/2}\qquad (|z|\le1/\sqrt b).
 \qquad\text{(PD3)}
 ```
 
-In particular, the disk radius exceeds one for every fixed, nonzero damping strength. This is the step that uses the restricted internal gate set.
-
 ### Bounding the derivative
 
-Define $`H(w)=F((1+\cos w)/2)`$. On the real axis $`|H|\le1`$. Also
-
-```math
-\left|\frac{1+\cos(x+iy)}2\right|
-=\left|\cos\!\left(\frac{x+iy}2\right)\right|^2
-\le \frac{1+\cosh y}{2}.
-```
-
-It follows from (PD3) that $`|H|\le M`$ on the closed strip $`|\mathrm{Im} w|\le s`$. Applying the [three-lines theorem](https://www.ms.uky.edu/~rbrown/courses/ma773.s.08/notes.pdf) to the upper and lower halves separately gives
-
-```math
-|H(x+iy)|\le M^{|y|/s}.
-```
-
-The function is entire and bounded on each strip, as the theorem requires. On the circle of radius $`r=s/(1+\ln M)`$ centered at zero, the last bound is at most $`e`$. Cauchy's estimate gives $`|H''(0)|\le 2e/r^2`$. The chain rule gives $`H''(0)=-F'(1)/2`$. Combining with (PD2) proves (PD1).
+The [three-lines and Cauchy estimates](thermal_converses.md#24-quadratic-interval-bound) applied to $`F((1+\cos w)/2)`$ give $`|F'(1)|\le4\mathrm e(1+\ln M)^2/s^2`$. Combining with (PD2) gives (PD1). As $`b\uparrow1`$, $`s^2\sim4(1-a)\sim2(1-b)`$, making the dependence on weak damping explicit.
 
 ### Lifetime and gate consequences
 
-**Zero internal T gates.** Setting $`t=0,L=D`$ gives $`D=O_{b,\delta}((n+1)^2)`$. Equivalently, storage for $`D`$ rounds at fixed noise and accuracy requires $`\Omega(\sqrt D)`$ physical qubits at zero T count. As $`b\uparrow1`$, $`s^2\sim4(1-a)\sim2(1-b)`$, so the finite bound explicitly accounts for the weakening of the noise.
-
-**Charged processing.** At fixed $`b,\delta`$, write $`C=4e/(\delta s^2)`$. For $`n\ge1`$, any interval with fewer than $`n`$ charged gates obeys $`L\le C(1+\tfrac32 n\ln 2)^2`$. Partition the circuit into full blocks of $`L_n=1+\lfloor C(1+\tfrac32 n\ln2)^2\rfloor`$ noise layers. Their interiors are disjoint, and each full block requires at least $`n`$ gates. Thus
-
-```math
-m_T\ge n\left\lfloor\frac{D}{L_n}\right\rfloor
-=\Omega_{b,\delta}(D/n)-O(n).
-```
-
-In particular $`n=\Theta(\log D)`$ forces $`m_T=\Omega(D/\log D)`$ at fixed noise and target accuracy. The sharp gate count at that width remains open.
+At zero T count, taking $`L=D`$ gives $`D=O_{b,\delta}(n^2)`$, or equivalently $`n=\Omega_{b,\delta}(\sqrt D)`$. With charged gates, the [disjoint-block bound (T8)](thermal_converses.md#integer-interval-packing) gives $`m_T\ge\Omega_{b,\delta}(D/n)-O(n)`$. In particular $`n=O(\log D)`$ forces $`m_T=\Omega(D/\log D)`$ at fixed noise and target accuracy. The [unrestricted gate order](interpretation.md#the-unrestricted-pure-damping-comparison) at that width remains open.
 
 **Cost of deferring recovery.** The width factor in (PD3) came only from bounding the Pauli coefficient sum of the suffix's logical readouts. Suppose one elects to implement final recovery by a fixed, measurement-free Clifford/T/reset circuit using $`t_{\mathrm{end}}`$ T gates, with arbitrarily many fresh endpoint ancillas. Propagating each logical output Pauli backward through that implementation gives coefficient sum at most $`2^{t_{\mathrm{end}}/2}`$. The full-storage proof then works with $`M=2^{(m_T+t_{\mathrm{end}})/2}`$, irrespective of width. At fixed damping and fidelity gap, $`m_T+t_{\mathrm{end}}=\Omega(\sqrt D)-O(1)`$. In particular, an archive with zero internal T gates under these extra endpoint conventions requires $`\Omega(\sqrt D)`$ T gates in its final decoder. The main theorem imposes no such implementation restriction on the decoder.
 
@@ -441,7 +385,7 @@ Set $`g=p/2=1/16`$, $`G=g^{N/2}`$, and $`H=\mathrm{sign}(GXG)`$. For a site subs
 
 The positive map obtained by taking coefficient magnitudes has adjoint effect $`(g+|z|)^N`$. Hence $`|f(z)|\le2`$ for $`|z|\le1-g`$. With $`G'=(g/p)^{N/2}`$, the sitewise damping formula gives $`G\Psi_{b+pz}(X)G=G'\Psi_z(Y)G'`$. The same effect bound gives $`|f(z)|\le\|Y\|_1`$ on $`|z-b|\le p-g`$.
 
-At zero, $`f(0)=\|GXG\|_1\ge2g^E`$. Indeed, the difference of the two rank-one positive operators has trace norm at least twice the square root of their vectors' Gram determinant. That determinant equals the determinant of the compression of $`g^N`$ to the span of $`u,v`$. Apply scalar Jensen to each normalized eigenvector of the compression and multiply the bounds. The tangent disks above map under $`w=(1-g+z)/(1-g-z)`$ to half-planes with boundary real parts zero and $`b/(p-g)`$. The origin maps to $`w=1`$. Three-lines interpolation gives $`\|Y\|_1/2\ge g^{bE/(p-g)}=2^{-56E}`$. [Three-lines theorem used in Section 1](#bounding-the-derivative)
+At zero, $`f(0)=\|GXG\|_1\ge2g^E`$. Indeed, the difference of the two rank-one positive operators has trace norm at least twice the square root of their vectors' Gram determinant. That determinant equals the determinant of the compression of $`g^N`$ to the span of $`u,v`$. Apply scalar Jensen to each normalized eigenvector of the compression and multiply the bounds. The tangent disks above map under $`w=(1-g+z)/(1-g-z)`$ to half-planes with boundary real parts zero and $`b/(p-g)`$. The origin maps to $`w=1`$. Three-lines interpolation gives $`\|Y\|_1/2\ge g^{bE/(p-g)}=2^{-56E}`$. [Three-lines theorem in the interval proof](thermal_converses.md#24-quadratic-interval-bound)
 
 **Application at each wait.** Purify the prefix. Its images of the two logical basis vectors provide $`u,v`$, with earlier environments as the unchanged auxiliary system. Their equally weighted occupation is $`E_j`$. After the final decoder the global purification has trace distance at most $`\sqrt\epsilon`$ from a Bell pair tensored with an environment state, by Uhlmann's theorem. Testing the reference $`Z`$ and the sign of $`Y`$ on the earlier and current environments gives $`\|Y\|_1/2\le2\sqrt\epsilon`$. This proves the first inequality.
 

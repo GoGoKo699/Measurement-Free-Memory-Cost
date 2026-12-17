@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from fractions import Fraction as F
-from itertools import product
+from itertools import combinations, product
 import json
 from math import log2
 
@@ -46,7 +46,8 @@ def check_transcript():
     def channel(k):
         return np.kron(k, k.conj())
 
-    h = channel(np.kron((X+Z)/np.sqrt(2), I))
+    hadamard = (X+Z)/np.sqrt(2)
+    h = channel(np.kron(hadamard, I))
     cx = channel(np.eye(4)[[0, 1, 3, 2]])
     magic = np.array([1, np.exp(1j*np.pi/4)]) / np.sqrt(2)
     reset = sum(channel(np.kron(I, np.outer(magic, e))) for e in I)
@@ -56,21 +57,91 @@ def check_transcript():
         t = [np.diag([1, np.exp(1j*np.pi/4 * sign * (-1)**((mask >> j) & 1))])
              for j, sign in enumerate((1, -1, -1, 1))]
         left = h @ channel(np.kron(I, t[1])) @ cx @ channel(np.kron(t[0], I))
-        right = channel(np.kron(t[3], I)) @ h @ cx @ channel(np.kron(t[2], I)) @ reset
+        post = channel(np.kron(t[3], I)) @ h @ cx @ channel(np.kron(t[2], I))
+        right = post @ reset
         signed.append(right @ left)
         if mask == 0:
             native_left, native_right = left, right
+            # Encode with wire 2 in |+>, so the first clean CNOT acts trivially.
+            # Undo the gates after the reset, discard wire 2 and undo H T.
+            encode = channel(np.kron(I, np.ones((2, 1))/np.sqrt(2)))
+            discard = sum(channel(np.kron(I, e)) for e in I)
+            decode = channel((hadamard @ t[0]).conj().T) @ discard @ post.conj().T
     seen = set()
+    scores = np.empty((16, 16, 16))
     for a, b, c in product(range(16), repeat=3):
         label = transcript(a, b, c)
         assert label == transcript(a, 0, 0) ^ transcript(0, b, 0) ^ transcript(0, 0, c)
         native = errors[c] @ native_right @ errors[b] @ native_left @ errors[a]
         replay = errors[label & 15] @ signed[label >> 4]
         assert np.max(np.abs(native - replay)) < TOL
+        # Bell fidelity for a qubit is the logical superoperator trace / 4.
+        scores[a, b, c] = np.trace(decode @ replay @ encode).real / 4
         seen.add(label)
+    assert abs(scores[0, 0, 0] - 1) < TOL
+    assert scores.min() >= -TOL and scores.max() <= 1 + TOL
     assert len(seen) == 256
     assert any(np.max(np.abs(m - signed[0])) > 0.1 for m in signed)
-    return {"noise_histories": 16**3, "distinct_transcripts": len(seen)}
+    return {"noise_histories": 16**3, "distinct_transcripts": len(seen)}, scores
+
+
+def check_likelihoods(scores):
+    """Change one wait at a time as in Section 3 of the information proof."""
+    epsilon_0 = 1/4
+    d = 1/2 - epsilon_0
+    delta = d/8
+    changes = conditionals = pairs = 0
+    for q in CHANNELS:
+        site = np.array((1-sum(q),) + q, dtype=float)
+        law = np.outer(site, site).ravel()
+        support = np.flatnonzero(law)
+        p = law[support]
+        joint = p[:, None, None] * p[None, :, None] * p[None, None, :]
+        g = scores[np.ix_(support, support, support)]
+        epsilon = 1 - np.sum(joint * g)
+        assert 0 < epsilon <= epsilon_0
+
+        # Freeze the X/Y sites and their labels (R), leaving I/Z sites free.
+        groups = {}
+        for i, label in enumerate(support):
+            frozen = tuple(x if x & 1 else 0 for x in (label & 3, label >> 2))
+            groups.setdefault(frozen, []).append(i)
+        b = 2*site[2]/(site[0] + site[2])
+        centered = []
+        f = g
+        for _ in range(3):
+            # Earlier waits have been averaged out. Rows index this wait
+            # and each column fixes all later noises.
+            rows = f.reshape(len(p), -1)
+            fair = np.empty_like(rows)
+            ratio = np.empty_like(rows)
+            for group in groups.values():
+                conditional = p[group] / p[group].sum()
+                # Uniform free bits give the uniform coset law even with a kernel.
+                fair[group] = rows[group].mean(axis=0)
+                hit = rows[group] <= fair[group] + delta
+                prob = conditional @ hit
+                # No exceptional starts here: lambda^b <= delta since h_j >= 0.
+                assert np.all(prob**b >= delta)
+                ratio[group] = hit / prob
+                assert np.max(np.abs(conditional @ ratio[group] - 1)) < TOL
+                conditionals += len(prob)
+            likelihood = ratio.reshape(f.shape)
+            assert np.sum(joint * fair.reshape(f.shape)) <= 1/2 + TOL
+            assert np.sum(joint * likelihood * g) <= 1/2 + delta + TOL
+            centered.append(likelihood - 1)
+            changes += 1
+            f = np.tensordot(p, f, axes=1)
+
+        for a, c in combinations(centered, 2):
+            assert abs(np.sum(joint * a * c)) < TOL
+            pairs += 1
+        average = sum(centered) / len(centered)
+        drop = np.sum(joint * average * (1-g))
+        assert drop >= d - 2*delta
+        assert drop**2 <= epsilon * np.sum(joint * average**2) + TOL
+    return {"changed_waits": changes, "conditional_means": conditionals,
+            "orthogonal_pairs": pairs}
 
 
 def span(columns):
@@ -225,9 +296,11 @@ def check_suffixes():
 
 
 if __name__ == "__main__":
+    circuit, scores = check_transcript()
     print(json.dumps({
         "status": "PASS",
-        "circuit": check_transcript(),
+        "circuit": circuit,
+        "likelihood_ratios": check_likelihoods(scores),
         "exact_rank_contractions": check_rank(),
         "binary_information_inequalities": check_binary(),
         "reverse_hypercontractive_set_pairs": check_cube(),

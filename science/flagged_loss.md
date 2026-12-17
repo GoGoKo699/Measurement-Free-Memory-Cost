@@ -1,6 +1,6 @@
 # What a noisy loss detector changes
 
-Each loss restores a carrier to a known zero. A detector can miss a loss or raise a false alarm. At 40% loss, [one detector](#5-two-detectors-at-the-same-loss-rate) permits arbitrarily accurate storage using only Clifford gates and resets between waits. An uninformative detector at that same loss rate forces at least 25% half-diamond error for one qubit after a single wait, regardless of width or processing.
+Each loss returns a carrier to zero. A detector can miss losses and raise false alarms. Suppose the loss probability is 40%, the alarm probability is 50% and sensitivity is at least 50%. Even at the same alarm rate, a detector that catches 75% of losses leaves an error floor after one wait. Catching strictly more permits arbitrarily accurate storage with counted processing. [Exact thresholds and their scope](#6-exact-thresholds-for-imperfect-reports)
 
 ## 1. The detector and the resource bounds
 
@@ -42,7 +42,7 @@ G=\sum_y w_y t_y^2-p
 | $`H\lt1`$ | $`O(DW\ln(2D))`$ | Zero |
 | $`G\gt0`$ | $`O(W)`$ | $`O((D-1)W)`$ |
 
-In the second row the minimum width is $`\Theta(W)`$. At width $`\lceil CW\rceil`$ for sufficiently large fixed $`C`$, the optimal gate count is $`\Theta(DW)`$ for large $`D`$. Constants can depend on the channel and the accuracy ceiling. The first test implies the second. Neither test is claimed necessary for general imperfect reports.
+In the second row the minimum width is $`\Theta(W)`$. At width $`\lceil CW\rceil`$ for sufficiently large fixed $`C`$, the optimal gate count is $`\Theta(DW)`$ for large $`D`$. Constants can depend on the channel and the accuracy ceiling. The first test implies the second. [Section 6](#6-exact-thresholds-for-imperfect-reports) proves that the second test is also necessary for arbitrary accuracy in two families of imperfect detectors.
 
 ## 2. Storing loss reports without internal T gates
 
@@ -91,14 +91,7 @@ The endpoint takes the XOR of consecutive syndromes, starting from zero, and app
 
 Each nonfinal wait produces $`d=2m-k`$ bits, comprising $`m`$ reports and $`m-k`$ syndrome bits. Discard the flags from the record carriers. Their basis-state noise preserves zero and replaces one by zero with probability $`p`$. This is exactly the setting of the [binary code for history words](thermal_inner_codes.md#36-protecting-each-history-word-with-a-binary-code).
 
-Use a systematic binary linear code of length $`B\ge4d`$ and distance at least $`B/8`$ for each word. Reset the fresh record slots, copy the original bits and compute the redundant bits with CNOTs. Store each coded bit in a [two-block record](thermal_inner_codes.md#33-one-record-construction-for-all-fixed-cold-channels) with $`r`$ wires per block. Its fixed linear refresh circuit uses CNOTs, swaps and resets. With
-
-```math
-\kappa=-\tfrac12\ln(p^2+(1-p)^2),\qquad
-r=\left\lceil\max\{10,10\ln(64D)/\kappa\}\right\rceil,
-```
-
-a cell fails with probability at most $`D e^{-\kappa r/10}\le1/64`$. Given the birth word, cells use independent noise. Nearest-word decoding succeeds with fewer than $`B/16`$ erroneous cells, giving failure probability at most $`e^{-c_{\rm rec}B}`$ with $`c_{\rm rec}=\mathrm{KL}(1/16\Vert1/64)\gt0`$ in nats. Choose $`B=\lceil\max\{4d,\ln(2D/\epsilon)/c_{\rm rec}\}\rceil`$.
+Use the systematic code there with $`B=\lceil\max\{4d,\ln(2D/\epsilon)/c_{\rm rec}\}\rceil`$ symbols. Each symbol uses a [two-block record](thermal_inner_codes.md#33-one-record-construction-for-all-fixed-cold-channels) with $`r=O_p(\ln(2D))`$ wires per block. The conditional probability that any word decodes incorrectly is at most $`\epsilon/2`$ for every birth history.
 
 The data never consult the records. Coupling the actual and ideal classical histories therefore adds at most $`\epsilon/2`$ to the half-diamond error, uniformly over all inputs. Including all future storage cells, refresh scratch and the reusable dephasing ancilla, a sufficient peak width is
 
@@ -180,4 +173,39 @@ H\le\frac{193}{500}\,2+\frac{307}{500}\,\frac9{40}
 =\frac{18203}{20000}\lt1 .
 ```
 
-Direct evaluation gives $`H\approx0.897277`$ bits. At this loss rate the charged test succeeds whenever $`\mathrm{Var}(r_Y)\gt1/25`$. The same loss rate with $`s=f`$ gives $`(1-p)^2+(1-p)=24/25`$. One wait then forces $`e_\diamond\ge1/4`$ for one logical qubit. These are hypothetical detector parameters. Actual device claims require the joint loss and report law and the specified restoration behavior. The [finite checks](../verification/verify_flagged_loss.py) enclose the entropy, verify both receiver marginals and test native syndrome increments and the history code on finite examples. The feasibility boundary for general imperfect reports remains open here.
+Direct evaluation gives $`H\approx0.897277`$ bits. At this loss rate the charged test succeeds whenever $`\mathrm{Var}(r_Y)\gt1/25`$. The same loss rate with $`s=f`$ gives $`(1-p)^2+(1-p)=24/25`$. One wait then forces $`e_\diamond\ge1/4`$ for one logical qubit. These are hypothetical detector parameters. Actual device claims require the joint loss and report law and the specified restoration behavior.
+
+## 6. Exact thresholds for imperfect reports
+
+In the two families below, arbitrary accuracy for every finite duration is possible exactly when $`G\gt0`$, allowing unrestricted counted processing. For $`G\le0`$, including equality, one wait forces half-diamond error at least $`1/4`$ for one qubit at every width.
+
+| Family | Arbitrary accuracy | Error floor |
+|---|---|---|
+| Balanced reports $`w_0=w_1=1/2`$ at $`p=2/5`$, with $`1/2\le s\le1`$ and $`f=(5-4s)/6`$ | $`s\gt3/4`$ | $`s\le3/4`$ |
+| Fixed detector $`s=3/4`$, $`f=1/3`$ | $`p\lt2/5`$ | $`p\ge2/5`$ |
+
+**One extension at both thresholds.** At $`p=2/5`$, $`s=3/4`$, $`f=1/3`$, the reports are balanced and $`(t_0,t_1)=(4/5,2/5)`$. To give two receivers identical marginal channels, use one Kraus operator $`A_{yz}`$ per ordered report pair $`(y,z)`$ and a separate Kraus operator $`B_y`$ with reports $`(y,y)`$. Append the indicated classical reports to these two-carrier outputs.
+
+```math
+\begin{aligned}
+P&=\frac1{24}\begin{pmatrix}1&11\\11&1\end{pmatrix},\\
+A_{yz}&=\sqrt{P_{yz}}\left[|00\rangle\langle0|+
+(t_y|10\rangle+t_z|01\rangle)\langle1|\right],\\
+B_y&=\sqrt{w_y t_y(1-t_y)}\,|11\rangle\langle1|.
+\end{aligned}
+```
+
+Trace out the second receiver. In report sector $`y`$, the input $`|0\rangle\langle0|`$ gives $`w_y|0\rangle\langle0|`$ and $`|0\rangle\langle1|`$ gives $`w_y t_y|0\rangle\langle1|`$, with the adjoint formula for the other coherence. For $`|1\rangle\langle1|`$, the excited mass is $`w_y t_y^2+w_y t_y(1-t_y)=w_y t_y`$. The ground masses are
+
+```math
+\left(\sum_z P_{yz}t_z^2\right)_{y=0,1}
+=(1/10,3/10)=(w_y(1-t_y))_{y=0,1}.
+```
+
+This gives precisely the channel in Section 1. Symmetry gives the same marginal for the second receiver. The Kraus form ensures complete positivity and the marginal calculation ensures trace preservation. The two-output bound in Section 5 now applies.
+
+**Balanced reports.** Substitution gives $`G=[16(s-1/2)^2-1]/25`$. Above $`s=3/4`$ this is positive, so Section 3 applies. For $`1/2\le s\le3/4`$ let each receiver retain its boundary report with probability $`4(s-1/2)`$ and substitute a fair bit otherwise. This produces the specified $`s,f`$ on each output and preserves the obstruction. Swapping the two report labels extends the result to inverted reports, giving feasibility exactly when $`\lvert s-1/2\rvert\gt1/4`$.
+
+**Fixed detector.** At $`p=2/5`$ we have $`G=0`$. Each $`w_y t_y^2=(1-p)d(y\mid0)t_y`$ decreases with $`p`$ since the posterior survival $`t_y`$ decreases. Below the threshold $`G\gt0`$, so Section 3 applies for $`p\gt0`$ and the carrier is noiseless for $`p=0`$. For $`p\ge2/5`$, independently replace each receiver's output with probability $`(p-2/5)/(3/5)`$ by a zero carrier and a fresh report equal to one with probability $`3/4`$. This raises the loss probability to $`p`$ while preserving both detector parameters and the extension.
+
+**Zero internal T gates.** On the balanced line at $`s=99/100`$, $`f=13/75`$, the [finite checks](../verification/verify_flagged_loss.py) give $`0.989\lt H\lt0.990`$ bits by exact rational comparison of $`2^{1000H}`$ with integer powers of two. Hence Section 2 gives zero internal T gates at polynomial width. The exact zero-T boundary for this family and the unrestricted feasibility boundary for general imperfect reports remain open.

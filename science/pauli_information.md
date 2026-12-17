@@ -174,4 +174,4 @@ After $`L-s`$ noise contractions, the expected rank is at most $`2n\rho^{L-s}`$ 
 I(A;Y)\le (2n\rho^{L-s}+m_I)\ln2.
 ```
 
-Together with Section 3 this proves (P3). The [finite verifier](../verification/verify_pauli_information.py) compares actual noisy channels with their signed replays and tests binary information, rank, entropy and quotient inequalities on small circuits. The general argument uses the inequalities proved here.
+Together with Section 3 this proves (P3). The [finite verifier](../verification/verify_pauli_information.py) compares actual noisy channels with their signed replays. It checks conditional normalization, the Bell-score decrease and orthogonality of the likelihood ratios after centering, as well as the rank and information inequalities. Its finite examples use ordinary starts. The exceptional-set estimate in Section 3 is needed for the general proof.

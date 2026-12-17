@@ -7,6 +7,8 @@ from itertools import product
 import json
 from math import comb, prod
 
+from verify_archive import mul, pauli, symp
+
 
 # Each site uses a two-bit label in the order I, X, Y, Z. The last
 # channel tests contraction outside the weak-noise construction range.
@@ -169,9 +171,70 @@ def check_archive():
     }
 
 
+def single_error_code(n, checks):
+    """Inverse Clifford action on errors, using the (X mask, Z mask) convention."""
+    lx, lz = pauli("X"*n), pauli("Z"*n)
+    assert symp(lx, lz) and len(checks) == n - 1
+    span = {(0, 0)}
+    for g in checks:
+        assert g not in span and not symp(g, lx) and not symp(g, lz)
+        assert all(not symp(g, h) for h in span)
+        span |= {mul(g, h) for h in span}
+
+    def unpack(error):
+        syndrome = sum(symp(error, g) << j for j, g in enumerate(checks))
+        return syndrome, (symp(error, lz), symp(error, lx))
+
+    errors = [(0, 0)] + [(x << i, z << i) for i in range(n)
+                         for x, z in ((1, 0), (1, 1), (0, 1))]
+    table = dict(map(unpack, errors))
+    assert len(table) == 1 + 3*n
+    return unpack, errors, table
+
+
+def check_code_change():
+    """Defer correction across a five-qubit wait and a seven-qubit Steane wait."""
+    first, errors1, table1 = single_error_code(
+        5, list(map(pauli, ("XZZXI", "IXZZX", "XIXZZ", "ZXIXZ"))))
+    rows = (0b1010101, 0b1100110, 0b1111000)
+    full = 0b1111111
+    second, errors2, table2 = single_error_code(
+        7, [(r, 0) for r in rows] + [(0, r) for r in rows])
+
+    # CNOT-encode the four first-wait syndrome bits in a [7,4,3] Hamming word.
+    # An X or Y flips the affected symbol. I and Z leave it unchanged.
+    words = [0]
+    for row in (*rows, full):
+        words += [word ^ row for word in words]
+    flips = [0] + [1 << j for j in range(7)]
+    read = {word ^ flip: s for s, word in enumerate(words) for flip in flips}
+    assert len(read) == 16 * 8  # disjoint radius-one balls
+
+    tested = missing_record = 0
+    for e1, e2 in product(errors1, errors2):
+        s1, (x, z) = first(e1)
+        # Carry the uncorrected logical Pauli through the next encoder.
+        s2, actual = second(mul((full*x, full*z), e2))
+        assert s2 == second(e2)[0]
+        for flip in flips:
+            archived = read[words[s1] ^ flip]
+            assert archived == s1
+            assert mul(actual, mul(table1[archived], table2[s2])) == (0, 0)
+            missing_record += actual != table2[s2]
+            tested += 1
+    assert tested == 16 * 22 * 8 and missing_record == 15 * 22 * 8
+    return {
+        "data_block_lengths": [5, 7],
+        "two_wait_histories_with_record_noise": tested,
+        "failures_without_first_record": missing_record,
+        "deferred_correction_failures": 0,
+    }
+
+
 if __name__ == "__main__":
     print(json.dumps({
         "status": "PASS",
         "envelopes": check_envelopes(),
         "archive": check_archive(),
+        "code_change": check_code_change(),
     }, indent=2))

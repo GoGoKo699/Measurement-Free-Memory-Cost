@@ -10,6 +10,14 @@
     "uninformative_coherent_information_coefficient": "-1/25"
   },
   "broadcast_matrix_units": 32,
+  "imperfect_thresholds": {
+    "boundary_report_matrix_units": 16,
+    "grid_points_per_family": 101,
+    "balanced_entropy_bounds": [
+      "989/1000",
+      "990/1000"
+    ]
+  },
   "native_reset": {
     "kraus_projections": 13056,
     "uniform_syndrome_increments": 2896

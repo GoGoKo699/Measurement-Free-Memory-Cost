@@ -1,6 +1,6 @@
 # Processing converses under relaxation and dephasing
 
-This chapter gives necessary processing and width budgets for the [thermal memory model](thermal_model.md). Its main result is a coherence-budget inequality that applies even to pure amplitude damping, where a positive fixed-state replacement component is unavailable. Stronger bounds are proved for specified channel regimes. The [cold archive](cold_archive.md) supplies the constructive comparison.
+How long can a memory preserve an unknown quantum state using only Cliffords and fixed preparations between waits? In the [thermal memory model](thermal_model.md), any fixed transverse decay limits this lifetime to $`O(n^2)`$ at a fixed Bell-fidelity advantage over $`1/K`$. The [quadratic interval bound](#24-quadratic-interval-bound) also limits intervals containing charged gates. It covers pure damping and cold damping with extra dephasing, even when the reset argument in Section 5 is unavailable. The [cold archive](cold_archive.md) supplies a constructive comparison.
 
 All persistent data, records, resource states, and workspace occupy at most $`n`$ noisy physical qubits. Controls in the ideal gaps are fixed Cliffords, input-independent fixed-state preparations and replacements, and counted single-qubit $`T/T^\dagger`$ slots. Prepared states may be entangled or nonstabilizer. An arbitrary encoder and final decoder are free endpoints. The same conventions apply when a contiguous subinterval is analyzed: the preceding and following circuit become its arbitrary CPTP prefix and suffix.
 
@@ -25,7 +25,7 @@ A half-diamond guarantee $`e_\diamond\le\epsilon`$ implies $`F_e\ge1-\epsilon`$.
 
 | Channel regime | Necessary resource bound | Constructive comparison and remaining gap |
 |---|---|---|
-| Any thermal channel with $`a\lt 1`$ | The coherence budget in Section 2; at fixed payload and fidelity, $`m_T=\Omega(D2^{-n})-O(1)`$ | For pure damping the [interval bound](pure_damping_converses.md) gives zero-$`T`$ lifetime $`O(n^2)`$ at fixed loss and Bell-fidelity advantage. The sharp general lifetime exponent remains open. |
+| Any channel above with $`0\lt a\lt1`$ | At fixed $`a`$ and fixed $`F_e-1/K\gt0`$, zero-T lifetime is $`O(n^2)`$ and $`m_T\ge\Omega(D/n)-O(n)`$ | [Section 2.4](#24-quadratic-interval-bound) and [interval packing](#integer-interval-packing) apply throughout. At $`a=0`$ one wait breaks entanglement. |
 | Nonpure equilibrium, finite relaxation | $`m_T=\Omega(D)-O(n)`$ at fixed rates and fidelity, by Section 4 | This holds for every $`0\lt \tau\lt 1`$; it alone gives a linear, rather than logarithmic, zero-$`T`$ lifetime upper bound. |
 | $`0\lt a\le b\lt 1`$, at any equilibrium | The finite-interval bound in Section 5; at fixed rates, zero-$`T`$ width is $`\Omega(D[k+\ln(D/\epsilon)])`$ | At weak cold noise, the archive upper bound has one additional logarithm for fixed payload and accuracy. |
 | Pure dephasing, $`b=1`$, $`0\lt a\lt 1`$ | $`n_0=\Theta_{a,\epsilon_0}(D[k+\ln(D/\epsilon)])`$ | Section 6 gives both directions for $`0\lt \epsilon\le\epsilon_0\lt 1/2`$. |
@@ -180,49 +180,72 @@ $`B_{\min}\le B_{\rm tail}-\gamma L+c_THm_I`$, proving (T1). Using $`B_{\rm tail
 
 The full coefficient norm, including identity, is essential in this additive argument. Relaxation can move a $`Z`$ coefficient into the identity rather than destroy its total coefficient mass.
 
-## 3. Pure damping, zero-T intervals, and the remaining gate gap
-
-With no counted gates, Theorem T1 gives
+For an interval with no counted gates, (T1) bounds the duration in terms of its actual suffix.
 
 ```math
 L\le\frac{B_{\rm tail}-B_{\min}}{\gamma}
-\le\frac{(K^2-1)2^n-(K^2F_e-1)}
-{(1-a)K^2(F_e-1/K)}.
+\le\frac{H-B_{\min}}{\gamma}.
 \qquad\text{(T6)}
 ```
 
-For pure downward amplitude damping, $`a=\sqrt b`$. At fixed payload and fidelity strictly above $`1/K`$,
+### 2.4 Quadratic interval bound
+
+Suppose $`0\lt a\lt1`$. Write $`\delta=F_e-1/K\gt0`$ and $`s_0=\operatorname{arcosh}(2/a-1)`$. Every interval of $`L\ge1`$ complete waits with $`m_I`$ prescribed T or T-dagger gates strictly inside it satisfies
 
 ```math
-D_0(n)=O\!\left(\frac{2^n}{1-\sqrt b}\right)
-=O\!\left(\frac{2^n}{1-b}\right).
+\boxed{
+ L\delta\le\frac{4\mathrm e}{s_0^2}
+ \left[1+(n+m_I/2)\ln2\right]^2 .
+}
 \qquad\text{(T7)}
 ```
 
-The second equality uses $`1/(1-\sqrt b)=(1+\sqrt b)/(1-b)`$. For the high-accuracy targets covered by the [general relaxation width argument](thermal_model.md#4-minimum-width-with-unrestricted-processing), that argument gives an exponential lifetime bound with base $`2/(1-b)^2`$. Equation (T7) reduces that base to two for zero-$`T`$ quantum storage. For pure damping, the [interval argument](pure_damping_converses.md) strengthens the ceiling to $`O(n^2)`$. The [cold archive](cold_archive.md) gives polynomial lifetime from below at sufficiently weak loss.
+At $`a=0`$ each local output is diagonal in the computational basis, so a single wait forces $`F_e\le1/K`$. The argument below concerns the unreported product channel. A receiver given [loss reports](flagged_loss.md) can have different capabilities.
+
+**Dephasing at one cut.** Immediately after each selected wait insert the linear map $`G_z=\Delta+z(\mathrm{id}-\Delta)`$, where $`\Delta`$ dephases the entire memory. Let $`F(z)`$ be the resulting Bell overlap. It is a polynomial of degree at most $`L`$, with $`F(1)=F_e`$. On $`0\le z\le1`$ the modified circuit is physical, so $`0\le F(z)\le1`$. Let $`F_j`$ be the score with complete dephasing only at cut $`j`$. As in Section 2.1, $`F_j\le1/K`$. The product rule gives
+
+```math
+F'(1)=\sum_{j=1}^L(F_e-F_j)\ge L\delta .
+```
+
+**A disk bound.** For complex $`z`$, use the trace dual extended linearly in $`z`$. In backward propagation $`G_z`$ fixes diagonal Pauli strings and multiplies each string containing an $`X`$ or $`Y`$ by $`z`$. The noise adjoint multiplies each transverse factor by $`a`$, and each $`Z`$ contributes at most $`b+|c|\le1`$ to the coefficient norm. The combined image has norm at most $`a|z|`$ for a transverse string and at most one for a diagonal string. By the triangle inequality a wait together with its probe cannot increase the coefficient norm on $`|z|\le1/a`$.
+
+By Sections 2.2–2.3 each logical Pauli pulled back through the suffix has coefficient norm at most $`2^n`$. Across the modified interval only charged gates can increase it, each by a factor at most $`\sqrt2`$. The resulting observable $`O_P(z)`$ at the interval entrance has operator norm at most $`M=2^{n+m_I/2}`$. In (T3) each prefix image of a logical Pauli has trace norm at most $`K`$. Summing over the $`K^2`$ labels gives
+
+```math
+|F(z)|\le\frac{1}{K^3}\sum_P\|\mathcal C_{\rm prefix}(P)\|_1\|O_P(z)\|_\infty\le M\qquad (|z|\le1/a).
+```
+
+**Interpolation.** Put $`h(w)=F((1+\cos w)/2)`$. Its modulus is at most one on the real axis and at most $`M`$ on the strip $`|\operatorname{Im}w|\le s_0`$, since
+
+```math
+\left|\frac{1+\cos(x+iy)}{2}\right|
+=\left|\cos\!\left(\frac{x+iy}{2}\right)\right|^2
+\le\frac{1+\cosh y}{2}.
+```
+
+Apply the [three-lines theorem](https://www.ms.uky.edu/~rbrown/courses/ma773.s.08/notes.pdf) to the two halves of this strip. The entire function $`h`$ is bounded there and satisfies $`|h(x+iy)|\le M^{|y|/s_0}`$. On the circle about zero of radius $`R=s_0/(1+\ln M)`$ its modulus is at most $`\mathrm e`$. Cauchy's estimate gives $`|h''(0)|\le2\mathrm e/R^2`$. Since $`h''(0)=-F'(1)/2`$, the derivative lower bound proves (T7). The [finite check](../verification/thermal/thermal_envelopes.py) tests the disk estimate on three-site Pauli strings, including cold channels with extra dephasing.
+
+## 3. Pure damping, zero-T intervals, and the remaining gate gap
+
+For fixed $`a`$ and a fixed positive lower bound on $`\delta`$, taking $`m_I=0`$ in (T7) limits zero-T lifetime to $`O(n^2)`$. This applies throughout the cold region $`b\lt a\lt\sqrt b`$, where Section 5's mixture of resets and dephasing would require a coherence multiplier $`a/b\gt1`$. It also covers [pure damping](pure_damping_converses.md#1-finite-interval-bound) at $`a=\sqrt b`$. For pure damping with $`1/2\lt b\lt1`$, the [dual-rail archive](thermal_inner_codes.md#36-protecting-each-history-word-with-a-binary-code) achieves lifetime $`\Omega(n/\ln^2 n)`$ at fixed payload and accuracy.
 
 ### Integer interval packing
 
-Set $`L_0=(H-B_{\min})/\gamma`$. Cut a full protocol at every counted gate. The resulting at most $`m_T+1`$ zero-$`T`$ intervals contain all $`D`$ complete noise layers, each assigned exactly once. Several counted gates in the same ideal gap create empty intervals. Consequently
+Let $`C=4\mathrm e/(\delta s_0^2)`$. For $`n\ge1`$, an interval with fewer than $`n`$ charged gates lasts at most $`C(1+\tfrac32 n\ln2)^2`$ waits by (T7). Take disjoint blocks of the next integer length $`L_n`$. Each full block requires at least $`n`$ gates strictly inside it, so
 
 ```math
-D\le(m_T+1)\lfloor L_0\rfloor.
+\begin{aligned}
+L_n&=1+\left\lfloor C(1+\tfrac32 n\ln2)^2\right\rfloor,\\
+m_T&\ge n\left\lfloor\frac{D}{L_n}\right\rfloor
+\ge\frac{nD}{L_n}-n.
+\end{aligned}
 \qquad\text{(T8)}
 ```
 
-If $`\lfloor L_0\rfloor=0`$, a protocol with a complete noise layer cannot meet the stated fidelity target. Otherwise,
+Since $`L_n=O_{a,\delta}(n^2)`$, this gives $`m_T\ge\Omega_{a,\delta}(D/n)-O(n)`$. In particular $`n=O(\log D)`$ forces $`m_T=\Omega(D/\log D)`$. Under pure damping the [rail converse](pure_damping_converses.md#5-optimal-gate-order-at-logarithmic-rail-width) strengthens this to $`\Omega(D\log D)`$ when each quantum group carries one excitation. The [unrestricted gate order](interpretation.md#the-unrestricted-pure-damping-comparison) remains open.
 
-```math
-m_T\ge\left\lceil\frac{D}{\lfloor L_0\rfloor}\right\rceil-1.
-```
-
-The direct bounded-potential inequality (T2) gives stronger constants at large $`D`$. Both imply, at fixed channel, payload, and fidelity,
-
-```math
-m_T=\Omega(D2^{-n})-O(1).
-```
-
-In particular, if $`n\le C\log_2D+O(1)`$ with $`0\lt C\lt 1`$, then $`m_T=\Omega(D^{1-C})`$ whenever that width otherwise permits the target accuracy. This does not give a growing lower bound from the width assumption alone when $`C\ge1`$. At logarithmic width the separate [pure-damping interval argument](pure_damping_converses.md#lifetime-and-gate-consequences) gives an unrestricted lower bound of $`\Omega(D/\log D)`$. The [general gate order at that width](interpretation.md#the-unrestricted-pure-damping-comparison) remains open. The [rail converse](pure_damping_converses.md) establishes the matching $`\Omega(D\log D)`$ lower bound when each quantum group carries exactly one excitation.
+For small widths one can also cut at every counted gate. The resulting at most $`m_T+1`$ zero-T intervals cover all waits, so (T6) gives $`D\le(m_T+1)\lfloor(H-B_{\min})/\gamma\rfloor`$.
 
 ### A suffix-sensitive multiplicative bound
 
@@ -234,7 +257,7 @@ m_I+2n\ge2\log_2\frac{\gamma L}{K^2-1}.
 \qquad\text{(T9)}
 ```
 
-This form retains information about the final decoder. The bounded-potential form is more useful for a width-only gate estimate.
+Equations (T6) and (T9) can exploit a decoder whose Pauli coefficient norm is small compared with the width cap. Equation (T8) gives a gate bound using width alone.
 
 ## 4. Every nonpure thermal equilibrium: a multiplicative bound
 
@@ -272,7 +295,7 @@ Taking logarithms proves (T10). $`\square`$
 At fixed rates and fidelity separated from $`K^{-2}`$, logarithmic physical width therefore forces $`\Omega(D)`$ internal gates. Zero counted gates imply
 
 ```math
-D\le\frac{n\ln2-ln[(F_e-K^{-2})/(1-K^{-2})]}{-\ln q_*}.
+D\le\frac{n\ln2-\ln[(F_e-K^{-2})/(1-K^{-2})]}{-\ln q_*}.
 ```
 
 This theorem covers every nonpure equilibrium in the finite-relaxation family. It gives $`D_0(n)=O(n)`$ at fixed parameters. A logarithmic zero-$`T`$ lifetime requires additional structure, supplied in Section 7 for specified regimes.
@@ -525,13 +548,13 @@ m_T=\Theta\!\left(D[k+\ln(D/\epsilon)]\right)
 
 at a sufficiently large fixed multiple of $`k+\ln(D/\epsilon)`$ physical width. Constants may depend on the physical channel and on the chosen code family. For a version uniform in weak noise, set $`g=1-(2a+b)/3`$, assume $`0\lt g\le1/20`$, and require $`\eta_{\rm eff}\ge c_0g`$ for fixed $`c_0>0`$. Then, at the width scale $`W_g=k+\ln((1+gD)/\epsilon)`$ and sufficiently large $`gD`$, the matching gate order is $`gDW_g`$. The inequalities $`\eta_{\rm eff}\le\min(1-b,1+b-2a)\le g`$ align the two noise scales.
 
-These are sufficient parameter regimes. The rates vanish or become unusable in part of the cold and warm parameter space. In particular, positive temperature alone gives Theorem T2, not an unconditional logarithmic zero-$`T`$ lifetime theorem. Pure damping at a pure equilibrium is not covered by the depolarizing transfers; Theorem T1 applies, and [pure-damping converses](pure_damping_converses.md) give a polynomial zero-T lifetime ceiling and stronger bounds for rail memories.
+These are sufficient parameter regimes. The rates can vanish in parts of the cold and warm parameter space. For general nonpure equilibria with finite relaxation, Theorem T2 still gives a linear lifetime ceiling. For pure damping the depolarizing transfers do not apply. Equation (T7) gives a quadratic zero-T lifetime ceiling, with [stronger bounds for rail memories](pure_damping_converses.md#4-a-rank-bound-for-one-excitation-rail-blocks).
 
 ## 8. Interpretation and proof dependencies
 
-The three mechanisms keep different information:
+The proofs use three properties of the channel.
 
-- The coherence potential counts transverse Pauli mass required for quantum transmission. It applies without a physical branch decomposition of amplitude damping.
+- The coherence potential counts transverse Pauli mass required for quantum transmission. The dephasing polynomial in Section 2.4 uses the same transverse decay to bound the length of a whole interval.
 - The entanglement-breaking interval proof stops when the remaining algebra is classical. It can charge loss of quantum information even when a classical record remains.
 - A free residual followed by depolarization inherits complete-information extinction and the stronger depolarizing gate laws.
 

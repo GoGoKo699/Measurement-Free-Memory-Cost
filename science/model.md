@@ -242,59 +242,14 @@ All constructions permit ideal global processing. A local hardware design with f
 
 ### Delayed-basis BB84 scores as an operational premise
 
-The [guessing-to-processing transfer](guessing_processing.md) applies the same ledger to a device that receives only $`k`$ BB84 challenge qubits. The secret string $`X`$ is never supplied; only its independent basis string is revealed after charged storage ends. For unconditional exact-string score $`p`$ and $`k\ge8`$, one full-output envelope with terminal rank $`2n`$ satisfies, at every primitive cut,
+An external test can reveal the bases of $`k`$ BB84 challenge qubits after storage and ask for the entire secret string. The [guessing theorem](guessing_processing.md) converts unconditional success into a lower bound on the rank that must survive every cut. The same physical accounting applies, with a common full-output envelope before the basis-dependent readout. The device receives only the challenge qubits during storage.
 
-```math
-R_t\ge a_k(p)=2k\left[\frac{p-2^{-k}}{1-2^{-k}}\right]_+.
-```
-
-Whenever $`a_k(p)\gt0`$, substitute this floor for $`a`$ in the gate and every-contiguous-interval bounds; the transfer also gives a positive all-size floor for $`1\le k\le7`$. The proof factors each sampled CPTP tail through a finite quantum-plus-classical Pauli algebra before any basis-dependent readout. All persistent controller records remain noisy and counted, and mathematical noise flags are not physically supplied. Established branchwise recovery reductions, with spectral normalization retained, reproduce both displayed floor formulas for every challenge size. The score-to-gate result relies on the device-model premises. The [score extensions](guessing_processing.md#7-extensions-of-the-score-premise) give the separate conditional-erasure and classical-verifier conditions.
-
-### Exponential moments retain the noise law
-
-The [moment-processing theorem](moment_processing.md) strengthens this ledger without changing the device model. For $`z\gt 1`$, define $`X_z=\log_z\mathbb E[z^r]`$. A product-noise layer gives $`X_z'\le\alpha_zX_z`$, with
-
-```math
-\alpha_z=\frac{\ln(1-q+qz^2)}{2\ln z}.
-```
-
-Each T/T-dagger gate adds at most one, and free Clifford operations and input-independent resets do not increase this potential. Direct quantum-plus-classical score bounds supply a floor for $`1\lt z\le2^{1/7}`$; a fixed recovery of the averaged full channel supplies a complementary floor (using $`F_0=1-\epsilon`$ for the Bell-fidelity premise) for $`1\lt z\le2`$. Once a positive floor $`a_z`$ is proved at every cut, replace the scalar ledger's $`a,q`$ by $`a_z,\alpha_z`$. The initial full-output potential is $`2n`$. An interval entry bound must control $`X_z`$ itself, rather than only mean rank.
-
-For fixed positive guessing score and fixed $`q`$, along $`n\ge k`$, $`k,D\to\infty`$ and $`\ln(n/k)=o(D)`$, the discrete ledger implies
-
-```math
-m_T\ge(2-o(1))\,kD\,\frac{1-q}{q}.
-```
-
-This improves the fixed-score coefficient obtained from the convenient mean-rank floor; the weak-noise order remains $`k\gamma D`$. Finite examples and exact certificates are in the moment chapter. The conclusion is necessary and conditional on the same noise, controller and gate assumptions, with no physical-achievability claim.
-
-The [quantitative decay corollary](guessing_decay.md) inverts this necessary ledger while retaining the finite initial-width reserve. Under the same growing-family conditions, a budget rate $`\limsup m_T/(kD)\le\rho`$ forces $`\liminf(-\ln p)/k\ge E_q(\rho)`$. The full generating-function version strengthens $`E_q`$ to $`\mathcal E_q`$ by propagating all moment arguments. It has $`\mathcal E_q(0)=\ln2`$ and is positive exactly when $`\rho\lt2(1-q)/q`$. This is a guarantee of exponential score decay below a necessary rate; it is not an achievable processing capacity.
-
-For the stronger exponent, write
-
-```math
-\phi_j(\lambda)=\frac12\ln[1+q^j(e^{2\lambda}-1)],
-\quad S_q(\lambda)=\sum_{j=1}^{\infty}\phi_j(\lambda),
-\quad A(\lambda)=\min\left\{2\lambda,\frac{\ln2+5\lambda}{6},\ln2\right\}.
-```
-
-Then the same limiting hypotheses give
-
-```math
-\liminf\frac{-\ln p}{k}\ge\mathcal E_q(\rho),
-\qquad\mathcal E_q(\rho)=
-\max_{0\le\lambda\le\ln2}[A(\lambda)-\rho S_q(\lambda)]_+.
-```
-
-The [full proof and finite-width version](guessing_decay.md) retain the initial width and count every prescribed gate slot. The improvement comes from the noise-profile composition, without improving the branchwise guessing theorem.
+The [moment bound](moment_processing.md) follows $`\log_z\mathbb E[z^r]`$ for $`z>1`$ to retain information about the distribution of surviving rank $`r`$. The [score-decay theorem](guessing_decay.md) uses this information to bound the achievable score at a given processing budget. The [optional learning route](../learning/README.md#optional-application) connects these results to memory certification.
 
 ## 5. Reading and verification routes
 
 For the noise-dependent comparison, continue to [relaxation and dephasing](thermal_model.md), the [native cold archive](cold_archive.md), [finite inner codes](thermal_inner_codes.md), and [thermal converses](thermal_converses.md). The [17-qubit native example](thermal_examples.md) connects that route to exact finite certificates.
 
-
 Read [Binary Pauli envelopes](pauli_envelopes.md) for the forgetting proof, then [Control cost](control_cost.md) for the fidelity bottleneck and gate budgets and [Reliability processing](reliability_processing.md) for the absorbing-extinction argument and all-payload fixed-noise matching law. The constructive chapters [Clifford quantum lifetime](clifford_lifetime.md), [five-qubit coherent recovery](coherent_recovery.md), and [Tanner memory](tanner_memory.md) establish the different ways to pay for storage. [Interpretation](interpretation.md) states the matching-order regime and the remaining questions about coefficients, finite constants and physical implementation.
 
 [Related work](../references/RELATED_WORK.md) identifies inherited ingredients, the closest published theorem, and the distinctions from measurement-based or externally decoded models. [Verification](../verification/README.md) describes the finite checks and their scope. Finite computations test the explicit algebra and circuits; universal claims rely on the proofs.
-
-

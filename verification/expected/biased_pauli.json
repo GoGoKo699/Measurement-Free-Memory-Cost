@@ -18,5 +18,14 @@
       5120,
       1024
     ]
+  },
+  "code_change": {
+    "data_block_lengths": [
+      5,
+      7
+    ],
+    "two_wait_histories_with_record_noise": 2816,
+    "failures_without_first_record": 2640,
+    "deferred_correction_failures": 0
   }
 }
