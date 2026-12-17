@@ -1,6 +1,6 @@
 # Measurement-Free Memory Cost
 
-**How much work must a quantum memory do between noisy waits to preserve an unknown qubit?** A device can correct errors as they occur, or keep a history of error syndromes for the final decoder. The data, the syndrome records and the controller all occupy the same noisy hardware.
+**When can a quantum memory postpone error correction until readout? How much work must it do when it cannot?** A memory can correct errors between noisy waits or keep a history of error syndromes for the final decoder. The data, the records and the controller all occupy the same noisy hardware.
 
 Width counts every live qubit. Every site is exposed in each wait. The main comparisons use independent noise across sites and waits. In the gaps, global Clifford gates and fixed-state preparations independent of the input are free. Every prescribed T or T-dagger gate in those gaps counts. Initial encoding and final recovery may be arbitrary. The error guarantee includes inputs entangled with a reference. [Storage model](science/model.md)
 
@@ -29,13 +29,22 @@ At exactly $`a=1/4`$, the minimum zero-T width is $`\Theta(D^2)`$. The constant 
 
 ### What can a loss report buy?
 
-Suppose each site independently loses its state with probability 40% per wait and immediately returns to zero. A detector with 95% sensitivity and 1% false positives permits arbitrarily accurate storage with zero internal T gates at polynomial width. With equally frequent losses but uninformative reports, one wait forces at least 25% half-diamond error for one qubit at every width and gate count. The example charges every report wire and stores the history on noisy carriers. [Detector model and proof](science/flagged_loss.md)
+Each site independently loses its state with probability 40% per wait and immediately returns to zero. Each detector raises an alarm with probability 50% per site per wait. Keep the alarm rate fixed and vary the fraction $`s`$ of actual losses detected, with $`1/2\le s\le1`$. Every report wire counts, and stored reports face the same noise as the data.
+
+**Arbitrarily accurate storage is possible exactly when $`s>3/4`$.** At or below this threshold a single wait forces at least 25% half-diamond error for one qubit at any width. Above it, active recovery works at logarithmic width for fixed accuracy. At 99% sensitivity even zero internal T gates suffice at polynomial width. The exact zero-T threshold remains open. [Detector model](science/flagged_loss.md) · [Two exact thresholds](science/flagged_loss.md#6-exact-thresholds-for-imperfect-reports)
 
 ## Research focus
 
-**Can a jointly encoded qubit beat the rail gate count under pure amplitude damping?** Fix the loss probability at $`1/8`$ per site per wait, half-diamond error at most $`0.1`$, and a width ceiling of $`C\log_2 D`$ for a sufficiently large fixed $`C`$. Every encoding needs $`\Omega(D/\log D)`$ total internal T gates. A circuit with one excitation per rail group achieves $`O(D\log D)`$, and this order is optimal within that architecture. [Unrestricted interval bound](science/pure_damping_converses.md#lifetime-and-gate-consequences) · [Rail gate bounds](science/pure_damping_converses.md#5-optimal-gate-order-at-logarithmic-rail-width)
+**Can a jointly encoded qubit beat the rail gate count under pure amplitude damping?** Remove the reports and fix the survival probability of an excitation at $`b=7/8`$. Change only the factor $`a`$ by which a wait attenuates the off-diagonal entries of a qubit. Store one qubit with half-diamond error at most $`0.1`$. The entries give optimal total internal T counts for large $`D`$ and sufficiently large fixed $`C`$.
 
-A circuit that hands off one bare data qubit and sends a classical syndrome to a separate processor after each prescribed one-wait stage also needs $`\Omega(D\log D)`$ gates. Whether keeping the payload jointly encoded across waits can achieve $`o(D\log D)`$ remains open. Any such circuit must contain increasingly long intervals that admit highly accurate transmission with few internal T gates and separately chosen encoders and decoders. [Processor bound](science/syndrome_processor.md) · [Necessary block test](science/block_extraction.md) · [Research agenda](science/interpretation.md#the-unrestricted-pure-damping-comparison)
+| Channel | Width ceiling $`C\log_2 D`$ | Width ceiling $`D^2`$ |
+|---|---|---|
+| Ground-state replacement, $`a=b`$ | $`\Theta(D\log D)`$ | Zero |
+| Pure amplitude damping, $`a=\sqrt b`$ | $`\Omega(D/\log D)`$ lower bound, $`O(D\log D)`$ upper bound | Zero |
+
+Both channels can protect a long syndrome history. The difference at small width is in what we can prove. Replacement occurs with a fixed probability independent of the input. Under pure damping, loss depends on the state. The [matched comparison](science/interpretation.md#the-unrestricted-pure-damping-comparison) explains why the stronger replacement bound stops here.
+
+The [rail architecture](science/pure_damping_converses.md#5-optimal-gate-order-at-logarithmic-rail-width) achieves the optimal $`\Theta(D\log D)`$ gate count within its class. The same lower bound holds for [a separate syndrome processor](science/syndrome_processor.md) if a linear number of stages each hand off a bare qubit and a classical syndrome. Whether a general encoding can use $`o(D\log D)`$ gates remains open. [Unrestricted interval bound](science/thermal_converses.md#24-quadratic-interval-bound) · [Necessary block test](science/block_extraction.md)
 
 ## One qubit for one million waits
 

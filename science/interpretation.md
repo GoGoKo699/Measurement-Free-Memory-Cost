@@ -180,21 +180,29 @@ Depolarization and cold damping have different costs even when the device and it
 
 The [biased Pauli comparison](biased_pauli.md#4-the-transition-at-quadratic-width) holds the total error probability fixed while varying the risk to a classical record. At a quadratic width ceiling even an intermediate order $`\Theta(D\ln\ln D)`$ occurs. The circuit corrects actively at first, then protects the whole remaining register in an archive until readout. The [information bound](pauli_information.md) applies even if a circuit never writes an explicit history.
 
-In the [detector comparison](flagged_loss.md#5-two-detectors-at-the-same-loss-rate), the same physical resets can allow reliable storage or forbid it, depending on the information reaching the controller. A physical report must be counted. A hypothetical noise flag introduced to prove a converse cannot serve as such a report. The restored-carrier channel has equal population and coherence retentions, so its gate bound leaves the pure-damping problem below open.
+A loss report gives the device information the proof alone cannot supply. At 40% restored loss, hold the probability of an alarm at one half and let $`s\ge1/2`$ be the detector sensitivity. As $`s`$ rises through $`3/4`$, the alarm frequency stays fixed but the conditional state seen by the receiver changes. [The two-receiver construction and the coherent information test](flagged_loss.md#6-exact-thresholds-for-imperfect-reports) meet exactly at that boundary. Dropping the report leaves a ground-state replacement channel. Comparing it with pure damping isolates a different question about the cost of processing.
 
 ### The unrestricted pure-damping comparison
 
-Fix one unknown qubit, loss probability $`p=1/8`$ per site per wait, and half-diamond error at most $`0.1`$. Let $`T_C(D)`$ be the minimum total internal T/T-dagger count over all allowed circuits of peak width at most $`\lceil C\log_2 D\rceil`$, for a sufficiently large fixed $`C`$. The width includes every noisy record and scratch qubit. The circuit can change the encoding between waits. For large $`D`$ the current comparison is
+Fix one unknown qubit, half-diamond error at most $`0.1`$ and no reports. A wait multiplies the excited population by $`b=7/8`$ and each off-diagonal entry by $`a`$. Ground-state replacement has $`a=b`$. Pure amplitude damping retains more coherence, with $`a=\sqrt b`$. The [thermal channel model](thermal_model.md#1-channel-and-resource-conventions) has $`\tau=0`$ in both cases.
+
+**With room for an archive.** Both channels satisfy $`a^4\ge(7/8)^4>7/64=b(1-b)`$. The [repetition inner code](thermal_inner_codes.md#4-repetition-inner-codes-and-their-exact-boundary) and [coded history words](thermal_inner_codes.md#36-protecting-each-history-word-with-a-binary-code) give zero internal T count with $`O(D\log^2 D)`$ live qubits, within the $`D^2`$ budget for large $`D`$.
+
+**At logarithmic width.** Impose a ceiling of $`\lceil C\log_2 D\rceil`$ including every record and scratch qubit, with $`C`$ sufficiently large and fixed. Both channels satisfy $`a^2+b>1`$, so [active recovery](thermal_model.md#5-cold-feasibility-at-arbitrary-internal-gate-count) gives $`O(D\log D)`$ gates. For replacement, [T11](thermal_converses.md#5-dephasing-or-sufficiently-strong-transverse-decay) gives the matching lower bound. Its proof samples input-independent reset events. A pure damping channel [admits no positive replacement component](thermal_model.md#2-why-a-different-converse-is-necessary).
+
+The direction of simulation matters. After pure damping, apply Z with probability $`(1-\sqrt b)/2`$. This extra dephasing changes $`\sqrt b`$ to $`b`$ and preserves populations. A controlled-Z with a fresh diagonal control realizes this map in the gap. Reset and reuse one counted auxiliary qubit across sites, and absorb the last dephasing into the decoder. This transfers a replacement circuit to pure damping. It does not transfer the replacement lower bound.
+
+For pure damping let $`T_C(D)`$ be the minimum gate count over all encodings at this width. The [thermal interval bound](thermal_converses.md#24-quadratic-interval-bound) on disjoint blocks of order the square of the width and the [explicit per-gap rail circuit](linear_rail_processing.md) give
 
 ```math
-c_1\,D/\log D\ \le\ T_C(D)\ \le\ c_2\,D\log D.
+c_1 D/\log D\le T_C(D)\le c_2 D\log D
 ```
 
-Here $`c_1,c_2>0`$ are independent of $`D`$ for the chosen width constant. The lower bound holds without any assumption on the intermediate encoding. It follows by applying the pure-damping interval bound to disjoint blocks of order the square of the width. The upper bound comes from an explicit rail architecture with a worst-gap budget. When the payload is distributed across groups with exactly one excitation each and the remaining information is classical, the stronger rail converse matches that upper order. [General and rail converses](pure_damping_converses.md) · [Per-gap construction](linear_rail_processing.md)
+for positive constants independent of $`D`$. The [rail converse](pure_damping_converses.md#5-optimal-gate-order-at-logarithmic-rail-width) matches the upper order when each quantum group has one excitation and the remaining information is classical.
 
 **Does some fixed width constant allow a circuit with $`o(D\log D)`$ total internal T gates?** Such a circuit would demonstrate an advantage over the rail order. A matching unrestricted lower bound would establish optimality of that order. An intermediate general lower bound, for example $`\Omega(D)`$, would narrow the gap.
 
-A second class also requires the rail gate order. Suppose each wait belongs to its own prescribed stage, which hands one bare data qubit to the next stage and a classical syndrome to a separate processor. The processor can keep quantum records and supply classical feedback to the exposed qubit. At logarithmic width these circuits need $`\Omega(D\log D)`$ internal T gates. The open case permits the payload to remain jointly encoded across successive waits. [Syndrome-processor theorem](syndrome_processor.md)
+A second class also requires the rail order. Suppose $`h`$ prescribed stages each hand a bare data qubit to the next stage and a classical syndrome to a separate processor. The processor may keep quantum records and supply classical feedback to the bare qubit. The [processor bound](syndrome_processor.md) implies $`\Omega(D\log D)`$ internal T gates whenever $`h=\Theta(D)`$, even if some stages span multiple waits. The open case permits the payload to remain jointly encoded across successive waits.
 
 Even a changing encoding must pass a local test. Any family beating the rail order has a growing block length $`h`$ for which at least half the disjoint full blocks use $`o(\log D)`$ interior T gates and admit half-diamond error $`O(h/D)`$ with separately optimized endpoints. [Block-extraction lemma](block_extraction.md)
 

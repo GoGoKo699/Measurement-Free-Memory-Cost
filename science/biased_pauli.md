@@ -132,7 +132,7 @@ Omit empty words. Each history fails with probability at most $`\epsilon_j/2`$. 
 n\le C\lambda^{1-D} S\left[k+\ln(2/\epsilon)+H(\pi)\right].
 ```
 
-Here $`H(\pi)=\ln S+\mathbb E_\pi[j-1]\ln(1/\lambda)`$ in nats. For $`\lambda\lt1`$ the mean is at most the mean of the untruncated geometric distribution $`\lambda/(1-\lambda)`$, so the second term is at most one. At $`\lambda=1`$ the distribution is uniform. This proves the upper bound in (P2) for every bias. Since $`S\le D`$ and $`-\ln\lambda=O(v)`$, it also proves (P1). The [finite checks](../verification/verify_biased_pauli.py) include all binary five-symbol generators for two-bit messages, with ties and singular generators included.
+Here $`H(\pi)=\ln S+\mathbb E_\pi[j-1]\ln(1/\lambda)`$ in nats. For $`\lambda\lt1`$ the mean is at most the mean of the untruncated geometric distribution $`\lambda/(1-\lambda)`$, so the second term is at most one. At $`\lambda=1`$ the distribution is uniform. This proves the upper bound in (P2) for every bias. Since $`S\le D`$ and $`-\ln\lambda=O(v)`$, it also proves (P1). The [finite checks](../verification/verify_biased_pauli.py) cover all binary five-symbol generators for two-bit messages, including ties and singular generators. A second check passes an uncorrected logical Pauli from a five-qubit code to the seven-qubit Steane code and recovers both corrections from a noisy first record and a fresh final syndrome.
 
 ### Trading width for processing
 
@@ -176,17 +176,9 @@ Keep the same fixed payload and accuracy. Let $`4vD=\ln D+\tau`$ with $`|\tau|=o
 - For bounded $`\tau`$ the optimum is at most $`O(D)`$.
 - If $`\tau\ge C_0`$, the optimum is $`\Theta(D\tau)`$.
 
-For the lower bound in the last regime take $`s=\lfloor\tau/(8v)\rfloor`$. Then $`s\ln s=\Omega(D\tau)`$, while the width term in (P3) is at most $`2D^2 e^{-4v(D-s)}\le2D e^{-\tau/2}`$. Increase $`C_0`$ to absorb that term.
+To see all three cases, $`S\sim D/\ln D`$ and $`W_S\sim\ln D`$ give $`A=(1+o(1))D^2 e^\tau`$. For $`\tau\le-C_0`$ the archive fits by (P2). For $`\tau\ge C_0`$, apply the [width–processing tradeoff](#trading-width-for-processing) with $`n=D^2`$. Then $`b=\tau+o(1)`$, $`t\sim\ln D/D`$, $`z\sim D\tau/\ln D`$ and $`W_z\sim\ln D`$. This gives $`\Theta(D\tau)`$.
 
-For the upper bound use active recovery during the first $`B`$ waits, then start a fresh zero-T archive, with
-
-```math
-B=\left\lceil\frac{[\tau+C_0]_+}{4v}\right\rceil=o(D).
-```
-
-Give each part error budget $`\epsilon/2`$. If $`B\gt0`$, run the active Tanner circuit on $`O(\ln D)`$ wires for the first $`B`$ waits. At the handoff, retain its entire noisy register just before its final decoder. Use that register, including the residual error, as the input to the zero-T construction. The new encoder is a Clifford on this register and fresh slots. Run both final decoders at the actual endpoint, first the archive decoder and then the Tanner decoder. This order requires no free decoder in the gap. The archive guarantee holds for an arbitrary joint state with a reference, so channel contraction adds at most $`\epsilon/2`$ to the active circuit's error.
-
-The suffix now has payload $`O(\ln D)`$. Its width is at most $`C D^2\exp(\tau-4vB)`$ by Section 3, with $`C`$ independent of $`\tau`$. Indeed the geometric sum for $`D-B`$ waits is at most $`(1-\lambda)^{-1}=O(D/\ln D)`$ and $`Dv^2=o(1)`$. Choosing $`C_0`$ sufficiently large fits the ceiling, including the register at handoff. The active portion uses $`O(B\ln D)`$ charged gates. When $`B=0`$ omit it. This proves the three claims.
+For bounded $`\tau`$, use the same construction within the smaller budget $`n'=\min\{D^2,\lfloor A e^{-b_0}\rfloor\}`$. This is still $`\Theta(D^2)`$, and $`b_0\le\ln(A/n')=O(1)`$. Thus $`z=O(D/\ln D)`$ and the upper bound is $`O(D)`$. Whenever an active prefix is used, Section 3's handoff protects its full register until the final decoder.
 
 ## 5. Correlated Pauli faults
 

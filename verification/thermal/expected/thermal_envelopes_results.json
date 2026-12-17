@@ -1,4 +1,5 @@
 {
   "exact_subspace_mask_pairs": 22878,
-  "exact_record_tests": 33
+  "exact_record_tests": 33,
+  "thermal_probe_strings": 1024
 }

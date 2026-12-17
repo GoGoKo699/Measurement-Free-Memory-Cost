@@ -4,6 +4,11 @@
     "noise_histories": 4096,
     "distinct_transcripts": 256
   },
+  "likelihood_ratios": {
+    "changed_waits": 15,
+    "conditional_means": 7756,
+    "orthogonal_pairs": 15
+  },
   "exact_rank_contractions": 335,
   "binary_information_inequalities": 3060,
   "reverse_hypercontractive_set_pairs": 702,

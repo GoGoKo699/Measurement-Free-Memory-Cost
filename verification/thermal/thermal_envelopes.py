@@ -1,8 +1,31 @@
-"""Exact finite subspace checks for thermal entanglement-breaking intervals."""
+"""Exact finite checks for thermal dephasing probes and reset masks."""
 import json
 from fractions import Fraction as F
-from itertools import combinations
-from math import comb
+from itertools import product
+from math import prod
+
+
+def check_probe_disk():
+    """Test the T7 contraction at |z| = 1/a, including b < a < sqrt(b)."""
+    tests = 0
+    for a, b in ((F(7, 8), F(7, 8)), (F(9, 10), F(7, 8)),
+                 (F(7, 8), F(49, 64)), (F(3, 4), F(1))):
+        assert 0 < a*a <= b <= 1
+        for tau in (F(0), F(1, 4), F(1, 2), F(1)):
+            # Reconstruct the I and Z coefficients from the two basis inputs.
+            z0, z1 = [1 - 2*(b*x + (1-b)*tau) for x in (0, 1)]
+            images = {"I": (1,), "X": (a,), "Y": (a,),
+                      "Z": ((z0+z1)/2, (z0-z1)/2)}
+            for word in product("IXYZ", repeat=3):
+                coefficients = product(*(images[q] for q in word))
+                mass = sum(abs(prod(row)) for row in coefficients)
+                # A single probe acts on the entire string, even for XXX.
+                radius = 1/a if any(q in "XY" for q in word) else 1
+                assert radius*mass <= 1
+                if word == ("X", "I", "I"):
+                    assert radius*mass == 1
+                tests += 1
+    return tests
 
 
 def rank_basis(b, width):
@@ -73,4 +96,5 @@ for r in range(1, 12):
         assert raw == ((1+q)**r-1)/(2**r-1)
         assert raw <= ((1+q)/2)**r
         record_cases += 1
-print(json.dumps(dict(exact_subspace_mask_pairs=total_cuts, exact_record_tests=record_cases),indent=2))
+print(json.dumps(dict(exact_subspace_mask_pairs=total_cuts, exact_record_tests=record_cases,
+                      thermal_probe_strings=check_probe_disk()), indent=2))

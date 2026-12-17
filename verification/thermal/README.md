@@ -21,7 +21,7 @@ Run without Python -O, because the certificates use assertions. Generated result
 |---|---|
 | [syndrome_archives.py](syndrome_archives.py) | Native receiver and bath probes, occupation filters, the flagged instruments in the [processor bound](../../science/syndrome_processor.md), and native reset Kraus maps for all one- and two-site erasures on a five-qubit code |
 | [channel_algebra.py](channel_algebra.py) | Kraus-frame lower bounds, thermal factorizations, cold record averages, and a small averaged-channel archive |
-| [thermal_envelopes.py](thermal_envelopes.py) | Exact subspace/mask checks for thermal rank loss and entanglement-breaking hazards |
+| [thermal_envelopes.py](thermal_envelopes.py) | Exact thermal rank loss and entanglement-breaking hazards, plus 1,024 three-site checks of the [dephasing probe](../../science/thermal_converses.md#24-quadratic-interval-bound) at the disk boundary |
 | [stationary_record.py](stationary_record.py) | Exact extinction product, finite-field graph codes, normalized refresh, physical-thinning enumeration, and the r=8 example |
 | [stabilizer_compiler.py](stabilizer_compiler.py) | Executed conditional-expectation compiler and the exact ten-qubit code certificate |
 | [repetition_extension.py](repetition_extension.py) | Conditional logical-error distributions and rational sign certificates |
@@ -37,7 +37,7 @@ Run without Python -O, because the certificates use assertions. Generated result
 
 The [dual-rail certificate](expected/compact_dual_rail_results.json) checks a second implementation at the same loss rate, horizon and accuracy target. See the [circuit and resource comparison](../../science/compact_dual_rail.md) for the 73-excitation schedule.
 
-The [rail benchmark certificate](expected/rail_benchmark_results.json) verifies one million waits at loss probability 1/8, including the compact circuit's error below 0.090901246 and its budget of 40,664 T gates per gap. The [mask certificate](expected/rail_masks_results.json) identifies 1,168 masks where a global solve succeeds using partial records after ordinary decoding fails. The [nearly linear decoder](../../science/rail_processing.md) gives the associated asymptotic construction.
+The [rail benchmark certificate](expected/rail_benchmark_results.json) verifies one million waits at loss probability 1/8, including the compact circuit's error below 0.090901246 and its budget of 40,664 T gates per gap. The [mask certificate](expected/rail_masks_results.json) identifies 1,168 masks where a global solve succeeds using partial records after ordinary decoding fails. The [arbitrary-rank completion circuit](../../science/rail_processing.md#3-decoding-in-a-fixed-measurement-free-circuit) supplies the solver for rare masks.
 
 For the [linear per-gap theorem](../../science/linear_rail_processing.md), the [CSS flag certificate](expected/linear_rail_flags_results.json) checks both Pauli sectors and the [serial memory certificate](expected/linear_rail_ram_results.json) checks the erasure and read/write primitives. The worst-gap complexity and long-run reliability follow from the proofs.
 

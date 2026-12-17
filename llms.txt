@@ -2,8 +2,8 @@
 
 This repository studies the internal non-Clifford processing needed to preserve
 unknown quantum information under depolarization, thermal relaxation/dephasing,
-biased Pauli errors and restored loss with imperfect reports. The channel is part of each theorem's hypotheses. The complete
-scientific account is organized by topic under science/.
+biased Pauli errors and restored loss with imperfect reports. Each theorem
+specifies its channel. The full proofs are organized by topic under science/.
 
 Canonical entrypoints:
 - README.md: question, principal bounds, reading routes, reproduction, scope,
@@ -17,24 +17,25 @@ Canonical entrypoints:
   one sign bit per T slot, reverse hypercontractivity and binary information
   contraction. These variables are mathematical and unavailable to the device.
 - science/flagged_loss.md: noisy detector ports, native reset Kraus branches,
-  conditional hashing, coded history words, the charged coherent information
-  test and the two-output converse at 40% loss.
+  conditional hashing and coded history words. Section 6 proves two exact
+  feasibility thresholds using coherent information and a symmetric extension.
 - science/thermal_model.md: relaxation/dephasing/equilibrium conventions, fixed-schedule
   constructive transfer, uniform minimum width, exact cold arbitrary-gate feasibility,
   and explicit native five-qubit recovery.
 - science/cold_archive.md: deterministic native-noise deferred-frame theorem,
   stationary two-block records, full width/scheduling, and stabilizer synthesis.
 - science/thermal_inner_codes.md: finite stabilizer inner-code conditional entropy,
-  noisy side-information archive, repetition-family region a^4>b(1-b), and exact Steane rate refinement.
-- science/thermal_converses.md: transverse Pauli coefficient budget including pure
-  damping, nonpure-equilibrium norm bound, EB interval transfer, pure dephasing,
-  and explicitly restricted stronger warm-channel transfer regimes.
+  zero-T word archive of width O(D[k+ln(D/epsilon)] ln(2D)), repetition-family
+  region a^4>b(1-b), and exact Steane rate refinement.
+- science/thermal_converses.md: quadratic interval bound T7 and gate bound T8,
+  suffix-sensitive estimates, nonpure-equilibrium norm bound, reset-mask
+  interval bound T11, pure dephasing, and warm-channel transfer regimes.
 - science/pure_damping_converses.md: width and payload converses, one-excitation groups,
   repeated losses, coherent occupation cutoffs, and mean excitation under pure damping.
 - science/block_extraction.md: local reliability with independently optimized endpoints.
-- science/syndrome_processor.md: at loss 1/8, a prescribed one-qubit stage per wait
-  with a classical syndrome handoff to a separate processor needs Omega(D log D)
-  internal T gates at logarithmic width. Persistent joint encodings remain open.
+- science/syndrome_processor.md: at loss 1/8, Theta(D) prescribed stages handing
+  off one bare qubit and a classical syndrome to a separate processor require
+  Omega(D log D) gates at logarithmic width. Stages may span several waits.
 - science/rail_excitations.md: sharp fixed-excitation law, binomial converse and linear width.
 - science/linear_rail_processing.md: additive-constant sharp excitation count, O(r) live
   qubits and a fixed schedule of O(r) T or T-dagger gates in every internal gap.
@@ -125,7 +126,11 @@ Preserve these distinctions:
   4vD=ln D+ln ln D gives Theta(D ln ln D) gates.
 - Restored loss has a=b=1-p after reports are discarded. Here p denotes loss
   probability. It differs from pure damping. H<1 suffices for zero T, while
-  G>0 suffices for active processing. The generic detector boundary stays open.
+  G>0 suffices for active processing and is necessary for arbitrary accuracy
+  on two families. With p=2/5, balanced reports and sensitivity s>=1/2,
+  feasibility requires and admits exactly s>3/4. With s=3/4 and false-positive
+  probability 1/3 it requires and admits exactly p<2/5. The exact zero-T
+  boundary and the full detector classification remain open.
 - gamma is the complete-depolarization mixing probability. Total nonidentity
   Pauli-error probability is 3*gamma/4; a record bit flips with probability gamma/2.
 - D counts full noise rounds. Ideal processing between them can have arbitrary
@@ -151,6 +156,10 @@ Preserve these distinctions:
   results. The repeated-memory realization stores every flag and syndrome on
   noisy wires. a^4>b(1-b) is a sufficient memory region and exact only for the
   specified repetition family; the general cold arbitrary-gate boundary is a^2+b>1.
+- At fixed 0<a<1 and b+abs(c)<=1, unreported product thermal noise gives
+  zero-T lifetime O(n^2) at fixed positive Bell advantage. At b=7/8 and
+  tau=0, both a=b and a=sqrt(b) allow zero T at quadratic width. Only a=b
+  satisfies the hypothesis of the reset-mask proof in this pair.
 - At fixed pure damping and logarithmic width, the unrestricted interval lower
   bound is Omega(D/log D). The rail circuit supplies O(D log D) total T, and
   there is a matching lower bound within the one-excitation-per-group model.
@@ -197,8 +206,15 @@ Preserve these distinctions:
   remain absorbing in every chosen envelope update.
 - Finite checks establish their tested identities, not unrestricted asymptotic
   truth or external peer review.
-
-
-
-
-Finite refinements: paired physical pivots give extinction hazard gamma^(r-s), with 2s the restricted symplectic rank. Keep the exact survival product and separate Bell/BB84 coherent-block floors, then retain exit rank in the T ledger. Zero-T negative moments give half-diamond forgetting at most 1-(1-q^D)^M. At fixed positive noise in the constructive range and error ceiling below 1/2, n_min=Theta_gamma(k+ln(D/epsilon)); the processing match is within a sufficiently large fixed factor of minimum width. The uniform minimum width is Theta(k+ln(D/epsilon)/ln(1/gamma)); at long-batch width let x=gamma D and L=ln((1+x)/epsilon). The gate order there is Theta(x(k+L)) for sufficiently large x. The optimal gate count near the uniform minimum width remains open.
+- In the depolarizing proof, paired physical pivots give extinction hazard
+  gamma^(r-s), with 2s the restricted symplectic rank. Keep the exact survival
+  product and separate Bell/BB84 coherent-block floors, then retain exit rank
+  in the gate count. Zero-T negative moments bound half-diamond forgetting by
+  1-(1-q^D)^M.
+- At fixed positive depolarizing noise in the constructive range and error
+  ceiling below 1/2, n_min=Theta_gamma(k+ln(D/epsilon)). The gate bounds
+  match within a sufficiently large fixed factor of minimum width.
+  For decreasing gamma the uniform minimum width is
+  Theta(k+ln(D/epsilon)/ln(1/gamma)). Put x=gamma D and L=ln((1+x)/epsilon).
+  The gate order at long-batch width is Theta(x(k+L)) for sufficiently large x.
+  The optimum near the smaller uniform minimum width remains open in general.
