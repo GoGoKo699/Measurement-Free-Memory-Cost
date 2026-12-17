@@ -21,11 +21,11 @@ Keep the same payload, error target and $`D^2`$ width budget. Hold the total non
 
 | Probability of flipping a record per wait | Optimal total internal T count for large $`D`$ |
 |---|---:|
-| $`v=a\ln D/D`$, fixed $`0\le a\lt1/4`$ | Zero |
+| $`v=a\ln D/D`$, fixed $`0\le a\le1/4`$ | Zero |
 | $`v=(\ln D+\ln\ln D)/(4D)`$ | $`\Theta(D\ln\ln D)`$ |
 | $`v=a\ln D/D`$, fixed $`a\gt1/4`$ | $`\Theta(D\ln D)`$ |
 
-At exactly $`a=1/4`$, the minimum zero-T width is $`\Theta(D^2)`$. The constant needed to fit the exact ceiling remains open. [Width and gate tradeoff](science/biased_pauli.md#trading-width-for-processing) · [Quadratic-width transition](science/biased_pauli.md#4-the-transition-at-quadratic-width) · [Information bound](science/pauli_information.md)
+At $`a=1/4`$, the memory writes several syndromes into [one shared noisy word](science/biased_pauli.md#fitting-the-exact-quadratic-ceiling). Its error tends to zero and its width stays below $`0.975726D^2`$ for all sufficiently large $`D`$. The optimal leading coefficient remains unknown. [Width and gate tradeoff](science/biased_pauli.md#trading-width-for-processing) · [Quadratic-width transition](science/biased_pauli.md#4-the-transition-at-quadratic-width) · [Information bound](science/pauli_information.md)
 
 ### What can a loss report buy?
 

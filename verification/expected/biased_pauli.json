@@ -27,5 +27,14 @@
     "two_wait_histories_with_record_noise": 2816,
     "failures_without_first_record": 2640,
     "deferred_correction_failures": 0
+  },
+  "critical_constants": {
+    "css_length": 63,
+    "minimum_coset_weight": 31,
+    "width_coefficient_below": "0.975726"
+  },
+  "shared_archive": {
+    "noisy_histories": 2097152,
+    "ordered_candidate_pairs": 12
   }
 }
