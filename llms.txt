@@ -1,8 +1,8 @@
 # Measurement-Free Memory Cost
 
 This repository studies the internal non-Clifford processing needed to preserve
-unknown quantum information through independent depolarizing or thermal
-relaxation/dephasing noise. The channel is part of each theorem's hypotheses. The complete
+unknown quantum information under depolarization, thermal relaxation/dephasing,
+biased Pauli errors and restored loss with imperfect reports. The channel is part of each theorem's hypotheses. The complete
 scientific account is organized by topic under science/.
 
 Canonical entrypoints:
@@ -10,6 +10,15 @@ Canonical entrypoints:
   purpose and contact.
 - science/model.md: authoritative operational model, noise convention, endpoints,
   Bell-fidelity and half-diamond conventions, exact claims and reading route.
+- science/biased_pauli.md: P1 all-bias width bounds, P2 matching zero-T width
+  when 2v(1-v)<=p(1-p), variable code sizes, width versus processing, and
+  the D^2 transition. Section 5 gives a separate correlated minimax result.
+- science/pauli_information.md: P3 interval bound via the final Pauli and
+  one sign bit per T slot, reverse hypercontractivity and binary information
+  contraction. These variables are mathematical and unavailable to the device.
+- science/flagged_loss.md: noisy detector ports, native reset Kraus branches,
+  conditional hashing, coded history words, the charged coherent information
+  test and the two-output converse at 40% loss.
 - science/thermal_model.md: relaxation/dephasing/equilibrium conventions, fixed-schedule
   constructive transfer, uniform minimum width, exact cold arbitrary-gate feasibility,
   and explicit native five-qubit recovery.
@@ -109,6 +118,14 @@ Reader routes:
 - For reproduction, follow verification/README.md and inspect the actual output.
 
 Preserve these distinctions:
+- In the biased Pauli results, p is the total nonidentity probability and
+  v=p-max(q_X,q_Y,q_Z). For fixed positive weak p, fixed payload and accuracy,
+  and n<=D^2, v=a ln(D)/D gives zero T below a=1/4 and Theta(D ln D) above.
+  At equality, the zero-T width order D^2 leaves its constant open. The choice
+  4vD=ln D+ln ln D gives Theta(D ln ln D) gates.
+- Restored loss has a=b=1-p after reports are discarded. Here p denotes loss
+  probability. It differs from pure damping. H<1 suffices for zero T, while
+  G>0 suffices for active processing. The generic detector boundary stays open.
 - gamma is the complete-depolarization mixing probability. Total nonidentity
   Pauli-error probability is 3*gamma/4; a record bit flips with probability gamma/2.
 - D counts full noise rounds. Ideal processing between them can have arbitrary

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "circuit": {
+    "noise_histories": 4096,
+    "distinct_transcripts": 256
+  },
+  "exact_rank_contractions": 335,
+  "binary_information_inequalities": 3060,
+  "reverse_hypercontractive_set_pairs": 702,
+  "suffix_quotient_and_prefix_entropy_cases": 15,
+  "qubit_partial_transposes": 5
+}

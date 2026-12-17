@@ -2,7 +2,7 @@
 
 **How much work must a quantum memory do between noisy waits to preserve an unknown qubit?** A device can correct errors as they occur, or keep a history of error syndromes for the final decoder. The data, the syndrome records and the controller all occupy the same noisy hardware.
 
-Width counts every live qubit. Independent noise acts on every site in each wait. In the gaps, global Clifford gates and fixed-state preparations independent of the input are free. Every prescribed T or T-dagger gate in those gaps counts. Initial encoding and final recovery may be arbitrary. The error guarantee includes inputs entangled with a reference. [Storage model](science/model.md)
+Width counts every live qubit. Every site is exposed in each wait. The main comparisons use independent noise across sites and waits. In the gaps, global Clifford gates and fixed-state preparations independent of the input are free. Every prescribed T or T-dagger gate in those gaps counts. Initial encoding and final recovery may be arbitrary. The error guarantee includes inputs entangled with a reference. [Storage model](science/model.md)
 
 ## How the noise changes memory cost
 
@@ -14,6 +14,22 @@ Give two memories the same budget of $`D^2`$ live qubits to store one qubit for 
 | Ground state | Zero | A stored zero is stable. A Clifford circuit uses $`O(D\log^2 D)`$ qubits to preserve a noisy syndrome history and defers nonlinear decoding to readout. |
 
 The depolarizing gate order persists under any fixed polynomial width ceiling $`D^c`$ with $`c>0`$. At zero internal T count, depolarizing noise requires exponential width. The ground-state replacement channel in the table combines relaxation with dephasing. [Matched comparison](science/thermal_model.md#changing-only-the-replacement-state) · [Depolarizing bounds for varying payload, noise and accuracy](science/weak_noise_tradeoff.md) · [Clifford-only lifetime](science/clifford_lifetime.md)
+
+### How rare can the second error be?
+
+Keep the same payload, error target and $`D^2`$ width budget. Hold the total nonidentity Pauli probability at $`3/1024`$, as in the maximally mixed example. Let Z be the most frequent error and let $`v`$ be the combined X and Y probability. These are the errors that flip a stored syndrome bit. For independent draws the optimal processing cost changes even when $`v`$ tends to zero.
+
+| Probability of flipping a record per wait | Optimal total internal T count for large $`D`$ |
+|---|---:|
+| $`v=a\ln D/D`$, fixed $`0\le a\lt1/4`$ | Zero |
+| $`v=(\ln D+\ln\ln D)/(4D)`$ | $`\Theta(D\ln\ln D)`$ |
+| $`v=a\ln D/D`$, fixed $`a\gt1/4`$ | $`\Theta(D\ln D)`$ |
+
+At exactly $`a=1/4`$, the minimum zero-T width is $`\Theta(D^2)`$. The constant needed to fit the exact ceiling remains open. [Width and gate tradeoff](science/biased_pauli.md#trading-width-for-processing) · [Quadratic-width transition](science/biased_pauli.md#4-the-transition-at-quadratic-width) · [Information bound](science/pauli_information.md)
+
+### What can a loss report buy?
+
+Suppose each site independently loses its state with probability 40% per wait and immediately returns to zero. A detector with 95% sensitivity and 1% false positives permits arbitrarily accurate storage with zero internal T gates at polynomial width. With equally frequent losses but uninformative reports, one wait forces at least 25% half-diamond error for one qubit at every width and gate count. The example charges every report wire and stores the history on noisy carriers. [Detector model and proof](science/flagged_loss.md)
 
 ## Research focus
 
@@ -39,6 +55,7 @@ For fixed loss below one half and fixed payload, the asymptotic rail constructio
 | Question | Reading route |
 |---|---|
 | Why is continuing processing necessary under depolarization? | [Pauli envelopes](science/pauli_envelopes.md) → [payload and time](science/control_cost.md) → [reliability](science/reliability_processing.md) |
+| What changes under correlated Pauli errors? | [Joint fault bounds and a uniform circuit](science/biased_pauli.md#5-correlated-pauli-faults) |
 | What does a counted correction circuit do? | [Five-qubit recovery](science/coherent_recovery.md) → [Tanner recovery and batching](science/tanner_memory.md) |
 | Where can thermal noise support a quantum memory? | [Feasibility boundary](science/thermal_model.md) → [channel-dependent converses](science/thermal_converses.md) → [17-qubit native example](science/thermal_examples.md) |
 | What can an external test say about processing? | [Optional application to delayed-basis guessing](learning/README.md#optional-application) |

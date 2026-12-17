@@ -1,0 +1,21 @@
+{
+  "detector": {
+    "loss": "2/5",
+    "informative_entropy_bits": 0.8972766184067248,
+    "strict_entropy_bounds": [
+      "897/1000",
+      "898/1000"
+    ],
+    "informative_coherent_information_coefficient": "51769/296255",
+    "uninformative_coherent_information_coefficient": "-1/25"
+  },
+  "broadcast_matrix_units": 32,
+  "native_reset": {
+    "kraus_projections": 13056,
+    "uniform_syndrome_increments": 2896
+  },
+  "word_archive": {
+    "birth_words": 512,
+    "decoding_trials": 341504
+  }
+}

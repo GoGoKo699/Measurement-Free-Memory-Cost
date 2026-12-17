@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "envelopes": {
+    "subspace_channel_pairs": 288,
+    "positive_argument_moments": 864,
+    "nonzero_mean_equalities": 31,
+    "dominant_axis_pivot_sets": 415
+  },
+  "archive": {
+    "binary_generators": 1024,
+    "generator_message_error_triples": 131072,
+    "channel_age_pairs": 9,
+    "bad_masks_by_weight_for_zero_message_over_all_generators": [
+      94,
+      2420,
+      9100,
+      10180,
+      5120,
+      1024
+    ]
+  }
+}
