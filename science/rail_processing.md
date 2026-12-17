@@ -11,7 +11,7 @@ The [linear processing theorem](linear_rail_processing.md) attains the [sharp fi
 
 ```math
 r=\frac{L-\tfrac12\ln L+O(1)}{A},\qquad
-n=O(r),\qquad \max_{1\le j<D}m_{T,j}=O(r)\quad(D\ge2).
+n=O(r),\qquad \max_{1\le j\lt D}m_{T,j}=O(r)\quad(D\ge2).
 ```
 
 At linear width the [rail converse](pure_damping_converses.md#5-optimal-gate-order-at-logarithmic-rail-width) gives $`\Omega(Dr)`$ total gates for fixed error and long lifetimes. The linear schedule reaches that order by spreading the work on rare masks over later waits. Its [arbitrary-rank completion circuit](#3-decoding-in-a-fixed-measurement-free-circuit) below recovers the logical Pauli on correctable masks from partial Bell data using $`O(r)`$ work bits.

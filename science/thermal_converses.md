@@ -190,7 +190,7 @@ L\le\frac{B_{\rm tail}-B_{\min}}{\gamma}
 
 ### 2.4 Quadratic interval bound
 
-Suppose $`0\lt a\lt1`$. Write $`\delta=F_e-1/K\gt0`$ and $`s_0=\operatorname{arcosh}(2/a-1)`$. Every interval of $`L\ge1`$ complete waits with $`m_I`$ prescribed T or T-dagger gates strictly inside it satisfies
+Suppose $`0\lt a\lt1`$. Write $`\delta=F_e-1/K\gt0`$ and $`s_0=\mathrm{arcosh}(2/a-1)`$. Every interval of $`L\ge1`$ complete waits with $`m_I`$ prescribed T or T-dagger gates strictly inside it satisfies
 
 ```math
 \boxed{
@@ -216,7 +216,7 @@ By Sections 2.2–2.3 each logical Pauli pulled back through the suffix has coef
 |F(z)|\le\frac{1}{K^3}\sum_P\|\mathcal C_{\rm prefix}(P)\|_1\|O_P(z)\|_\infty\le M\qquad (|z|\le1/a).
 ```
 
-**Interpolation.** Put $`h(w)=F((1+\cos w)/2)`$. Its modulus is at most one on the real axis and at most $`M`$ on the strip $`|\operatorname{Im}w|\le s_0`$, since
+**Interpolation.** Put $`h(w)=F((1+\cos w)/2)`$. Its modulus is at most one on the real axis and at most $`M`$ on the strip $`|\mathrm{Im}\,w|\le s_0`$, since
 
 ```math
 \left|\frac{1+\cos(x+iy)}{2}\right|
