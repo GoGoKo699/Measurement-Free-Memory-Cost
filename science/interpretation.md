@@ -178,6 +178,10 @@ Likewise, the theorem is not a magic-state consumption bound. Fresh nonstabilize
 
 Depolarization and cold damping have different costs even when the device and its gate rules are held fixed. At fixed weak depolarizing noise a small quantum payload needs continuing nonlinear processing at logarithmic width. The rank-extinction bound and the Tanner recovery circuit match in order there. Under cold damping, a stable zero can instead protect records of past syndromes. Given more noisy qubits, the circuit can postpone all nonlinear decoding to the final readout. [Depolarizing resource law](weak_noise_tradeoff.md) · [Cold archive](cold_archive.md)
 
+The [biased Pauli comparison](biased_pauli.md#4-the-transition-at-quadratic-width) holds the total error probability fixed while varying the risk to a classical record. At a quadratic width ceiling even an intermediate order $`\Theta(D\ln\ln D)`$ occurs. The circuit corrects actively at first, then protects the whole remaining register in an archive until readout. The [information bound](pauli_information.md) applies even if a circuit never writes an explicit history.
+
+In the [detector comparison](flagged_loss.md#5-two-detectors-at-the-same-loss-rate), the same physical resets can allow reliable storage or forbid it, depending on the information reaching the controller. A physical report must be counted. A hypothetical noise flag introduced to prove a converse cannot serve as such a report. The restored-carrier channel has equal population and coherence retentions, so its gate bound leaves the pure-damping problem below open.
+
 ### The unrestricted pure-damping comparison
 
 Fix one unknown qubit, loss probability $`p=1/8`$ per site per wait, and half-diamond error at most $`0.1`$. Let $`T_C(D)`$ be the minimum total internal T/T-dagger count over all allowed circuits of peak width at most $`\lceil C\log_2 D\rceil`$, for a sufficiently large fixed $`C`$. The width includes every noisy record and scratch qubit. The circuit can change the encoding between waits. For large $`D`$ the current comparison is

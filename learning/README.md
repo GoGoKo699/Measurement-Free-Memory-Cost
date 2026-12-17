@@ -1,6 +1,6 @@
 # Learning guide
 
-A quantum memory can correct errors between waits or carry their syndromes forward to the final decoder. The data and those records live on the same noisy hardware. Start with the [memory model](../science/model.md) to see which qubits and gates count, then compare what the two noise channels do to a stored record.
+A quantum memory can correct errors between waits or carry their syndromes forward to the final decoder. The data and those records live on the same noisy hardware. Start with the [memory model](../science/model.md) to see which qubits and gates count, then compare what different noise channels do to a stored record.
 
 Under independent depolarization, a Clifford-only memory needs exponentially many sites to preserve one qubit over a growing number of waits. At logarithmic width and fixed weak noise, the reliability lower bound and a counted recovery circuit give the same order of internal work. Under sufficiently weak cold relaxation and dephasing, zero is stable, so a Clifford circuit can keep the syndrome archive with polynomial width. [Clifford-only lifetime](../science/clifford_lifetime.md) · [Matching depolarizing bounds](../science/weak_noise_tradeoff.md) · [Cold archive](../science/cold_archive.md)
 
@@ -11,6 +11,11 @@ At logarithmic width under pure damping, a rail circuit distributes the decoding
 The shared textbook anchor is **John Watrous, *The Theory of Quantum Information* (2018)**. The [Watrous bridge](WATROUS_BRIDGE.md) gives selected sections, notation and a worked two-qubit example. The [30-milestone map](MILESTONES.md) connects 12 background targets on states, channels, noise and control with 18 targets on the proofs and constructions.
 
 For the depolarizing proof, follow the contraction of [Pauli envelopes](../science/pauli_envelopes.md) through the [gate-count argument](../science/control_cost.md) and the [reliability bound](../science/reliability_processing.md). To see how a circuit pays for correction, begin with the [five-qubit decoder](../science/coherent_recovery.md), then examine how [Tanner recovery](../science/tanner_memory.md) attains the matching order.
+
+## Two ways to test the role of a record
+
+1. In the [biased Pauli circuit](../science/biased_pauli.md#3-a-zero-t-circuit-with-different-block-sizes-over-time), compare the first and last waits. Which message needs more protection per bit? Why can the circuit change its code size before it knows the correction? Then follow the [information proof](../science/pauli_information.md) to see what any successful circuit must retain.
+2. In the [40% loss example](../science/flagged_loss.md#5-two-detectors-at-the-same-loss-rate), compute the probability of a missed loss conditioned on a zero report. Trace one syndrome and one report to the endpoint. Which bits could actually control a gate, and which labels exist only in the probability calculation?
 
 ## Optional application
 

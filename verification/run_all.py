@@ -20,6 +20,9 @@ CHECKS = (
     ("reliability", "verify_reliability.py"),
     ("reliability_examples", "certify_reliability_examples.py"),
     ("thermal", "thermal/run_all.py"),
+    ("biased_pauli", "verify_biased_pauli.py"),
+    ("pauli_information", "verify_pauli_information.py"),
+    ("flagged_loss", "verify_flagged_loss.py"),
 )
 METADATA = {"python_version", "numpy_version"}
 

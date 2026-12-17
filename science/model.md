@@ -2,6 +2,8 @@
 
 This chapter states the depolarizing baseline. The same live-width, fixed-control, and endpoint conventions also define the [thermal model](thermal_model.md), whose channel-dependent constructions and converses have separate proofs. In particular, the logarithmic zero-T lifetime below is a depolarizing result.
 
+The [biased Pauli model](biased_pauli.md) varies the probability that an error flips a stored record and states its correlated extension separately. The [restored-carrier model](flagged_loss.md) includes physical detector outputs in the peak width. A report is available to the circuit for one gap. Retaining it requires noisy storage.
+
 ## The question
 
 A quantum memory must remove errors while retaining the unknown state and its entanglement with other systems. Supplying clean qubits removes entropy. Processing the syndrome determines which correction to apply. This project asks how much non-Clifford processing is necessary when that processing must occur inside the noisy device, without a protected external classical controller.
