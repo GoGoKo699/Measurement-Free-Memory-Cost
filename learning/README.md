@@ -14,7 +14,7 @@ For the depolarizing proof, follow the contraction of [Pauli envelopes](../scien
 
 ## Two ways to test the role of a record
 
-1. In the [biased Pauli circuit](../science/biased_pauli.md#3-a-zero-t-circuit-with-different-block-sizes-over-time), compare the first and last waits. Which message needs more protection per bit? Why can the circuit change its code size before it knows the correction? Then follow the [information proof](../science/pauli_information.md) to see what any successful circuit must retain.
+1. In the [biased Pauli circuit](../science/biased_pauli.md#3-a-zero-t-circuit-with-different-block-sizes-over-time), compare the first and last waits. Which message needs more protection per bit? Why can the circuit change its code size before it knows the correction? When [several syndromes share a word](../science/biased_pauli.md#fitting-the-exact-quadratic-ceiling), why does the first write determine the noise at readout? Then follow the [information proof](../science/pauli_information.md) to see what any successful circuit must retain.
 2. In the [detector comparison](../science/flagged_loss.md#6-exact-thresholds-for-imperfect-reports), fix loss at 40% and the alarm probability at 50%. At 75% sensitivity, compute the two conditional survival probabilities. Check how the same data and report can reach either of two receivers as a marginal channel. Why does that force an error floor? Then trace one stored report at 99% sensitivity.
 
 ## Optional application

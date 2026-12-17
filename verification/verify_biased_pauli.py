@@ -5,7 +5,7 @@ from __future__ import annotations
 from fractions import Fraction as F
 from itertools import product
 import json
-from math import comb, prod
+from math import comb, factorial, prod
 
 from verify_archive import mul, pauli, symp
 
@@ -231,10 +231,101 @@ def check_code_change():
     }
 
 
+def check_critical_constants():
+    # For x >= 1, use ln(x) = 2 atanh((x-1)/(x+1)) after range reduction.
+    # Bound the omitted positive terms by a geometric tail.
+    def bounds(x):
+        assert x >= 1
+        if x > 2:
+            a, b = bounds(x/2)
+            c, d = bounds(F(2))
+            return a+c, b+d
+        z = (x-1)/(x+1)
+        a = 2*sum(z**i/i for i in range(1, 32, 2))
+        return a, a + 2*z**33/(33*(1-z*z))
+
+    def entropy_upper(x):
+        return x*bounds(1/x)[1] + (1-x)*bounds(1/(1-x))[1]
+
+    def kl_lower(x, p):
+        assert x > p
+        return x*bounds(x/p)[0] - (1-x)*bounds((1-p)/(1-x))[1]
+
+    def denom_lower(x):
+        # Alternating lower bound on 1-exp(-x), 0 < x <= 1.
+        assert 0 < x <= 1
+        return -sum((-x)**j/factorial(j) for j in range(1, 9))
+
+    # Asymmetric CSS code, p <= 1/32.
+    p, q = F(1, 32), F(4, 125)
+    assert F('3.2')*kl_lower(F('.245'), p) > F('1.0121')
+    assert kl_lower(q, p) > F('.000009')
+    assert F('2.1')*F('.02')**2/2 == F('.00042')
+    assert F('2.1')*F('.98')**2/2 - 1 == F('.00842')
+    width = F('2.1')*F('3.2')*entropy_upper(q)/20/denom_lower(F(1, 20))
+    assert width < F('.975726')
+    # A finite witness for the CSS distances at k=1, m=63.
+    # The check columns are 1,...,63 and the extra row is all ones.
+    cols = range(1, 64)
+    assert len({0, *cols}) == 64 and all(1 << i in cols for i in range(6))
+    distance = min(sum(1 - ((x & u).bit_count() % 2) for x in cols)
+                   for u in range(64))
+    assert distance == 31 > F('.49')*63
+    return {"css_length": 63, "minimum_coset_weight": distance,
+            "width_coefficient_below": "0.975726"}
+
+
+def check_accumulator():
+    # Three one-bit births, two shared targets, a wait after every update.
+    # In I,X,Y,Z order use exact integer masses with total rate p=3/1024.
+    rates = (3063, 2, 1, 6)
+    den = sum(rates)
+    v = F(rates[1]+rates[2], den)
+    x = (1-(1-2*v)**3)/2
+    expected = [x**j.bit_count()*(1-x)**(2-j.bit_count())*den**6 for j in range(4)]
+    # X/Y flip basis bits. Z/Y phases disappear from the measured distribution.
+    paths = []
+    for errors in product(range(4), repeat=6):
+        flips = tuple(int(a in (1, 2)) + 2*int(b in (1, 2))
+                      for a, b in zip(errors[::2], errors[1::2]))
+        paths.append((*flips, prod(rates[e] for e in errors)))
+
+    candidates = (0, 1, 2, 4)  # sparse, not a vector space
+    hits = {(a, b): 0 for a in candidates for b in candidates if a != b}
+    cases = 0
+    for columns in product(range(4), repeat=3):
+        rows = [sum(((c >> t) & 1) << j for j, c in enumerate(columns)) for t in range(2)]
+        words = [sum(((row & s).bit_count() % 2) << i for i, row in enumerate(rows))
+                 for s in range(8)]
+        for s in range(8):
+            a, b, c = [column if (s >> i) & 1 else 0 for i, column in enumerate(columns)]
+            counts = [0]*4
+            for f, g, h, mass in paths:
+                target = a ^ f
+                target ^= b ^ g
+                target ^= c ^ h
+                assert target == words[s] ^ f ^ g ^ h
+                counts[target ^ words[s]] += mass
+                cases += 1
+            assert counts == expected
+            if s in candidates:
+                for other in candidates:
+                    if other != s:
+                        for mask in range(4):
+                            if (words[s] ^ mask ^ words[other]).bit_count() <= 1:
+                                hits[s, other] += counts[mask]
+    # A random rival hits a radius-one ball with probability 3/4.
+    assert set(hits.values()) == {4**3 * den**6 * 3 // 4}
+    assert cases == 4**3 * 8 * 4**6
+    return {"noisy_histories": cases, "ordered_candidate_pairs": len(hits)}
+
+
 if __name__ == "__main__":
     print(json.dumps({
         "status": "PASS",
         "envelopes": check_envelopes(),
         "archive": check_archive(),
         "code_change": check_code_change(),
+        "critical_constants": check_critical_constants(),
+        "shared_archive": check_accumulator(),
     }, indent=2))

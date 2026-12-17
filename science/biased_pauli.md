@@ -36,7 +36,7 @@ This includes every sequence $`v\to0`$ eventually. At $`v=0`$, $`S=D`$ and we re
 |---|---|---|
 | $`a=0`$ | $`\Theta(D\ln D)`$ | Zero |
 | $`0\lt a\lt1/4`$ | $`\Theta(D^{1+4a})`$ | Zero |
-| $`a=1/4`$ | $`\Theta(D^2)`$ | $`O(D)`$ from the general tradeoff. (P2) alone leaves the constant undetermined. |
+| $`a=1/4`$ | $`\Theta(D^2)`$ | Zero by the [shared syndrome word](#fitting-the-exact-quadratic-ceiling) |
 | $`a\gt1/4`$ | $`\Theta(D^{1+4a})`$ | $`\Theta(D\ln D)`$ |
 
 There are intermediate gate orders. For $`v=(\ln D+\ln\ln D)/(4D)`$ the optimum at width $`D^2`$ is $`\Theta(D\ln\ln D)`$. The factor four and this intermediate regime use the [information bound](pauli_information.md).
@@ -168,12 +168,83 @@ In this case $`z=b/t`$ and $`tD\gt2b`$. Thus $`S\ge(1-e^{-2b})/t`$ and $`W_z\le 
 
 For fixed $`a\gt0`$ and $`v=a\ln D/D`$ one has $`-\ln\lambda=4v+O(v^2)`$, $`Dv^2=o(1)`$ and $`S\sim D/(4a\ln D)`$. Equation (P2) gives $`n_0=\Theta(D^{1+4a})`$. For $`a\gt1/4`$ choose $`1/(4a)\lt\eta\lt1`$ and take $`s=D-\lfloor\eta D\rfloor`$ in (P3). The width term is at most $`2D^{2-4a\eta+o(1)}=o(D)`$. The necessary gate count is $`\Omega(D\ln D)`$, attained by active recovery. The same gate order follows when $`vD/\ln D\to\infty`$ by (P1)'s finite rank bound with half the waits. When $`vD=o(\ln D)`$, (P1) already fits the budget with no internal T gates.
 
+### Fitting the exact quadratic ceiling
+
+**Claim.** For independent, identically distributed Pauli errors with $`p\le1/32`$, $`v=\ln D/(4D)`$ and fixed payload $`k`$, a circuit using only Cliffords and resets during storage has vanishing half-diamond error and
+
+```math
+\limsup_{D\to\infty} n/D^2\lt 0.975726 .
+```
+
+Thus $`n\le D^2`$ suffices for all sufficiently large $`D`$. Equation (P2) alone gives the order without settling this inequality. The saving comes from writing many syndromes into the **same noisy word**. The word length depends on the logarithm of the number of plausible syndrome sequences. The circuit never needs a separate workspace to compress them.
+
+**Data code.** Set $`m=\lceil3.2\ln D\rceil`$ and $`r=\lceil\log_2(m+1)\rceil`$. Let $`U`$ be the binary row space of the matrix with columns the $`r`$-bit representations of $`1,\ldots,m`$. It has rank $`r`$ since the columns include all unit vectors. Choose $`k`$ extra rows so every nonzero combination of them, plus any vector in $`U`$, has weight greater than $`0.49m`$. Independent uniform rows violate this condition with probability at most $`(2^k-1)2^r e^{-2(0.01)^2m}=o(1)`$ by Hoeffding's inequality. In particular their span $`L`$ has dimension $`k`$ modulo $`U`$.
+
+Take a CSS code with Z checks spanning $`U`$ and X checks spanning $`(U+L)^\perp`$. The checks commute and have total rank $`m-k`$. The distinct nonzero columns locate up to one X component. Two Z components of weight at most $`0.245m`$ with the same syndrome differ by a vector in $`U+L`$ of weight at most $`0.49m`$. It must belong to $`U`$, so the ambiguity is a stabilizer. A Y error contributes to both components.
+
+Use the inverse encoder and deferred logical correction of Section 3 after each wait. Denote binary entropy and binary relative entropy in nats by $`h`$ and $`\mathrm{KL}`$. Since $`q_Z+q_Y\le 1/32`$, the probability that any wait exceeds either correction radius is at most
+
+```math
+D\left[\binom m2 v^2+e^{-m\,\mathrm{KL}(0.245\Vert 1/32)}\right]=o(1).
+```
+
+Indeed $`Dm^2v^2=O((\ln D)^4/D)`$ and $`3.2\,\mathrm{KL}(0.245\Vert 1/32)\gt1.0121`$.
+
+**Writing the record.** Read the final syndrome directly. Group the first $`D-1`$ syndromes into consecutive blocks of $`B=\lceil D/(20\ln D)\rceil`$ waits, padding the last sequence with zeros if needed. Block $`j`$ starts just after wait $`1+jB`$, with $`j`$ starting at zero. Set
+
+```math
+\begin{aligned}
+\ell_j &= D-1-jB,\\
+H &= mB\,h(0.032)+B\ln(m+1),\\
+M_j &= \left\lceil 2.1\,\lambda^{-\ell_j}H\right\rceil .
+\end{aligned}
+```
+
+At the first write reset $`M_j`$ targets to zero. At each write, use CNOTs to add a prescribed binary linear function of the fresh syndrome to these targets. Then reset the syndrome wires for reuse. The targets never control the data. Along each Pauli trajectory the syndrome and targets have definite computational-basis values, so phase errors on them contribute at most a global phase. Existing bit flips simply add modulo two.
+
+Concatenate the write matrices for block $`j`$ horizontally to form $`A_j`$. For the padded syndrome string $`s_j`$, the endpoint sees $`A_j s_j+E_j`$. Every target has experienced $`\ell_j`$ waits since the first write, including waits before later writes. Thus the bits of $`E_j`$ are independent of each other and of the data errors, with crossover $`(1-d_j)/2`$ where $`d_j=(1-2v)^{\ell_j}=\lambda^{\ell_j/2}`$.
+
+**Reading the record.** Admit only error patterns within the per-wait correction radii and with at most $`0.032mB`$ Z components across the block. Exceeding the latter limit has probability at most $`e^{-mB\,\mathrm{KL}(0.032\Vert1/32)}`$, also for a short final block by domination. Count **distinct syndrome strings** as candidates. There are at most $`(m+1)^B e^{mB h(0.032)}=e^H`$, by counting X positions per wait and Z positions over the block. All admitted patterns for a given string require the same logical correction.
+
+At readout seek a unique candidate whose image is within Hamming radius $`M_j(1-0.98d_j)/2`$ of the received word. Use a fixed fallback on ambiguity or failure. The true image misses this radius with probability at most
+
+```math
+\exp(-0.02^2 M_j d_j^2/2)\le e^{-0.00042H}.
+```
+
+Choose independent fair matrix entries for the existence proof. Every nonzero difference of strings maps to a uniform binary word independent of the record noise. Adding the noise to this difference leaves it uniform. For any admitted true string, Hoeffding's inequality and a union bound give expected probability of a rival in the ball at most
+
+```math
+\exp(H-0.98^2 M_j d_j^2/2)\le e^{-0.00842H}.
+```
+
+One fixed matrix per block works for all the allowed independent Pauli laws with this $`v`$. Condition the data errors on their four label counts over the actual sites and waits of the block. Arrangements with these counts are uniform, and the record noise depends only on $`v`$. Sum the conditional rival probabilities over all count tuples, assigning zero to the rival event outside the admission conditions. The expectation of this sum is at most $`(mB+1)^4e^{-0.00842H}`$. Fix a matrix whose sum is at most this bound. Each conditional probability is then at most the bound, as is every mixture of them.
+
+There are $`O(\ln D)`$ blocks and $`H=\Theta(D)`$, so all archive failure terms together vanish. On success the final decoder removes the product of the inferred logical Paulis, exactly restoring even a reference-entangled input. The bad trajectories have input-independent probability $`o(1)`$, which bounds the half-diamond error. The schedule uses no intermediate measurement or random key.
+
+**Peak width.** The $`m`$ data wires include the syndrome ancillas. Reserve all targets from the start. Summing a geometric series gives
+
+```math
+n\le m+\sum_j M_j
+\le m+O(\ln D)+\frac{2.1H\,\lambda^{1-D}}{1-\lambda^B}.
+```
+
+Here $`\lambda^{1-D}\sim D`$, $`\lambda^B\to e^{-1/20}`$ and $`H/D\to3.2h(0.032)/20`$. Therefore
+
+```math
+\limsup_{D\to\infty}\frac{n}{D^2}
+\le\frac{2.1\cdot3.2\,h(0.032)}{20(1-e^{-1/20})}
+\lt0.975726\lt1 .
+```
+
+The [finite checks](../verification/README.md#what-is-checked) certify the numerical inequalities and test the shared word. The optimal leading coefficient and a practical starting duration remain unknown.
+
 ### Intermediate gate counts
 
 Keep the same fixed payload and accuracy. Let $`4vD=\ln D+\tau`$ with $`|\tau|=o(\ln D)`$. Then $`n_0=\Theta(D^2 e^\tau)`$. For sufficiently large fixed $`C_0`$ the following hold for large $`D`$.
 
 - If $`\tau\le -C_0`$, zero internal T gates suffice.
-- For bounded $`\tau`$ the optimum is at most $`O(D)`$.
+- For bounded $`\tau`$ the optimum is at most $`O(D)`$. At $`\tau=0`$ it is zero by the construction above.
 - If $`\tau\ge C_0`$, the optimum is $`\Theta(D\tau)`$.
 
 To see all three cases, $`S\sim D/\ln D`$ and $`W_S\sim\ln D`$ give $`A=(1+o(1))D^2 e^\tau`$. For $`\tau\le-C_0`$ the archive fits by (P2). For $`\tau\ge C_0`$, apply the [width–processing tradeoff](#trading-width-for-processing) with $`n=D^2`$. Then $`b=\tau+o(1)`$, $`t\sim\ln D/D`$, $`z\sim D\tau/\ln D`$ and $`W_z\sim\ln D`$. This gives $`\Theta(D\tau)`$.
