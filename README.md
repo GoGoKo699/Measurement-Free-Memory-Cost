@@ -1,26 +1,33 @@
 # Measurement-Free Memory Cost
 
-**When can a quantum memory postpone error correction until readout? How much work must it do when it cannot?** A memory can correct errors between noisy waits or keep a history of error syndromes for the final decoder. The data, the records and the controller all occupy the same noisy hardware.
+**When can a quantum memory afford to postpone error correction?**
 
-Width counts every live qubit. Every site is exposed in each wait. The main comparisons use independent noise across sites and waits. In the gaps, global Clifford gates and fixed-state preparations independent of the input are free. Every prescribed T or T-dagger gate in those gaps counts. Initial encoding and final recovery may be arbitrary. The error guarantee includes inputs entangled with a reference. [Storage model](science/model.md)
+A memory can correct errors as they occur or save clues about them for a final decoder. Each clue is a *syndrome*, a record of which checks failed. The difficulty is that the records wait on the same noisy hardware as the data.
+
+**What the noise does to a stored record can change the cost of the entire memory.** With the same replacement probability and the same qubit budget, changing only the replacement state takes the optimal number of internal T gates from $`\Theta(D\log D)`$ to zero over $`D`$ waits. A nine-qubit circuit illustrates why the fate of a record matters.
 
 ## A test with nine qubits
 
-Start a three-qubit phase-flip code afresh at each wait. Keep the two old partners as a record of what went wrong, and correct only at readout. Does this help compared with leaving the original code intact?
+Encode one qubit with two partners. After each wait, undo the encoding, set the partners aside as a syndrome pair and start again with fresh partners. Correct only at readout. Compare this with holding the original three-qubit code intact. Expose every wire to independent phase flips in every wait.
 
-**The answer reverses when we change only the basis in which the old records wait.** For four or more waits and any independent phase-flip probability strictly between zero and one half, the Z record beats the intact code and the X record does worse. The [four-wait theorem](science/record_basis.md) allows the best joint final decoder for each of these three circuits.
+**Changing only the storage basis of the old pairs reverses which strategy wins.** A phase flip preserves a Z label and can change an X label. With four waits and flip probability $`1/16`$ per wire per wait, the predicted mean success over six input states is
 
-| Four waits with a 1/16 phase-flip probability per wire per wait | Predicted six-state success |
-|---|---:|
-| Restart and keep Z records | 97.10% |
-| Hold the original code | 92.62% |
-| Restart and keep X records | 91.26% |
+| Pairs used at readout | Restart with Z records | Hold | Restart with X records |
+|---|---:|---:|---:|
+| Optimal for each circuit | 97.10% | 92.62% | 91.26% |
+| All four in both restart circuits | 97.10% | 92.62% | 91.21% |
+| Latest three in both | 93.91% | 92.62% | 91.26% |
+| Final pair only in both | 88.50% | 92.62% | 88.50% |
 
-The [proposed experiment](experiment/README.md) starts with five qubits and two waits. The [reference circuits](verification/record_circuit.py) use only terminal measurements. The table assumes ideal gates and counts all trials. Hardware measurements would form a separate experimental study.
+Hold always uses its single active pair. Ignoring the old pairs erases the predicted difference between the restart circuits. The [four-wait theorem](science/record_basis.md) gives the strict error ordering for every $`D\ge4`$ and every flip probability strictly between zero and one half. It holds both with optimal joint final recovery for each circuit and with the same all-pairs decision rule on both restart circuits.
 
-The same question also has a finite answer under [pure amplitude damping](science/thermal_examples.md#3-shorter-records-under-native-damping). With a fixed five-qubit encoding and two specified waits, writing five noisy syndrome bits beats every final decoder on the same encoding left idle. The longer-duration results below ask what processing is necessary when the encoding itself can change.
+The [platform-independent proposal](experiment/README.md) starts with five qubits and two waits. The [reference circuits](verification/record_circuit.py) use only terminal measurements. All predictions above assume ideal gates and count every trial. Hardware results belong in a separate experimental paper.
+
+Under [pure amplitude damping](science/thermal_examples.md#3-shorter-records-under-native-damping), the record can itself lose excitations. After the first of two waits, write four syndrome bits and their parity into five noisy qubits. With the specified five-qubit encoder and loss rate $`63/1024`$, this ten-qubit circuit beats **every** final decoder on the same code left untouched.
 
 ## How the noise changes memory cost
+
+The examples fix the encoders. We now optimize over all allowed memories, including ones that never write an explicit history. Width counts every live qubit, including records, scratch and controllers. Every site is exposed in each wait. Between waits, global Clifford gates and fixed input-independent state preparations are free. We charge each T or T-dagger gate. **A memory using zero internal T gates can still record syndromes and reset qubits.** Initial encoding and final recovery may be arbitrary. The error guarantee includes inputs entangled with a reference. [Storage model](science/model.md)
 
 Give two memories the same budget of $`D^2`$ live qubits to store one qubit for $`D`$ waits with half-diamond error at most $`0.1`$. In each wait, each site is independently replaced with probability $`1/256`$ and otherwise left alone. Change only the state supplied by a replacement.
 
@@ -47,7 +54,7 @@ At $`a=1/4`$, the memory writes several syndromes into [one shared noisy word](s
 
 Each site independently loses its state with probability 40% per wait and immediately returns to zero. Each detector raises an alarm with probability 50% per site per wait. Keep the alarm rate fixed and vary the fraction $`s`$ of actual losses detected, with $`1/2\le s\le1`$. Every report wire counts, and stored reports face the same noise as the data.
 
-**Arbitrarily accurate storage is possible exactly when $`s>3/4`$.** At or below this threshold a single wait forces at least 25% half-diamond error for one qubit at any width. Above it, active recovery works at logarithmic width for fixed accuracy. At 99% sensitivity even zero internal T gates suffice at polynomial width. The exact zero-T threshold remains open. [Detector model](science/flagged_loss.md) · [Two exact thresholds](science/flagged_loss.md#6-exact-thresholds-for-imperfect-reports)
+**With unrestricted processing, arbitrarily accurate storage for every finite duration is possible exactly when $`s>3/4`$.** At or below this threshold a single wait forces at least 25% half-diamond error for one qubit at any width. Above it, active recovery works at logarithmic width for fixed accuracy. At 99% sensitivity even zero internal T gates suffice at polynomial width. The exact zero-T threshold remains open. [Detector model](science/flagged_loss.md) · [Two exact thresholds](science/flagged_loss.md#6-exact-thresholds-for-imperfect-reports)
 
 ## Research focus
 
@@ -60,11 +67,11 @@ Each site independently loses its state with probability 40% per wait and immedi
 
 Both channels can protect a long syndrome history. The difference at small width is in what we can prove. Replacement occurs with a fixed probability independent of the input. Under pure damping, loss depends on the state. The [matched comparison](science/interpretation.md#the-unrestricted-pure-damping-comparison) explains why the stronger replacement bound stops here.
 
-The [rail architecture](science/pure_damping_converses.md#5-optimal-gate-order-at-logarithmic-rail-width) achieves the optimal $`\Theta(D\log D)`$ gate count within its class. The same lower bound holds for [a separate syndrome processor](science/syndrome_processor.md) if a linear number of stages each hand off a bare qubit and a classical syndrome. Whether a general encoding can use $`o(D\log D)`$ gates remains open. [Unrestricted interval bound](science/thermal_converses.md#24-quadratic-interval-bound) · [Necessary block test](science/block_extraction.md)
+The [rail architecture](science/pure_damping_converses.md#5-optimal-gate-order-at-logarithmic-rail-width) achieves the optimal $`\Theta(D\log D)`$ gate count within its class. The same lower bound holds for [a separate syndrome processor](science/syndrome_processor.md) when a linear number of prescribed stages each use fresh independent workspace, pass on a bare qubit and send only a classical syndrome to the processor. Whether a general encoding can use $`o(D\log D)`$ gates remains open. [Unrestricted interval bound](science/thermal_converses.md#24-quadratic-interval-bound) · [Necessary block test](science/block_extraction.md)
 
 ## One qubit for one million waits
 
-Each excitation is lost independently with probability $`1/8`$ per wait. The target is half-diamond error at most $`0.1`$, including all loss histories. Two circuits meet it under identical noise and gate rules.
+For a concrete comparison, use pure damping with independent loss probability $`1/8`$ per excitation per wait. The target is half-diamond error at most $`0.1`$, including all loss histories. Two circuits meet it under identical noise and gate rules.
 
 | Circuit | Quantum excitations per wait | Peak live qubits, at most | T/T-dagger per internal gap, at most | Half-diamond error below |
 |---|---:|---:|---:|---:|
@@ -79,6 +86,7 @@ For fixed loss below one half and fixed payload, the asymptotic rail constructio
 
 | Question | Reading route |
 |---|---|
+| When does a noisy history help? | [Identical readout rules](science/record_basis.md#5-using-the-same-rule-for-both-records) → [experimental controls](experiment/README.md#score-the-same-shots-with-identical-rules) → [native damping](science/thermal_examples.md) |
 | Why is continuing processing necessary under depolarization? | [Pauli envelopes](science/pauli_envelopes.md) → [payload and time](science/control_cost.md) → [reliability](science/reliability_processing.md) |
 | What changes under correlated Pauli errors? | [Joint fault bounds and a uniform circuit](science/biased_pauli.md#5-correlated-pauli-faults) |
 | What does a counted correction circuit do? | [Five-qubit recovery](science/coherent_recovery.md) → [Tanner recovery and batching](science/tanner_memory.md) |

@@ -8,9 +8,9 @@ A three-qubit phase-flip code can stay encoded for the entire storage time. Alte
 e_Z \lt e_{\rm hold} \lt e_X .
 ```
 
-Changing just the storage basis of the old pairs reverses the benefit of restarting the code. Four is the least duration for which the ordering holds for every such rate. With two waits the X record helps below a crossover near 8.48% and hurts above it. With three waits that crossover is near 1.58%.
+Changing just the storage basis of the old pairs reverses the benefit of restarting the code. Four is the least duration for which the ordering holds for every such rate. With two waits, restarting with X records beats hold below a crossover near 8.48% and falls behind above it. With three waits that crossover is near 1.58%.
 
-This is a finite comparison of fixed circuits. The [general width laws](biased_pauli.md) optimize over architectures in a weak-noise regime. The [proposed experiment](../experiment/README.md) tests the mechanism in the finite comparison. A [second example](thermal_examples.md#3-shorter-records-under-native-damping) treats energy relaxation.
+This comparison changes the circuit during storage. On a fixed circuit an optimal decoder can always ignore extra observations. [Using the same rule](#5-using-the-same-rule-for-both-records) on both restart circuits also gives the ordering above. The [general width laws](biased_pauli.md) optimize over architectures in a weak-noise regime. The [proposed experiment](../experiment/README.md) tests the mechanism in the finite comparison. A [second example](thermal_examples.md#3-shorter-records-under-native-damping) treats energy relaxation.
 
 ## 1. Three circuits on the same register
 
@@ -108,4 +108,26 @@ All four comparisons at $`D=4`$ are strict for positive $`t`$. At two and three 
 
 The sign follows from $`1-s^2\le1-x`$ and $`x^2(1+x)\lt3-x^2`$. The ratio also exceeds one. Hence adding any wait beyond four multiplies the normalized hold bias by a larger factor than the normalized X bias. This proves the theorem.
 
-The [exact verifier](../verification/verify_record_basis.py) computes the coefficients, brackets both roots and checks the posterior decisions against direct enumeration. The [gate audit](../verification/audit_record_circuit.py) separately executes all five-wire fault masks on six inputs. [Predicted scores](../verification/expected/record_basis.json) contain no laboratory data.
+## 5. Using the same rule for both records
+
+Could the ordering come from giving the two record circuits different decoders? Fix $`1\le k\le D`$ before readout. On **both** circuits, count how many of the latest $`k`$ pairs read 11 and apply X for an odd count. Leave hold's single majority decision unchanged.
+
+Each ignored pair contributes a factor $`s`$ to the bias because we guess zero for that wait. Each used Z pair contributes $`1-2q(p)=s h_1`$. For an X pair of age $`j-1`$ the rule switches on 11 even when the posterior favors zero, giving bias $`1-2(2pt_j+s t_j^2)=s b_j`$. Independence therefore gives
+
+```math
+B_Z(k)=s^D h_1^k,\qquad
+B_X(k)=s^D\prod_{j=1}^k b_j .
+```
+
+**Corollary.** Counting all pairs preserves the ordering for every $`D\ge4`$ and $`0\lt p\lt1/2`$. This rule is optimal for Z. For X it can only increase the error compared with the optimum in Section 3. Thus
+
+```math
+e_Z(D)=e_Z\lt e_{\rm hold}\lt e_X\le e_X(D),
+\qquad e_A(k)=(1-B_A(k))/2 .
+```
+
+At $`k=1`$ the two biases coincide because $`b_1=h_1`$. The last pair has never waited as a record. This control removes the contribution of old observations while keeping the same physical restarts.
+
+To connect these formulas to the [proposed experiment](../experiment/README.md), average the recovered sign over the six signed Pauli eigenstates with equal weights. A residual X changes four of the six signs. The ideal success probability is $`1-2e/3=(2+B)/3`$. At four waits and $`p=1/16`$, using the latest three pairs on both circuits gives 93.91% for Z and 91.26% for X, on opposite sides of hold at 92.62%. This last comparison is specific to the chosen setting.
+
+The [exact verifier](../verification/verify_record_basis.py) computes the coefficients, brackets both roots and checks the posterior decisions against direct enumeration. It compares the common rules with [gate propagation](../verification/record_gate_noise.py) on nine wires. The [gate audit](../verification/audit_record_circuit.py) separately executes all five-wire fault masks on six inputs. [Predicted scores](../verification/expected/record_basis.json) contain no laboratory data.

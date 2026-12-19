@@ -47,7 +47,7 @@ At these dyadic parameters, every superoperator coefficient, syndrome projector,
 1-F_e=0.01786831010106201\ldots.
 ```
 
-The logical Bloch map has a diagonal linear part and only a $`Z`$-translation:
+The logical Bloch map has a diagonal linear part and only a $`Z`$-translation. The following coefficients are rounded.
 
 ```math
 (x,y,z)\mapsto
@@ -60,7 +60,7 @@ The logical Bloch map has a diagonal linear part and only a $`Z`$-translation:
 c_Z\approx-3.7490252773\times10^{-7}.
 ```
 
-These decimals describe an exactly rational Choi certificate; all 16 entries are in the [exact certificate](../verification/thermal/expected/exact_fixed_memory_results.json).
+All 16 rational Choi entries appear in the [exact certificate](../verification/thermal/expected/exact_fixed_memory_results.json).
 
 For an analytic error bound, Pauli-twirl the recovered logical channel only as a mathematical comparison. That comparison channel has half-diamond error $`1-F_e`$. Its difference from the actual recovered channel is
 $`A\mapsto\mathrm{Tr}(A)c_Z Z/2`$, with diamond norm $`|c_Z|`$. Therefore
@@ -74,17 +74,15 @@ $`A\mapsto\mathrm{Tr}(A)c_Z Z/2`$, with diamond norm $`|c_Z|`$. Therefore
 \boxed{
 0.01786831010106201\ldots
 \le e_\diamond
-\le0.017868497552325877\ldots
-<0.0178685.
+\lt0.017868497552325876
+\lt0.0178685.
 }
 \qquad\text{(E1)}
 ```
 
-The [integer construction](../verification/thermal/exact_fixed_memory.py) checks the bound exactly; the full numerator and denominator are retained in the [certificate](../verification/thermal/expected/exact_fixed_memory_results.json).
+The [integer construction](../verification/thermal/exact_fixed_memory.py) checks the upper bound with rational arithmetic. The [certificate](../verification/thermal/expected/exact_fixed_memory_results.json) retains the full numerator and denominator. An [independent verifier](../verification/thermal/audit_fixed_memory.py) constructs signed integer Pauli matrices and direct endpoint Kraus maps. All 16 normalized Choi entries agree exactly.
 
-This final strict inequality is checked with rational arithmetic. It is not based on an optimizer tolerance. An [independent integer verifier](../verification/thermal/audit_fixed_memory.py) constructs signed integer Pauli matrices and direct endpoint Kraus maps, without importing the first verifier's decoding matrices or floating-point construction; all 16 normalized Choi entries match exactly.
-
-For context, a single unencoded qubit through the same two physical layers has Bell infidelity approximately 0.0605771541595461. The encoded example's approximately 0.0178683 is a useful implementation check. The comparison uses different hardware widths and is not a hardware break-even claim.
+A single unencoded qubit through the same two waits has Bell infidelity $`1-(1+a^2)^2/4=0.0605771541595458984375`$. The encoded example uses more wires. The comparison checks the calculation and leaves hardware break-even to a device study.
 
 ## 3. Shorter records under native damping
 
