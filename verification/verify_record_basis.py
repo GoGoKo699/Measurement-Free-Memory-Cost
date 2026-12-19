@@ -6,6 +6,7 @@ import json
 
 from audit_record_circuit import audit
 from record_circuit import score
+from record_gate_noise import sensitivity
 
 
 def risk(p, d):
@@ -93,7 +94,15 @@ def run():
     for k in range(1, 32):
         for d in range(1, 10):
             risk(F(k, 64), d)
-    return dict(predictions=points, coefficient_signs=crossovers(), circuit=audit())
+    stress = {}
+    for g in (F(0), F(1, 200), F(1, 100)):
+        scores = sensitivity(g)
+        if not g:
+            assert scores == {a: 1-2*e/3 for a, e in risk(F(1, 16), 4).items()}
+        assert (scores['Z'] > scores['hold']) == (g < F(1, 100))
+        stress[str(g)] = {a: float(v) for a, v in scores.items()}
+    return dict(predictions=points, coefficient_signs=crossovers(), circuit=audit(),
+                nine_wire_cnot_sensitivity=stress)
 
 
 if __name__ == '__main__':

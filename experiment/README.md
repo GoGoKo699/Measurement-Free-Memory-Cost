@@ -30,6 +30,18 @@ The first two rows deliberately amplify the signal beyond the rate range of the 
 
 At two waits, extra measurements below and above $`p=0.08479`$ can probe the predicted change of sign for X versus hold. The ideal difference near the crossing is very small. Treat this scan as exploratory. At eight waits and $`p=1/32`$, the three oldest X pairs cannot change the optimal decision. Test the age dependence by also scoring the same shots with those pairs forced into the decision rule.
 
+## How much gate noise can hide the effect?
+
+Restarting the code costs twelve extra CNOTs in the nine-wire run. As a planning check, follow each CNOT, including those at the endpoints, independently with a uniformly chosen nonidentity two-qubit Pauli with probability g. Keep the prescribed phase flips, the ideal decision rules and otherwise perfect operations. The [calculation](../verification/record_gate_noise.py) propagates these faults through the actual reference gates, sums the distribution over all 512 readout strings and scores all six inputs.
+
+| Fault probability g | Z record | Hold | X record | Z minus hold |
+|---|---:|---:|---:|---:|
+| 0 | 97.10% | 92.62% | 91.26% | +4.49 points |
+| 0.5% | 93.51% | 91.77% | 88.02% | +1.74 points |
+| 1% | 90.18% | 90.93% | 85.03% | −0.75 points |
+
+Differences use unrounded values. The basis effect can remain visible even after the advantage over hold disappears. Before scaling up, repeat this comparison with the lab's routing, gate, idle and readout model. A vendor's average gate infidelity cannot be substituted directly for g. These are illustrative noise assumptions, with no device-independent hardware threshold.
+
 ## Freeze the decoder before collecting data
 
 At the primary setting the Z arm uses all four pairs. The X arm uses the most recent three. Hold uses its only active pair. For each used pair, count one if it reads 11. An odd count prescribes a logical X. This reverses the measured sign on the Y and Z axes and leaves the X axis unchanged. The [general rule](../science/record_basis.md#2-what-one-noisy-pair-tells-the-decoder) depends on the chosen rate and the age of a pair. The fault masks never enter it.
