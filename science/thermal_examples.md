@@ -97,7 +97,7 @@ Does a noisy history buy anything that even the best endpoint decoder could not 
 | Write four independent parities | 9 | Below 0.017116 with Pauli recovery |
 | Add their overall parity | 10 | Below 0.016590 with Pauli recovery |
 
-Writing a syndrome and then ignoring it can destroy useful coherence. The untouched control is therefore essential. Nine wires already improve on the specific 17-wire repetition and OR circuit in Section 1. The ten-wire comparison also beats the untouched control. No claim of minimum width or optimality over encoders follows.
+Writing a syndrome and then ignoring it removes coherence between syndrome sectors. Leaving the code untouched preserves that coherence at the midpoint. The two lower bounds alone do not order the controls. Nine wires already improve on the specific 17-wire repetition and OR circuit in Section 1. The ten-wire comparison also beats the untouched control. No claim of minimum width or optimality over encoders follows.
 
 ### Construction and score
 
