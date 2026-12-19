@@ -10,6 +10,11 @@ Canonical entrypoints:
   purpose and contact.
 - science/model.md: authoritative operational model, noise convention, endpoints,
   Bell-fidelity and half-diamond conventions, exact claims and reading route.
+- science/record_basis.md: three fixed phase-flip memory circuits, optimal
+  joint endpoint decoding, a four-wait ordering and two earlier crossovers.
+- experiment/README.md: proposed all-trial basis comparison with five, nine
+  and seventeen qubits, hardware controls and statistical decision rule.
+  verification/record_circuit.py emits OpenQASM 2 and scores final readouts.
 - science/biased_pauli.md: P1 all-bias width bounds, P2 matching zero-T width
   when 2v(1-v)<=p(1-p), variable code sizes, width versus processing, and
   the D^2 transition with a shared syndrome word at equality. Section 5
@@ -49,8 +54,9 @@ Canonical entrypoints:
 - science/compact_dual_rail.md: same million-wait test with 73 excitations, a
   156-qubit width budget, and at most 3,096 T/T-dagger gates per internal gap.
   The finite schedules optimize different resources.
-- science/thermal_examples.md: fixed 17-qubit native two-round circuit and rational
-  half-diamond error certificate below 0.0178685.
+- science/thermal_examples.md: exact 17-qubit native reference, shorter 9-
+  and 10-qubit records, and rational bounds against arbitrary data-only
+  recovery on the same encoding with two damping waits.
 - verification/thermal/README.md: thermal finite checks, immutable certificates,
   independent integer Choi verification, and reproducible region figure.
 - science/pauli_envelopes.md: binary support envelope, Clifford/reset updates,

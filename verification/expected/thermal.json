@@ -52,6 +52,11 @@
       "reference_output": null
     },
     {
+      "check": "compact_records.py",
+      "status": "PASS",
+      "reference_output": "verification/thermal/expected/compact_records.json"
+    },
+    {
       "check": "rail_masks.py",
       "status": "PASS",
       "reference_output": "verification/thermal/expected/rail_masks_results.json"
