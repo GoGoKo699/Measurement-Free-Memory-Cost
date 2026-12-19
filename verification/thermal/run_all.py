@@ -34,6 +34,7 @@ CHECKS=(
     ("fixed_memory.py","file","fixed_memory_results.json"),
     ("exact_fixed_memory.py","file","exact_fixed_memory_results.json"),
     ("audit_fixed_memory.py",None,None),
+    ("compact_records.py","stdout","compact_records.json"),
     ("rail_masks.py","stdout","rail_masks_results.json"),
     ("rail_benchmark.py","stdout","rail_benchmark_results.json"),
     ("compact_dual_rail.py","stdout","compact_dual_rail_results.json"),

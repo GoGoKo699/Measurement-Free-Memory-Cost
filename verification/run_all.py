@@ -11,6 +11,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 CHECKS = (
     ("pauli_algebra", "verify_pauli_algebra.py"),
+    ("record_basis", "verify_record_basis.py"),
     ("archive", "verify_archive.py"),
     ("five_qubit", "verify_five_qubit.py"),
     ("guessing_processing", "verify_guessing_processing.py"),

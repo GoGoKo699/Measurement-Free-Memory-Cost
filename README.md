@@ -4,6 +4,22 @@
 
 Width counts every live qubit. Every site is exposed in each wait. The main comparisons use independent noise across sites and waits. In the gaps, global Clifford gates and fixed-state preparations independent of the input are free. Every prescribed T or T-dagger gate in those gaps counts. Initial encoding and final recovery may be arbitrary. The error guarantee includes inputs entangled with a reference. [Storage model](science/model.md)
 
+## A test with nine qubits
+
+Start a three-qubit phase-flip code afresh at each wait. Keep the two old partners as a record of what went wrong, and correct only at readout. Does this help compared with leaving the original code intact?
+
+**The answer reverses when we change only the basis in which the old records wait.** For four or more waits and any independent phase-flip probability strictly between zero and one half, the Z record beats the intact code and the X record does worse. The [four-wait theorem](science/record_basis.md) allows the best joint final decoder for each of these three circuits.
+
+| Four waits with a 1/16 phase-flip probability per wire per wait | Predicted six-state success |
+|---|---:|
+| Restart and keep Z records | 97.10% |
+| Hold the original code | 92.62% |
+| Restart and keep X records | 91.26% |
+
+The [proposed experiment](experiment/README.md) starts with five qubits and two waits. The [reference circuits](verification/record_circuit.py) use only terminal measurements. The table assumes ideal gates and counts all trials. Hardware measurements would form a separate experimental study.
+
+The same question also has a finite answer under [pure amplitude damping](science/thermal_examples.md#3-shorter-records-under-native-damping). With a fixed five-qubit encoding and two specified waits, writing five noisy syndrome bits beats every final decoder on the same encoding left idle. The longer-duration results below ask what processing is necessary when the encoding itself can change.
+
 ## How the noise changes memory cost
 
 Give two memories the same budget of $`D^2`$ live qubits to store one qubit for $`D`$ waits with half-diamond error at most $`0.1`$. In each wait, each site is independently replaced with probability $`1/256`$ and otherwise left alone. Change only the state supplied by a replacement.
@@ -66,7 +82,7 @@ For fixed loss below one half and fixed payload, the asymptotic rail constructio
 | Why is continuing processing necessary under depolarization? | [Pauli envelopes](science/pauli_envelopes.md) → [payload and time](science/control_cost.md) → [reliability](science/reliability_processing.md) |
 | What changes under correlated Pauli errors? | [Joint fault bounds and a uniform circuit](science/biased_pauli.md#5-correlated-pauli-faults) |
 | What does a counted correction circuit do? | [Five-qubit recovery](science/coherent_recovery.md) → [Tanner recovery and batching](science/tanner_memory.md) |
-| Where can thermal noise support a quantum memory? | [Feasibility boundary](science/thermal_model.md) → [channel-dependent converses](science/thermal_converses.md) → [17-qubit native example](science/thermal_examples.md) |
+| Where can thermal noise support a quantum memory? | [Feasibility boundary](science/thermal_model.md) → [channel-dependent converses](science/thermal_converses.md) → [9-, 10- and 17-qubit circuits](science/thermal_examples.md) |
 | What can an external test say about processing? | [Optional application to delayed-basis guessing](learning/README.md#optional-application) |
 
 The [learning guide](learning/README.md) connects the [Watrous textbook bridge](learning/WATROUS_BRIDGE.md), [30 milestones](learning/MILESTONES.md), and [thermal reading route](learning/THERMAL_ROUTE.md). The [literature comparison](references/RELATED_WORK.md) identifies the inherited codes, decoders, and converse techniques. The [machine-readable guide](llms.txt) indexes the full proofs.

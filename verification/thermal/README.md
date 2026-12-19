@@ -29,6 +29,7 @@ Run without Python -O, because the certificates use assertions. Generated result
 | [fixed_memory.py](fixed_memory.py) | Direct native-channel simulation of the finite memory |
 | [exact_fixed_memory.py](exact_fixed_memory.py) | Rational Choi matrix and analytic half-diamond certificate |
 | [audit_fixed_memory.py](audit_fixed_memory.py) | Independent all-integer Choi reconstruction from direct endpoint Kraus maps |
+| [compact_records.py](compact_records.py) | [Decision tables and exact Choi matrices](expected/compact_records.json) for 9 and 10 wires, with [rational witnesses](data_only_dual.py) against arbitrary data-only recovery |
 | [rail_benchmark.py](rail_benchmark.py) | Exact exclusion of 31 excitations, finite-field codes and cloner identities, outward error bounds and the 32-excitation circuit budget |
 | [compact_dual_rail.py](compact_dual_rail.py) | Two-erasure correction in a five-qubit block, unequal child erasure probabilities, exact million-wait error bounds, and the width and internal gate ledger |
 | [rail_masks.py](rail_masks.py) | Exhaustive ordinary and global decoding on 4,096 erasure masks, conditional logical-label counts, and the local-repair overlap example |
@@ -41,7 +42,7 @@ The [rail benchmark certificate](expected/rail_benchmark_results.json) verifies 
 
 For the [linear per-gap theorem](../../science/linear_rail_processing.md), the [CSS flag certificate](expected/linear_rail_flags_results.json) checks both Pauli sectors and the [serial memory certificate](expected/linear_rail_ram_results.json) checks the erasure and read/write primitives. The worst-gap complexity and long-run reliability follow from the proofs.
 
-The small averaged-channel archive in channel_algebra.py and the fixed native circuit in fixed_memory.py are different checks. The reported 17-qubit result belongs to the native circuit.
+The small averaged-channel archive in channel_algebra.py and the fixed native circuit in fixed_memory.py are different checks. The 17-qubit reference and [shorter records](../../science/thermal_examples.md#3-shorter-records-under-native-damping) all use the same two native damping waits. The shorter circuits change the recorded parities and the terminal correction rule.
 
 The [exact native certificate](expected/exact_fixed_memory_results.json) has a=31/32, b=961/1024, two noisy layers, and half-diamond error strictly below 0.0178685. The independent audit does not import the first implementation's decoder matrices or logical residuals. It reads the committed certificate and matches every normalized Choi entry exactly.
 

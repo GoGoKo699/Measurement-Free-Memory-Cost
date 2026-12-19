@@ -12,6 +12,8 @@ The [qualitative need for non-Clifford processing](../references/RELATED_WORK.md
 
 The model deliberately permits very powerful ideal operations between noise layers. This makes its converse apply independently of geometric locality, while placing the constructions in an ideal control model rather than a detailed hardware model.
 
+For a finite introduction, the [four-wait comparison](record_basis.md) varies only the storage basis of an unmeasured syndrome history. The [ten-qubit damping construction](thermal_examples.md#3-shorter-records-under-native-damping) compares a noisy record with the best endpoint recovery on an untouched code. Both examples fix their encoders. The [experimental proposal](../experiment/README.md) separates their ideal predictions from device performance.
+
 ## 1. Systems, noise, and allowed control
 
 There are at most $`n`$ physical qubits at any instant during storage. This includes all data, syndrome records, temporary work qubits, controller registers, and any resource that retains information between noisy rounds. Variable active width is represented by a fixed pool of $`n`$ slots; a slot may be reset before reuse.
@@ -248,7 +250,7 @@ The [moment bound](moment_processing.md) follows $`\log_z\mathbb E[z^r]`$ for $`
 
 ## 5. Reading and verification routes
 
-For the noise-dependent comparison, continue to [relaxation and dephasing](thermal_model.md), the [native cold archive](cold_archive.md), [finite inner codes](thermal_inner_codes.md), and [thermal converses](thermal_converses.md). The [17-qubit native example](thermal_examples.md) connects that route to exact finite certificates.
+For the noise-dependent comparison, continue to [relaxation and dephasing](thermal_model.md), the [native cold archive](cold_archive.md), [finite inner codes](thermal_inner_codes.md), and [thermal converses](thermal_converses.md). The [native damping examples](thermal_examples.md) connect that route to exact finite certificates.
 
 Read [Binary Pauli envelopes](pauli_envelopes.md) for the forgetting proof, then [Control cost](control_cost.md) for the fidelity bottleneck and gate budgets and [Reliability processing](reliability_processing.md) for the absorbing-extinction argument and all-payload fixed-noise matching law. The constructive chapters [Clifford quantum lifetime](clifford_lifetime.md), [five-qubit coherent recovery](coherent_recovery.md), and [Tanner memory](tanner_memory.md) establish the different ways to pay for storage. [Interpretation](interpretation.md) states the matching-order regime and the remaining questions about coefficients, finite constants and physical implementation.
 
