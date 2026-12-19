@@ -83,7 +83,9 @@ def run():
     # half-diamond error exactly 1-F_e. The translation map itself has
     # diamond norm |translation|, yielding a fully rational upper bound.
     diamond_upper=infidelity+abs(translation)/2
-    assert diamond_upper < F(178685,10**7)
+    assert diamond_upper < F("0.017868497552325876") < F(178685,10**7)
+    # Bare qubit through two waits, with coherence retention a per wait.
+    assert 1-(1+F(31,32)**2)**2/4 == F("0.0605771541595458984375")
     numeric=np.array(choi,dtype=float)/float(denominator)
     direct=fm.recovered_choi(31/32,961/1024)
     assert np.allclose(numeric,direct,atol=1e-13)

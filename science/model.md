@@ -1,18 +1,16 @@
 # Memory model and scientific results
 
-This chapter states the depolarizing baseline. The same live-width, fixed-control, and endpoint conventions also define the [thermal model](thermal_model.md), whose channel-dependent constructions and converses have separate proofs. In particular, the logarithmic zero-T lifetime below is a depolarizing result.
-
-The [biased Pauli model](biased_pauli.md) varies the probability that an error flips a stored record and states its correlated extension separately. The [restored-carrier model](flagged_loss.md) includes physical detector outputs in the peak width. A report is available to the circuit for one gap. Retaining it requires noisy storage.
+**When can a quantum memory afford to postpone error correction?** Correcting errors during storage takes work. Saving syndromes for a final decoder takes space, and the records are themselves noisy. The data, the records and any controller all have to survive on the same device.
 
 ## The question
 
-A quantum memory must remove errors while retaining the unknown state and its entanglement with other systems. Supplying clean qubits removes entropy. Processing the syndrome determines which correction to apply. This project asks how much non-Clifford processing is necessary when that processing must occur inside the noisy device, without a protected external classical controller.
+First fix the circuit. Consider a [three-qubit phase-flip code](record_basis.md) exposed to independent Z flips with probability $`0\lt p\lt1/2`$ per wire per wait. After four or more waits, restarting the code each time beats holding it intact if the old syndromes wait in Z. Storing them in X reverses the comparison, even when both restart circuits use the same rule at readout. The [proposed experiment](../experiment/README.md) tests this distinction. In a [second example](thermal_examples.md#3-shorter-records-under-native-damping), a noisy history helps even under energy relaxation.
 
-The [qualitative need for non-Clifford processing](../references/RELATED_WORK.md) in this setting is established prior work. The results here quantify its continuing cost, prove a sharp order for the lifetime achievable with Clifford processing alone, and give explicit constructions on both sides of the space-versus-processing comparison.
+Now allow the memory to choose its encoding and all its internal operations. How much non-Clifford work must **any** such device do before readout? At a fixed replacement probability of $`1/256`$, changing the replacement state alone separates $`\Theta(D\log D)`$ internal T gates from zero for one qubit, error at most $`0.1`$, and a $`D^2`$ width ceiling at large $`D`$. The [matched comparison](thermal_model.md#changing-only-the-replacement-state) uses the same rules for both channels.
 
-The model deliberately permits very powerful ideal operations between noise layers. This makes its converse apply independently of geometric locality, while placing the constructions in an ideal control model rather than a detailed hardware model.
+Here we establish the depolarizing baseline. The [qualitative need for non-Clifford processing](../references/RELATED_WORK.md) at modest width is prior work. We quantify its continuing cost and the lifetime achievable with Clifford processing alone. The model permits ideal global operations, so the lower bounds require no geometric locality assumption.
 
-For a finite introduction, the [four-wait comparison](record_basis.md) varies only the storage basis of an unmeasured syndrome history. The [ten-qubit damping construction](thermal_examples.md#3-shorter-records-under-native-damping) compares a noisy record with the best endpoint recovery on an untouched code. Both examples fix their encoders. The [experimental proposal](../experiment/README.md) separates their ideal predictions from device performance.
+The [thermal](thermal_model.md), [biased Pauli](biased_pauli.md) and [restored-carrier](flagged_loss.md) analyses keep the accounting and endpoint conventions below. Each has its own noise law. The last model includes detector ports in peak width and makes reports available for one gap. Retaining a report requires noisy storage.
 
 ## 1. Systems, noise, and allowed control
 

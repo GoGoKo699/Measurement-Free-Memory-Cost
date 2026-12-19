@@ -1,6 +1,7 @@
 # Measurement-Free Memory Cost
 
-This repository studies the internal non-Clifford processing needed to preserve
+When can a quantum memory afford to postpone error correction?
+We study the internal non-Clifford processing needed to preserve
 unknown quantum information under depolarization, thermal relaxation/dephasing,
 biased Pauli errors and restored loss with imperfect reports. Each theorem
 specifies its channel. The full proofs are organized by topic under science/.
@@ -11,10 +12,13 @@ Canonical entrypoints:
 - science/model.md: authoritative operational model, noise convention, endpoints,
   Bell-fidelity and half-diamond conventions, exact claims and reading route.
 - science/record_basis.md: three fixed phase-flip memory circuits, optimal
-  joint endpoint decoding, a four-wait ordering and two earlier crossovers.
+  joint endpoint decoding, two early crossovers, and a strict ordering at all
+  D>=4 for 0<p<1/2, also with the same all-pairs rule on both restart arms.
 - experiment/README.md: proposed all-trial basis comparison with five, nine
   and seventeen qubits, hardware controls and statistical decision rule.
   verification/record_circuit.py emits OpenQASM 2 and scores final readouts.
+  Primary Z4 / X3 at D=4, p=1/16. Rescore the same shots using --pairs 4,
+  3 or 1 on both restart arms. Hold always uses its only active pair.
 - science/biased_pauli.md: P1 all-bias width bounds, P2 matching zero-T width
   when 2v(1-v)<=p(1-p), variable code sizes, width versus processing, and
   the D^2 transition with a shared syndrome word at equality. Section 5
@@ -144,7 +148,8 @@ Preserve these distinctions:
 - D counts full noise rounds. Ideal processing between them can have arbitrary
   elementary depth; hardware gate-time claims require another model.
 - Every persistent data, syndrome, controller and resource register is counted
-  and noisy. There is no protected bypass or external classical decoder.
+  and noisy. No protected bypass or external classical decoder is available
+  between waits. The final recovery may be arbitrary.
 - Replacement states are independent of the retained memory and unknown input.
   A correlated external source retaining memory across times is not free.
 - Actual surviving Pauli supports need not form a vector space. The proof uses
@@ -168,8 +173,9 @@ Preserve these distinctions:
   zero-T lifetime O(n^2) at fixed positive Bell advantage. At b=7/8 and
   tau=0, both a=b and a=sqrt(b) allow zero T at quadratic width. Only a=b
   satisfies the hypothesis of the reset-mask proof in this pair.
-- At fixed pure damping and logarithmic width, the unrestricted interval lower
-  bound is Omega(D/log D). The rail circuit supplies O(D log D) total T, and
+- For fixed pure damping 1/2<b<1, one qubit, error 0.1 and sufficiently large
+  fixed logarithmic width coefficient, the unrestricted interval lower bound
+  is Omega(D/log D). The rail circuit supplies O(D log D) total T, and
   there is a matching lower bound within the one-excitation-per-group model.
   The open question admits general encodings. Steane's 12.28% gain concerns
   a conditional hashing rate, not proportional total memory-width savings.

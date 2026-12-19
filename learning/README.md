@@ -1,6 +1,6 @@
 # Learning guide
 
-A quantum memory can correct errors between waits or carry their syndromes forward to the final decoder. The data and those records live on the same noisy hardware. Start with the [memory model](../science/model.md) to see which qubits and gates count, then compare what different noise channels do to a stored record.
+A quantum memory can correct errors between waits or carry their syndromes forward to the final decoder. The data and those records live on the same noisy hardware. Start with the [nine-qubit example](../science/record_basis.md). Why does using only the last pair erase the difference between Z and X records? Why does that still give a different score from holding the original code intact? Check the [proposed controls](../experiment/README.md#score-the-same-shots-with-identical-rules), then use the [memory model](../science/model.md) to see which qubits and gates count when the circuit can change.
 
 Under independent depolarization, a Clifford-only memory needs exponentially many sites to preserve one qubit over a growing number of waits. At logarithmic width and fixed weak noise, the reliability lower bound and a counted recovery circuit give the same order of internal work. Under sufficiently weak cold relaxation and dephasing, zero is stable, so a Clifford circuit can keep the syndrome archive with polynomial width. [Clifford-only lifetime](../science/clifford_lifetime.md) · [Matching depolarizing bounds](../science/weak_noise_tradeoff.md) · [Cold archive](../science/cold_archive.md)
 

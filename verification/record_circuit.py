@@ -2,6 +2,7 @@
 
     python3 record_circuit.py X +Y 2 1/5 --seed 42
     python3 record_circuit.py X +Y 2 1/5 --bits 11100
+    python3 record_circuit.py X +Z 4 1/16 --bits 011000000 --pairs 4
 
 Mask strings and raw readouts are ordered from wire 0 (hub) to wire 2D.
 Reverse strings from backends that print c[0] last. Each barrier-delimited
@@ -81,13 +82,20 @@ def circuit(arm, state, masks):
     return '\n'.join(lines) + '\n'
 
 
-def score(arm, state, waits, p, bits):
-    """Return 1 for the correct recovered sign, 0 otherwise. No postselection."""
+def score(arm, state, waits, p, bits, *, pairs=None):
+    """Score a complete binary readout. Pairs are stored oldest first.
+
+    The default uses the ideal decoder for each arm. An explicit count
+    uses the latest K pairs regardless of storage basis. Hold has one pair.
+    """
     check(arm, state, waits, [bits])
     p = rate(p)
     flip = False
-    for i in range(1 if arm == 'hold' else waits):
-        if arm == 'X':
+    count = 1 if arm == 'hold' else waits
+    if pairs is not None and (type(pairs) is not int or not 1 <= pairs <= count):
+        raise ValueError(f'expected an integer from 1 to {count} for this arm')
+    for i in range(0 if pairs is None else count-pairs, count):
+        if pairs is None and arm == 'X':
             t = (1 - (1-2*p)**(waits-i)) / 2
             if (1-p)*t**2 >= p*(1-t)**2:
                 continue
@@ -105,8 +113,15 @@ if __name__ == '__main__':
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--seed', type=int)
     mode.add_argument('--bits', help='score raw c[0] ... c[2D] instead of emitting gates')
+    parser.add_argument('--pairs', type=int, metavar='K',
+                        help='with --bits, use exactly the latest K pairs (hold has one)')
     args = parser.parse_args()
+    if args.pairs is not None:
+        if args.bits is None:
+            parser.error('--pairs changes scoring only and requires --bits')
+        if not 1 <= args.pairs <= (1 if args.arm == 'hold' else args.waits):
+            parser.error('--pairs must select at least one and at most all active pairs')
     if args.bits is None:
         print(circuit(args.arm, args.state, sample_masks(args.waits, args.p, args.seed)), end='')
     else:
-        print(score(args.arm, args.state, args.waits, args.p, args.bits))
+        print(score(args.arm, args.state, args.waits, args.p, args.bits, pairs=args.pairs))

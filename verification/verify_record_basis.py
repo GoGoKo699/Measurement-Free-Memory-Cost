@@ -5,18 +5,26 @@ from math import comb, prod
 import json
 
 from audit_record_circuit import audit
-from record_circuit import score
+from record_circuit import STATES, score
 from record_gate_noise import sensitivity
 
 
 def risk(p, d):
     """Independent binary-observation enumeration, including expired pairs."""
     s = 1-2*p
-    h = lambda j: (3-s**(2*j))/2
-    b = lambda j: (1+2*s**(j-1)-s**(2*j))/2
+
+    def h(j):
+        return (3-s**(2*j))/2
+
+    def b(j):
+        return (1+2*s**(j-1)-s**(2*j))/2
+
     risks = {}
     for arm in ('Z', 'hold', 'X'):
         bias = F(1)
+        if arm != 'hold':
+            fixed_bias = s**d
+            normalized = F(1)
         for j in ([d] if arm == 'hold' else range(1, d+1)):
             hub = (1-s**d)/2 if arm == 'hold' else p
             # Explicitly draw an odd number of subsequent archive flips.
@@ -35,10 +43,21 @@ def risk(p, d):
                 bits[offset:offset+2] = f'{obs:02b}'
                 decision = 1-score(arm, '+Z', d, p, ''.join(bits))
                 assert (zero, one)[decision] == max(zero, one)
+            if arm != 'hold':
+                # Force a switch on 11 for the latest j pairs. Older pairs
+                # still contribute their prior bias s.
+                forced_error = sum(one for _, one in mass[:3]) + mass[3][0]
+                fixed_bias *= (1-2*forced_error)/s
+                normalized *= h(1) if arm == 'Z' else b(j)
+                assert fixed_bias == s**d * normalized
             bias *= sum(abs(zero-one) for zero, one in mass)
         target = {'hold': h(d), 'Z': h(1)**d,
                   'X': prod(max(1, b(j)) for j in range(1, d+1))}[arm]
         assert bias == s**d * target
+        if arm == 'Z':
+            assert fixed_bias == bias
+        elif arm == 'X':
+            assert 0 < fixed_bias <= bias
         risks[arm] = (1-bias)/2
     if d >= 4:
         assert risks['Z'] < risks['hold'] < risks['X']
@@ -84,6 +103,39 @@ def crossovers():
     return signs
 
 
+def fixed_scores(k):
+    """Closed form for the nine-wire control using the latest k pairs."""
+    s = F(7, 8)
+
+    def h(j):
+        return (3-s**(2*j))/2
+
+    def b(j):
+        return (1+2*s**(j-1)-s**(2*j))/2
+
+    normalized = {'Z': h(1)**k, 'hold': h(4),
+                  'X': prod(b(j) for j in range(1, k+1))}
+    return {arm: (2+s**4*v)/3 for arm, v in normalized.items()}
+
+
+def check_pair_order():
+    """Exhaust the raw words independently of their probabilities."""
+    for state, word in product(STATES, range(512)):
+        bits = f'{word:09b}'
+        assert score('hold', state, 4, F(1, 16), bits, pairs=1) == score(
+            'hold', state, 4, F(1, 16), bits)
+        for k in range(1, 5):
+            # Read pairs from the right, youngest first. Hub is bit 8.
+            parity = sum(((word >> (2*j)) & 3) == 3 for j in range(k)) % 2
+            expected = (word >> 8) ^ (parity if state[1] != 'X' else 0)
+            hit = int(expected == (state[0] == '-'))
+            for arm in ('Z', 'X'):
+                assert score(arm, state, 4, F(1, 16), bits, pairs=k) == hit
+                assert score(arm, state, 4, F(0), bits, pairs=k) == hit
+                if k == (4 if arm == 'Z' else 3):
+                    assert score(arm, state, 4, F(1, 16), bits) == hit
+
+
 def run():
     points = {}
     for p, d in [(F(1, 5), 2), (F(1, 16), 4), (F(1, 32), 8)]:
@@ -94,15 +146,32 @@ def run():
     for k in range(1, 32):
         for d in range(1, 10):
             risk(F(k, 64), d)
-    stress = {}
+    check_pair_order()
+    stress, controls = {}, {}
     for g in (F(0), F(1, 200), F(1, 100)):
         scores = sensitivity(g)
         if not g:
             assert scores == {a: 1-2*e/3 for a, e in risk(F(1, 16), 4).items()}
         assert (scores['Z'] > scores['hold']) == (g < F(1, 100))
         stress[str(g)] = {a: float(v) for a, v in scores.items()}
+        controls[str(g)] = {}
+        for k in (4, 3, 1):
+            fixed = sensitivity(g, pairs=k)
+            assert fixed['hold'] == scores['hold']
+            if k in (4, 3):
+                arm = 'Z' if k == 4 else 'X'
+                assert fixed[arm] == scores[arm]
+            if k == 1:
+                assert fixed['Z'] == fixed['X']
+            if not g:
+                assert fixed == fixed_scores(k)
+                if k == 1:
+                    assert fixed['Z'] < fixed['hold']
+                else:
+                    assert fixed['Z'] > fixed['hold'] > fixed['X']
+            controls[str(g)][str(k)] = {a: str(v) for a, v in fixed.items()}
     return dict(predictions=points, coefficient_signs=crossovers(), circuit=audit(),
-                nine_wire_cnot_sensitivity=stress)
+                nine_wire_cnot_sensitivity=stress, fixed_pairs_by_fault_rate=controls)
 
 
 if __name__ == '__main__':

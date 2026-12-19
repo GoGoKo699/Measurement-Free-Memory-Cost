@@ -1,5 +1,6 @@
 """Planning sensitivity of the nine-wire experiment to independent CNOT faults."""
 from fractions import Fraction as F
+from functools import lru_cache
 import re
 
 import numpy as np
@@ -25,8 +26,9 @@ def output_mask(x, z, gates):
     return x
 
 
-def success(arm, state, g):
-    """Convolve independent output masks with integer weights, then score."""
+@lru_cache(maxsize=54)
+def readouts(arm, state, g):
+    """Convolve faults once per circuit. All decoders see the same distribution."""
     lines = circuit(arm, state, ['0'*9]*4).splitlines()
     gates = [(s.split()[0], list(map(int, re.findall(r'\d+', s)))) for s in lines[4:-1]]
     index = np.arange(512)
@@ -55,11 +57,17 @@ def success(arm, state, g):
     assert sum(dist) == denominator
     # Perfect raw readout is the input sign on wire zero and eight zeros.
     raw = index ^ int(state[0] == '-')
-    hits = sum(w*score(arm, state, 4, F(1, 16), f'{j:09b}'[::-1])
-               for w, j in zip(dist, raw))
+    return tuple((w, f'{j:09b}'[::-1]) for w, j in zip(dist, raw)), denominator
+
+
+def success(arm, state, g, *, pairs=None):
+    outcomes, denominator = readouts(arm, state, g)
+    hits = sum(w*score(arm, state, 4, F(1, 16), bits, pairs=pairs)
+               for w, bits in outcomes)
     return F(hits, denominator)
 
 
-def sensitivity(g):
-    return {arm: sum(success(arm, state, g) for state in STATES)/6
-            for arm in ('Z', 'hold', 'X')}
+def sensitivity(g, *, pairs=None):
+    """Fix K only on the two restart circuits. Hold always reads its sole pair."""
+    return {arm: sum(success(arm, state, g, pairs=None if arm == 'hold' else pairs)
+                     for state in STATES)/6 for arm in ('Z', 'hold', 'X')}
