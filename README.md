@@ -6,6 +6,10 @@ A memory can correct errors as they occur or save clues about them for a final d
 
 **What the noise does to a stored record can change the cost of the entire memory.** With the same replacement probability and the same qubit budget, changing only the replacement state takes the optimal number of internal T gates from $`\Theta(D\log D)`$ to zero over $`D`$ waits. A nine-qubit circuit illustrates why the fate of a record matters.
 
+## [The gate cost of weak reset pairs](science/weak-pair-gates.md)
+
+Storing order √B qubits for B² ticks with one weak pair per tick requires at least order B² T or inverse T gates, even with an unrestricted decoder. The [joint analysis](science/weak-pair-gates.md) connects this model with [Quantum-Memory-Reset-Polarization](https://github.com/GoGoKo699/Quantum-Memory-Reset-Polarization).
+
 ## A test with nine qubits
 
 Encode one qubit with two partners. After each wait, undo the encoding, set the partners aside as a syndrome pair and start again with fresh partners. Correct only at readout. Compare this with holding the original three-qubit code intact. Expose every wire to independent phase flips in every wait.
